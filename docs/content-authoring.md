@@ -1,0 +1,73 @@
+# Authoring Pine View pages
+
+Page copy lives in `content/pages/`. Edit these files to change headings, descriptions and page text; ordinary copy changes do not require React edits.
+
+## Update a page
+
+Each Markdown file starts with required YAML frontmatter:
+
+```yaml
+---
+id: home
+template: university
+eyebrow: A place for curious minds
+title: Make room for what’s next.
+description: Big questions. New perspectives. A community that learns by doing.
+---
+```
+
+Keep the existing `id` and its matching `template` unless changing the route deliberately. `src/content/types.ts` is the source of truth for page IDs, hash paths and templates. University destinations and the colleague portal use the shared `article` template; the study directory uses `university-directory`; application, onboarding, student and interactive colleague workspaces use `journey`. The page body supports standard Markdown headings, paragraphs, ordered and unordered lists, emphasis, links, blockquotes and fenced code.
+
+## Link to a route or section
+
+Use the existing hash routes:
+
+```markdown
+[Meet the Student Guide](#/demo)
+[Visit the learning area](#/learn)
+[Browse programmes](#/study)
+[Open a study area](#/study/climate)
+[Follow the application journey](#/application)
+[Open colleague workspaces](#/staff)
+[Open the research workspace](#/research-workspace)
+```
+
+Headings get stable, lowercase section IDs. Link to a heading on the same page with its ID:
+
+```markdown
+## Explore the source
+
+[Skip to this section](#explore-the-source)
+```
+
+External links must use `https://` or `mailto:`. Internal links must match a registered route in `src/content/types.ts`. Raw HTML, file-system links and other URL schemes are rejected.
+
+## Add an image
+
+Place the image under `public/content-assets/`, then reference it with a relative path:
+
+```markdown
+![Students working together](content-assets/students-working.svg)
+```
+
+The local image must exist when the development server or production build loads content. The renderer prefixes the configured Vite base path for GitHub Pages.
+
+## Preview and check
+
+```sh
+npm run dev
+npm test
+npm run build
+```
+
+The development server reloads when a Markdown page changes. The build validates required pages, frontmatter, templates, links, heading anchors and image paths, and reports errors against the source file. Do not edit generated files under `dist/`.
+
+## Keep responsibilities clear
+
+- Markdown owns editorial copy and page narratives.
+- `src/features/` owns interactive React behavior and its control labels.
+- `data/demo/` owns typed guide options and source references.
+- `src/styles.css` owns the shared fonts, semantic colour tokens and common component styles.
+- `src/content/types.ts` owns page IDs and the small supported template set.
+
+Content is bundled into the static Vite build; no server or content service is required.

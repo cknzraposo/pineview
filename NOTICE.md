@@ -1,0 +1,11 @@
+# Notices and attribution
+
+Pine View University and its programme descriptions are fictional. The site's illustrations are original CSS and SVG; no third-party imagery is included.
+
+Microsoft product names and trademarks belong to Microsoft Corporation. Other project and dependency names are the property of their respective owners. Inclusion does not imply endorsement.
+
+The application depends on open-source packages listed in `package.json` and `package-lock.json`; their licence texts are distributed with their packages. Review all dependency and asset licences and any required attribution before public release.
+
+The [frontend-design agent skill](.github/skills/frontend-design/SKILL.md) is from [Anthropic's skills repository](https://github.com/anthropics/skills/tree/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design) and is distributed under the [Apache License 2.0](.github/skills/frontend-design/LICENSE.txt).
+
+The site uses the self-hosted DM Sans and Space Grotesk typefaces, distributed under the SIL Open Font License. Their licence and copyright notices are included in [src/assets/fonts](src/assets/fonts/).
