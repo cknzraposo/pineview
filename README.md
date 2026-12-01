@@ -45,6 +45,8 @@ Markdown content is checked by the Vite build/dev plugin and rendered through sh
 
 ## Contribute
 
+New to GitHub? Follow the [Pine View GitHub collaboration guide](docs/github-collaboration-guide.md) to practise a change as a contributor, reviewer, or maintainer. You can use your browser; you do not need write access to open a pull request from a fork.
+
 - **Pick a small change.** Try a scenario first, then improve a walkthrough, clarify a pattern, or add a source to the [evidence register](docs/source-register.md). Use example data only.
 - **Open a pull request.** Fork the repository if you do not have write access. Create a topic branch, run `npm test` and `npm run build`, then open a PR against `master`. Describe what changed and how you checked it.
 - **Triage Copilot feedback.** GitHub automatically requests one Copilot review for eligible PRs targeting `master` when ready for review. Drafts and later pushes do not trigger another review under the repository rule; a maintainer can request a re-review when useful. See the [repository review instructions](.github/copilot-instructions.md). A Copilot review is advisory, not approval to merge.
