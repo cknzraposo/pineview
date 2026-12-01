@@ -2,7 +2,7 @@
 
 Follow one small change from proposal to publication. This guide uses GitHub in your browser: you need a GitHub account, but you do not need to install Git or have write access to Pine View to contribute.
 
-## What the words mean
+## Overall guidance
 
 | Term | What it means here |
 |---|---|

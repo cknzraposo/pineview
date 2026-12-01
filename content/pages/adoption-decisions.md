@@ -33,6 +33,16 @@ Copy and complete these four prompts before discussing an architecture:
 - **Success:** Compare equivalent walkthroughs on current and revised instructions, using comparable participants and the same scoring rule. The observed baseline is 7 of 12; the service owner's illustrative pilot target is at least 10 of 12 identifying the task without help. Check that the task is findable and understandable with a keyboard and a screen reader.
 - **Technology-neutral check:** Aligning the email and timetable language or consolidating the instructions into one accessible checklist could address the need. The problem does not require either approach or an AI system.
 
+**Another example: From interest to enrolment**
+
+> Prospective students struggle to get from interest to enrolment because information is scattered, study choices are complex and help isn't there when they need it, while staff rely on manual workarounds. Success is more students converting faster, with confidence and less manual effort.
+
+This is a technology-neutral starting point for discovery, not a finding about Pine View. Before turning it into a PRD:
+
+- **Validate the friction:** Ask prospective students where they get stuck and observe which steps admissions and enrolment staff handle manually. Confirm who owns the decision across those teams.
+- **Make success measurable:** For a defined group and intake, compare how many prospects enrol and how long it takes from a defined point of interest. Check whether students feel confident about their next step and how much staff time goes into manual workarounds. Establish baselines and agree targets before testing, without sacrificing accuracy or accessibility.
+- **Keep options open:** Clearer programme information, easier access to advisers or simpler hand-offs could help without requiring an AI system.
+
 **Review before handing it off:** Can you point to the evidence for the claim? Can someone compare the outcome with today's experience and check the guardrail? Would the statement still make sense if the proposed technology changed? If any answer is no, revise the statement or record the gap.
 
 ## Choose the simplest viable option
