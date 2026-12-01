@@ -41,6 +41,13 @@ Edit the Markdown pages in `content/pages/`. The `id`, `template`, `eyebrow`, `t
 
 Markdown content is checked by the Vite build/dev plugin and rendered through shared React components. It rejects missing pages, invalid metadata, unsupported links, raw HTML and missing local images. Keep interactive state and matching logic in TypeScript components; shared colours and typography belong in `src/styles.css`.
 
+## Contribute
+
+- **Pick a small change.** Try a scenario first, then improve a walkthrough, clarify a pattern, or add a source to the [evidence register](docs/source-register.md). Use example data only.
+- **Open a pull request.** Fork the repository if you do not have write access. Create a topic branch, run `npm test` and `npm run build`, then open a PR against `master`. Describe what changed and how you checked it.
+- **Wait for the required check.** `master` requires a PR, an up-to-date branch and the passing GitHub Actions `build` check. Direct pushes, force pushes and branch deletion are blocked, including for administrators. GitHub may ask a maintainer to approve the workflow run for a fork. PRs run tests and build without publishing to Pages.
+- **Use the same path for automation.** Have a bot open a regular PR from a topic branch using a scoped GitHub App installation token. Give it only the access it needs to push its branch and open PRs; it gets no protection bypass. The default Actions `GITHUB_TOKEN` is not enabled to create or approve PRs in this repository. A maintainer can review and merge when the checks pass.
+
 ## Run locally
 
 Use Node.js 22.18 or later and npm:
@@ -82,6 +89,8 @@ Use focused searches and retrieve primary sources for material claims; record ev
 ## Deploy to GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` tests and builds on pushes to `main` or `master` and deploys through GitHub Pages. Pull requests build and test without deploying. Create or connect a GitHub repository, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
+
+If the build succeeds but `deploy-pages` reports **404 Not Found**, check that Pages is enabled and **Source** is set to **GitHub Actions**, not **Deploy from a branch**. Confirm that the `github-pages` environment allows the branch you are deploying. After correcting the settings, re-run the failed deployment or run **Build and deploy Pages** from the **Actions** tab.
 
 To test a project base locally in PowerShell:
 
