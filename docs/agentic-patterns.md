@@ -82,9 +82,7 @@ Copy this before discussing a solution, or use the [problem-statement skill](../
 3. **Success:** [Observable user or service outcome] should improve against [baseline and comparison method] without worsening [quality, equity, accessibility or other guardrail]. Record the measure, evidence source and owner; agree a target before testing. Mark any missing baseline or target as not yet established.
 4. **Technology-neutral check:** Remove product names, models, agents and proposed solutions. Could a change to content, policy, staffing or process also address this problem? If those options no longer make sense in the statement, rewrite it.
 
-**Solution-first:** “Deploy a chatbot to improve onboarding.”
-
-**Problem-first:** “New students preparing for their first week may find conflicting instructions across service teams and be unsure what to do next. Work with new students, orientation staff and service owners to confirm the issue. Success would be more students correctly identifying their next step in a task walkthrough, without more missed requirements or worse access for any group assessed. The baseline and target are not yet established.”
+The [worked problem statement](../content/pages/adoption-decisions.md#what-a-good-problem-statement-looks-like) shows how to use a measured baseline without overstating what it proves. Then use the [PRD outline and worked excerpt](../content/pages/adoption-decisions.md#turn-the-problem-into-a-prd) to turn the same need into scoped requirements, acceptance criteria and a pilot decision.
 
 ## Decision guide for adoption at scale
 

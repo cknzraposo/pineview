@@ -29,7 +29,7 @@ The curve is illustrative; it does not measure student sentiment or outcomes. Se
 
 ## Use the problem-statement skill
 
-The [problem-statement skill](.github/skills/problem-statement/SKILL.md) helps you draft or review a problem statement before choosing a solution. It covers the problem, stakeholders, measurable success and a check for solution bias. It works outside education and needs no scripts, service credentials or Pine View files.
+The [problem-statement skill](.github/skills/problem-statement/SKILL.md) helps you draft or review a problem statement before choosing a solution. It includes a review checklist and worked examples for briefs with and without evidence. It works outside education and needs no scripts, service credentials or Pine View files. Use the [Decision Guide](https://cknzraposo.github.io/pineview/#/pattern-library/decision-guide) or its [Markdown PRD walkthrough](content/pages/adoption-decisions.md#turn-the-problem-into-a-prd) to turn a validated statement into testable requirements.
 
 Visitors can download this same file from the Pattern Library overview.
 
