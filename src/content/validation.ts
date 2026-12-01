@@ -3,7 +3,7 @@ import type { ContentRegistry, PageContent, PageId, PageTemplate } from './types
 import { pageIds, pageRoutes, pageTemplates } from './types.ts';
 import { slugifyHeading } from './anchors.ts';
 
-const templates: PageTemplate[] = ['university', 'university-directory', 'journey', 'guide', 'editorial', 'learning', 'article'];
+const templates: ReadonlySet<string> = new Set(Object.values(pageTemplates));
 const routes = new Set(pageIds.map((id) => id === 'home' ? '#/' : `#/${pageRoutes[id]}`));
 
 function isPageId(value: unknown): value is PageId {
@@ -11,7 +11,7 @@ function isPageId(value: unknown): value is PageId {
 }
 
 function isPageTemplate(value: unknown): value is PageTemplate {
-  return typeof value === 'string' && templates.some((template) => template === value);
+  return typeof value === 'string' && templates.has(value);
 }
 
 function fail(file: string, message: string): never {
@@ -60,7 +60,7 @@ export function parsePageSource(file: string, source: string): PageContent {
     fail(file, `file name must match id "${id}"`);
   }
   if (!isPageTemplate(metadata.template)) {
-    fail(file, `template must be one of: ${templates.join(', ')}`);
+    fail(file, `template must be one of: ${[...templates].join(', ')}`);
   }
   if (metadata.template !== pageTemplates[id]) {
     fail(file, `template for "${id}" must be "${pageTemplates[id]}"`);
@@ -136,8 +136,13 @@ export function createContentRegistry(pages: PageContent[]): ContentRegistry {
     'research-workspace': requiredPage('research-workspace'),
     registry: requiredPage('registry'),
     demo: requiredPage('demo'),
+    'journey-map': requiredPage('journey-map'),
     explore: requiredPage('explore'),
     learn: requiredPage('learn'),
+    'pattern-library': requiredPage('pattern-library'),
+    'architecture-patterns': requiredPage('architecture-patterns'),
+    'student-use-cases': requiredPage('student-use-cases'),
+    'adoption-decisions': requiredPage('adoption-decisions'),
     about: requiredPage('about'),
   };
 }

@@ -15,10 +15,15 @@ export type PageId =
   | 'research-workspace'
   | 'registry'
   | 'demo'
+  | 'journey-map'
   | 'explore'
   | 'learn'
+  | 'pattern-library'
+  | 'architecture-patterns'
+  | 'student-use-cases'
+  | 'adoption-decisions'
   | 'about';
-export type PageTemplate = 'university' | 'university-directory' | 'journey' | 'guide' | 'editorial' | 'learning' | 'article';
+export type PageTemplate = 'university' | 'university-directory' | 'journey' | 'guide' | 'editorial' | 'learning' | 'article' | 'pattern-library';
 
 export interface PageContent {
   id: PageId;
@@ -30,6 +35,8 @@ export interface PageContent {
 }
 
 export type ContentRegistry = Record<PageId, PageContent>;
+
+export const patternLibraryPages = ['pattern-library', 'architecture-patterns', 'student-use-cases', 'adoption-decisions'] as const satisfies readonly PageId[];
 
 export const pageIds: PageId[] = [
   'home',
@@ -48,8 +55,10 @@ export const pageIds: PageId[] = [
   'research-workspace',
   'registry',
   'demo',
+  'journey-map',
   'explore',
   'learn',
+  ...patternLibraryPages,
   'about',
 ];
 
@@ -70,8 +79,13 @@ export const pageRoutes: Record<PageId, string> = {
   'research-workspace': 'research-workspace',
   registry: 'registry',
   demo: 'demo',
+  'journey-map': 'journey-map',
   explore: 'explore',
   learn: 'learn',
+  'pattern-library': 'pattern-library',
+  'architecture-patterns': 'pattern-library/patterns',
+  'student-use-cases': 'pattern-library/use-cases',
+  'adoption-decisions': 'pattern-library/decision-guide',
   about: 'about',
 };
 
@@ -92,7 +106,12 @@ export const pageTemplates: Record<PageId, PageTemplate> = {
   'research-workspace': 'journey',
   registry: 'journey',
   demo: 'guide',
+  'journey-map': 'article',
   explore: 'editorial',
   learn: 'learning',
+  'pattern-library': 'pattern-library',
+  'architecture-patterns': 'pattern-library',
+  'student-use-cases': 'pattern-library',
+  'adoption-decisions': 'pattern-library',
   about: 'article',
 };

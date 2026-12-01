@@ -8,4 +8,6 @@ The application depends on open-source packages listed in `package.json` and `pa
 
 The [frontend-design agent skill](.github/skills/frontend-design/SKILL.md) is from [Anthropic's skills repository](https://github.com/anthropics/skills/tree/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design) and is distributed under the [Apache License 2.0](.github/skills/frontend-design/LICENSE.txt).
 
-The site uses the self-hosted DM Sans and Space Grotesk typefaces, distributed under the SIL Open Font License. Their licence and copyright notices are included in [src/assets/fonts](src/assets/fonts/).
+The site requests locally installed Segoe UI and Segoe Serif Display typefaces, with system sans-serif and serif fallbacks. No Segoe font files are bundled or redistributed.
+
+Previously used DM Sans and Space Grotesk font assets remain in the repository but are not loaded by the site. They are distributed under the SIL Open Font License; their licence and copyright notices are included in [src/assets/fonts](src/assets/fonts/).

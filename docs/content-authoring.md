@@ -16,7 +16,7 @@ description: Big questions. New perspectives. A community that learns by doing.
 ---
 ```
 
-Keep the existing `id` and its matching `template` unless changing the route deliberately. `src/content/types.ts` is the source of truth for page IDs, hash paths and templates. University destinations and the colleague portal use the shared `article` template; the study directory uses `university-directory`; application, onboarding, student and interactive colleague workspaces use `journey`. The page body supports standard Markdown headings, paragraphs, ordered and unordered lists, emphasis, links, blockquotes and fenced code.
+Keep the existing `id` and its matching `template` unless changing the route deliberately. `src/content/types.ts` is the source of truth for page IDs, hash paths and templates. University destinations and the colleague portal use the shared `article` template; the study directory uses `university-directory`; application, onboarding, student and interactive colleague workspaces use `journey`. The practitioner library uses `pattern-library` for its overview and three reference pages. The page body supports standard Markdown headings, paragraphs, ordered and unordered lists, emphasis, links, blockquotes and fenced code.
 
 ## Link to a route or section
 
@@ -25,6 +25,8 @@ Use the existing hash routes:
 ```markdown
 [Meet the Student Guide](#/demo)
 [Visit the learning area](#/learn)
+[Open the Agentic AI Pattern Library](#/pattern-library)
+[Explore the student journey](#/journey-map)
 [Browse programmes](#/study)
 [Open a study area](#/study/climate)
 [Follow the application journey](#/application)
@@ -71,3 +73,13 @@ The development server reloads when a Markdown page changes. The build validates
 - `src/content/types.ts` owns page IDs and the small supported template set.
 
 Content is bundled into the static Vite build; no server or content service is required.
+
+Keep the published pattern names, lifecycle labels and evidence boundaries aligned with [the contributor architecture guide](agentic-patterns.md) and [lifecycle use cases](student-experience-use-cases.md). The site's use-case page follows the journey-map order and does not link to a demo for concept-only stages.
+
+## Shared typography
+
+Segoe UI is the primary typeface for body copy, headings, navigation and controls. The shared `--font-body` and `--font-display` tokens keep these consistent across routes.
+
+Use the italic Segoe Serif Display accent sparingly: the home headline, page introductions, Markdown emphasis and quotations share `--font-accent`. Avoid adding serif styles to task labels, status messages or dense interfaces. Keep emphasis meaningful rather than italicising text solely for decoration.
+
+These are locally installed fonts, not bundled webfonts. Devices without Segoe UI use the system sans-serif stack; devices without Segoe Serif Display use Georgia or the serif fallback. Do not redistribute proprietary font files without the appropriate webfont licence.

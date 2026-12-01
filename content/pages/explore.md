@@ -6,6 +6,20 @@ title: See how the pieces connect.
 description: Follow a learner experience from the everyday challenge through human and AI collaboration to responsible decisions about what happens next.
 ---
 
+## See the whole journey.
+
+Explore the connected student experience from discovering study to lifelong learning, and the people and digital foundations behind it.
+
+[Explore the student journey](#/journey-map)
+
+## Make the experience reusable.
+
+University teams can turn a specific need into a pattern that others can adapt: ground guidance in approved knowledge, prepare work for human review, or explore university data with shared definitions. An AI factory provides a way to design, evaluate and improve these patterns responsibly.
+
+[Open the Agentic AI Pattern Library](#/pattern-library)
+
+The patterns are concepts for learning. This site does not run an AI factory or connect to Microsoft services.
+
 ## Start with a human need.
 
 Choosing what to study can mean navigating disconnected pages and unclear next steps. A guide can bring options together while leaving advice and admission decisions with people.

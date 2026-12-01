@@ -3,8 +3,16 @@ id: learn
 template: learning
 eyebrow: Learn by exploring
 title: From inspiration to implementation.
-description: A practical path for educators and builders. Follow the experience, inspect the code and consider what a real agentic system would require.
+description: Try the prepared experience, inspect its source code and consider what a real agent would need.
 ---
+
+## Explore the prepared experience
+
+Follow the [student journey](#/journey-map), then inspect the local rules behind the Student Guide. The examples do not call an AI model or connect to Microsoft services.
+
+## Planning an AI initiative?
+
+Visit the [Agentic AI Pattern Library](#/pattern-library) to frame a problem, compare architectures and review what evidence would justify a pilot or wider rollout.
 
 ## Start with the problem. Then explore the code.
 

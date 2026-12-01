@@ -1,8 +1,20 @@
 # Pine View University
 
-Pine View University is a demonstration institution. This repository contains curated example scenarios and data used to illustrate education transformation concepts and technology possibilities.
+Pine View University is a fictional institution for reimagining university experiences with agentic AI. It gives university teams a shared setting to explore human needs, reusable agentic patterns and the engineering practices of an AI factory across Microsoft's AI platform.
+
+The project is for **AI enablement leads**, **agentic AI leads**, **AI platform architects** and **AI engineers**, as well as the educators and service teams who shape university experiences. Start with a learner or colleague journey, inspect a prepared example, then use the [agentic pattern guide](docs/agentic-patterns.md) to discuss how a real solution could be designed and evaluated.
 
 The site opens on the university homepage. **Study**, **Student life**, **Support** and **Research** lead into the university experience; the interactive **Student Guide** helps visitors explore study options. Student journeys connect application guidance, onboarding and a student space. **For colleagues** in the footer opens separate teaching, research and registry workspaces, plus repeatable presenter walkthroughs. Use **How we transform** to visit the separate transformation and learning area. Interactions use prepared examples and local state: they do not call an AI model or connect to university systems.
+
+The **student journey map** connects discovery, application, learning, support, graduation and lifelong learning with the people, digital foundations and trust considerations behind them. It links to prepared examples where available and marks other stages as concepts. Its AI factory lifecycle describes a possible engineering approach, not a deployed factory.
+
+## From demonstrations to reusable patterns
+
+- **Today:** explore the university and its prepared, rules-based experiences. They use local state and do not call models or external services.
+- **Pattern learning:** open **Agentic AI Pattern Library** (`#/pattern-library`) from the footer. Its architecture catalogue, ten student lifecycle candidates and scale decision guide are separate from the hands-on Learning area. The [contributor architecture guide](docs/agentic-patterns.md) and [lifecycle use cases](docs/student-experience-use-cases.md) give more context and source references. These are conceptual designs, not working agent implementations.
+- **Future work:** separately scope and build agent prototypes against approved data and services. Evaluate identity, permissions, human oversight, safety, privacy, observability, cost, licensing and release readiness before any pilot or deployment.
+
+The [optional Microsoft mappings](docs/student-experience-use-cases.md#optional-microsoft-platform-mappings) follow the use cases. They explore roles for Microsoft 365, Dynamics 365, Microsoft Foundry and Microsoft IQ without making them requirements. Verify current capabilities and conditions before implementation; names in the guide do not imply connected services or entitlement.
 
 ## Maintain page content
 
@@ -29,6 +41,25 @@ npm run preview
 
 The guide uses only in-memory state, which is lost on reload; its reset control restores the initial state. Do not enter real personal, student, customer, commercial or research data.
 
+## Research Microsoft documentation with MCP
+
+Microsoft Learn MCP is a contributor research tool, not a dependency of the site. Its official Streamable HTTP endpoint is `https://learn.microsoft.com/api/mcp`. In VS Code, contributors can opt in by adding the following to their own workspace's `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}
+```
+
+In Copilot Chat agent mode, enable or trust the server when prompted and try: “Find the current Microsoft Learn overview of Fabric IQ.” See the [official setup guidance](https://learn.microsoft.com/training/support/mcp-get-started) and [server overview](https://learn.microsoft.com/training/support/mcp). Do not send private data or credentials in queries. A browser request is not a connection test for this MCP endpoint.
+
+Use focused searches and retrieve primary sources for material claims; record evidence and conditions in [the source register](docs/source-register.md) and scenario evidence as required by [the evidence workflow](prd/prd05-mcp-ms-learn.md). Product Terms and applicable agreements remain authoritative for licensing decisions.
+
 ## Deploy to GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` tests and builds on pushes to `main` or `master` and deploys through GitHub Pages. Pull requests build and test without deploying. Create or connect a GitHub repository, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
@@ -53,6 +84,9 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `src/guide.ts`: programme matching logic.
 - `data/demo/prospective-student-guide/catalogue.ts`: curated guide catalogue and source references.
 - `src/features/TransformationDetails.tsx`: interactive comparison and evaluation examples.
+- `src/features/JourneyMap.tsx` and `src/journey-map.ts`: lifecycle map, prepared-example links and conceptual stages.
+- [Agentic pattern library](docs/agentic-patterns.md): reusable architectures, problem-statement template and adoption decisions.
+- [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, with optional platform mappings.
 - `src/App.tsx`: route composition, shared site shell and page templates.
 - `src/guide.test.ts`: matching and source behavior tests.
 - `src/content.test.ts`: Markdown metadata, links and required-page validation.

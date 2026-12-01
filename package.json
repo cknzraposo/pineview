@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test src/guide.test.ts src/routes.test.ts src/content.test.ts src/research.test.ts"
+    "test": "node --test src/guide.test.ts src/routes.test.ts src/content.test.ts src/research.test.ts src/journey-map.test.ts"
   },
   "dependencies": {
     "react": "^19.0.0",

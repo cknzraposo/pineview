@@ -3,9 +3,10 @@ import { pageFromHash } from './routes';
 import type { Page } from './routes';
 import pages from 'virtual:pine-view-content';
 import { MarkdownContent } from './content/markdown-content';
-import type { PageContent } from './content/types';
+import { pageRoutes, patternLibraryPages, type PageContent } from './content/types';
 import { StudentGuide } from './features/StudentGuide';
 import { TransformationDetails } from './features/TransformationDetails';
+import { JourneyMap } from './features/JourneyMap';
 import { LearningExamples } from './features/LearningExamples';
 import { ApplicantNavigator } from './features/ApplicantNavigator';
 import { OnboardingChecklist } from './features/OnboardingChecklist';
@@ -47,7 +48,7 @@ function SiteFooter() {
     <div className="site-footer__inner page-width">
       <a className="footer-brand" href="#/">Pine View University</a>
       <p>A place to learn boldly and think ahead.</p>
-      <nav aria-label="More information"><a href="#/staff">For colleagues</a><a href="#/explore">How we transform</a><a href="#/learn">Learning area</a><a href="#/about">About Pine View</a></nav>
+      <nav aria-label="More information"><a href="#/staff">For colleagues</a><a href="#/explore">How we transform</a><a href="#/learn">Learning area</a><a href="#/pattern-library">Agentic AI Pattern Library</a><a href="#/about">About Pine View</a></nav>
     </div>
   </footer>;
 }
@@ -116,6 +117,24 @@ function LearningPage({ page }: { page: PageContent }) {
     <PageHero page={page} />
     <MarkdownContent page={page} />
     <LearningExamples />
+  </main>;
+}
+
+function PatternLibraryPage({ page }: { page: PageContent }) {
+  return <main id="main-content" className="page page--pattern-library page-width">
+    <PageHero page={page} />
+    <div className="pattern-library-layout">
+      <nav className="pattern-library-nav" aria-label="Pattern library">
+        <ul>
+          {patternLibraryPages.map((id) => <li key={id}>
+            <a href={`#/${pageRoutes[id]}`} aria-current={page.id === id ? 'page' : undefined}>
+              {id === 'pattern-library' ? 'Library overview' : pages[id].title}
+            </a>
+          </li>)}
+        </ul>
+      </nav>
+      <MarkdownContent page={page} className="markdown-body--pattern-library" />
+    </div>
   </main>;
 }
 
@@ -225,7 +244,14 @@ function PageContentView({ page }: { page: Page }) {
     case 'learning':
       if (page !== 'learn') break;
       return <LearningPage page={content} />;
+    case 'pattern-library':
+      return <PatternLibraryPage page={content} />;
     case 'article':
+      if (page === 'journey-map') return <main id="main-content" className="page page--article page-width">
+        <PageHero page={content} />
+        <MarkdownContent page={content} />
+        <JourneyMap />
+      </main>;
       if (page === 'climate') return <ProgrammePage page={content} programmeId="climate" />;
       if (page === 'digital-futures') return <ProgrammePage page={content} programmeId="technology" />;
       if (page === 'community-health') return <ProgrammePage page={content} programmeId="health" />;

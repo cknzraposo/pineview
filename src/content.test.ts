@@ -1,11 +1,12 @@
 import { test } from 'node:test';
-import { deepStrictEqual, doesNotMatch, throws } from 'node:assert';
+import { deepStrictEqual, doesNotMatch, match, ok, throws } from 'node:assert';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { addHeadingIds } from './content/anchors.ts';
 import { createContentRegistry, parsePageSource } from './content/validation.ts';
-import { pageIds } from './content/types.ts';
+import { pageIds, pageRoutes } from './content/types.ts';
 import type { PageContent } from './content/types.ts';
+import { journeyChapters, journeyStages } from './journey-map.ts';
 
 const validPage = `---
 id: home
@@ -66,5 +67,31 @@ test('all authored pages satisfy the content contract', async () => {
   deepStrictEqual(Object.keys(registry).sort(), [...pageIds].sort());
   for (const page of Object.values(registry)) {
     doesNotMatch(`${page.eyebrow}\n${page.title}\n${page.description}\n${page.body}`, /fictional|synthetic|sythetic/i);
+  }
+});
+
+test('the published use cases follow the journey and link only to relevant prepared examples', async () => {
+  const file = 'student-use-cases.md';
+  const { body } = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));
+  const chapters = [...body.matchAll(/^## (.+)$/gm)];
+  deepStrictEqual(chapters.map(([, title]) => title), [...journeyChapters, 'Optional Microsoft platform mappings']);
+
+  const stages = [...body.matchAll(/^### (.+)$/gm)];
+  deepStrictEqual(stages.map(([, title]) => title), journeyStages.map(({ label }) => label));
+  for (const [index, stage] of journeyStages.entries()) {
+    const heading = stages[index];
+    const chapter = chapters.filter(({ index }) => index < heading.index).at(-1);
+    deepStrictEqual(chapter?.[1], stage.chapter);
+    const end = Math.min(stages[index + 1]?.index ?? body.length, chapters.find(({ index }) => index > heading.index)?.index ?? body.length);
+    const entry = body.slice(heading.index, end);
+    const links = [...entry.matchAll(/\]\((#\/[^)]+)\)/g)].map(([, link]) => link);
+    if (stage.status === 'concept') {
+      deepStrictEqual(links, []);
+      match(entry, /\*\*Concept only\.\*\*/, stage.label);
+    } else {
+      const expected = new Set(stage.links.map(({ page }) => `#/${pageRoutes[page]}`));
+      ok(links.length > 0 && links.every((link) => expected.has(link)), `${stage.label} must link to a prepared example`);
+      match(entry, /\*\*Prepared example:\*\*/, stage.label);
+    }
   }
 });

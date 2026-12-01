@@ -35,6 +35,8 @@ Follow a connected student story from a study choice through application and pre
 
 ## There’s more behind the experience.
 
-Explore how people, technology and AI could shape the future of education.
+Explore how people, technology and AI could shape the future of education, and how university teams can learn from reusable agentic patterns.
+
+[Explore the student journey](#/journey-map)
 
 [Explore how we transform](#/explore)
