@@ -74,7 +74,7 @@ The development server reloads when a Markdown page changes. The build validates
 
 Content is bundled into the static Vite build; no server or content service is required.
 
-Keep the published pattern names, lifecycle labels and evidence boundaries aligned with [the contributor architecture guide](agentic-patterns.md) and [lifecycle use cases](student-experience-use-cases.md). The site's use-case page follows the journey-map order and does not link to a demo for concept-only stages.
+Keep the published pattern names, lifecycle labels and evidence boundaries aligned with [the contributor architecture guide](agentic-patterns.md) and [lifecycle use cases](student-experience-use-cases.md). The site's use-case page follows the journey-map order and does not link to a demo for concept-only stages. Each case study must name relevant Microsoft capabilities, explain their role, link to Microsoft Learn and distinguish the mapping from what the demo actually runs. Keep each mapping the same in the site and contributor pages.
 
 ## Shared typography
 

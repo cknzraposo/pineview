@@ -9,9 +9,9 @@ The site pairs a simulated university with a separate **Agentic AI Pattern Libra
 1. **Start with a human need.** Use the [problem-statement skill](#use-the-problem-statement-skill) to define the problem, identify stakeholders and describe measurable success without assuming AI is the answer.
 2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all ten stages. The footer's **For colleagues** link leads to teaching, research and registry examples.
 3. **Try a pattern.** Open the **Agentic AI Pattern Library** (`#/pattern-library`) from the footer. Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
-4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative. The [site's use-case page](content/pages/student-use-cases.md) identifies Microsoft technology to evaluate for each candidate and explains its role. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
+4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative and maps the design to Microsoft capabilities. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
 
-The separate **Learning area** (`#/learn`) lets readers inspect the prepared code. The Microsoft mappings are optional design references, not deployment requirements or entitlements.
+The separate **Learning area** (`#/learn`) lets readers inspect the prepared code. The [Microsoft platform mappings](docs/student-experience-use-cases.md#microsoft-platform-mappings) are a core part of the showcase, not a claim that the demos run those services or that institutions are entitled to use them.
 
 ## Student journey map
 
@@ -40,6 +40,13 @@ Visitors can download this same file from the Pattern Library overview.
 Edit the Markdown pages in `content/pages/`. The `id`, `template`, `eyebrow`, `title` and `description` frontmatter fields identify and configure each page; write its visible copy in the Markdown body. Preview your changes with `npm run dev`. See [the content authoring guide](docs/content-authoring.md) for supported links, headings, image paths and templates.
 
 Markdown content is checked by the Vite build/dev plugin and rendered through shared React components. It rejects missing pages, invalid metadata, unsupported links, raw HTML and missing local images. Keep interactive state and matching logic in TypeScript components; shared colours and typography belong in `src/styles.css`.
+
+## Contribute
+
+- **Pick a small change.** Try a scenario first, then improve a walkthrough, clarify a pattern, or add a source to the [evidence register](docs/source-register.md). Use example data only.
+- **Open a pull request.** Fork the repository if you do not have write access. Create a topic branch, run `npm test` and `npm run build`, then open a PR against `master`. Describe what changed and how you checked it.
+- **Wait for the required check.** `master` requires a PR, an up-to-date branch and the passing GitHub Actions `build` check. Direct pushes, force pushes and branch deletion are blocked, including for administrators. GitHub may ask a maintainer to approve the workflow run for a fork. PRs run tests and build without publishing to Pages.
+- **Use the same path for automation.** Have a bot open a regular PR from a topic branch using a scoped GitHub App installation token. Give it only the access it needs to push its branch and open PRs; it gets no protection bypass. The default Actions `GITHUB_TOKEN` is not enabled to create or approve PRs in this repository. A maintainer can review and merge when the checks pass.
 
 ## Run locally
 
@@ -83,6 +90,8 @@ Use focused searches and retrieve primary sources for material claims; record ev
 
 The workflow in `.github/workflows/pages.yml` tests and builds on pushes to `main` or `master` and deploys through GitHub Pages. Pull requests build and test without deploying. Create or connect a GitHub repository, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
 
+If the build succeeds but `deploy-pages` reports **404 Not Found**, check that Pages is enabled and **Source** is set to **GitHub Actions**, not **Deploy from a branch**. Confirm that the `github-pages` environment allows the branch you are deploying. After correcting the settings, re-run the failed deployment or run **Build and deploy Pages** from the **Actions** tab.
+
 To test a project base locally in PowerShell:
 
 ```powershell
@@ -105,7 +114,7 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `src/features/TransformationDetails.tsx`: interactive comparison and evaluation examples.
 - `src/features/JourneyMap.tsx` and `src/journey-map.ts`: lifecycle map, prepared-example links and conceptual stages.
 - [Agentic pattern library](docs/agentic-patterns.md): reusable architectures, problem-statement template and adoption decisions.
-- [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, with optional platform mappings.
+- [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, each with a Microsoft capability mapping.
 - `src/App.tsx`: route composition, shared site shell and page templates.
 - `src/guide.test.ts`: matching and source behavior tests.
 - `src/content.test.ts`: Markdown metadata, links and required-page validation.

@@ -4,7 +4,7 @@ Start with a human need, not a product. AI enablement leads and agentic AI leads
 
 1. [Read the architecture catalogue](#architecture-catalogue).
 2. [Frame the problem and decide whether to build](#problem-statement-template).
-3. [Apply the patterns to the ten student lifecycle stages](student-experience-use-cases.md). The optional Microsoft mapping follows the use cases.
+3. [Apply the patterns to the ten student lifecycle stages](student-experience-use-cases.md). Every case study maps the design to Microsoft capabilities and explains how they apply.
 
 ## Architecture catalogue
 
