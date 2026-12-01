@@ -1,26 +1,35 @@
 # Pine View University
 
-Pine View University is a fictional institution for reimagining university experiences with agentic AI. It gives university teams a shared setting to explore human needs, reusable agentic patterns and the engineering practices of an AI factory across Microsoft's AI platform.
+Pine View University is a fictional university and a hands-on learning resource for teams reimagining education experiences with agentic AI. It helps **AI enablement leads, agentic AI leads, AI platform architects and AI engineers** work with educators and service teams to establish an **agentic AI factory**: a repeatable way to frame problems, compare solutions, evaluate evidence and decide what to scale.
 
-The project is for **AI enablement leads**, **agentic AI leads**, **AI platform architects** and **AI engineers**, as well as the educators and service teams who shape university experiences. Start with a learner or colleague journey, inspect a prepared example, then use the [agentic pattern guide](docs/agentic-patterns.md) to discuss how a real solution could be designed and evaluated.
+The site pairs a simulated university with a separate **Agentic AI Pattern Library**. University teams can reuse its patterns, walkthroughs and portable skills to explore what they might build on Microsoft's AI platform. Pine View does not deploy an AI factory or connect to live university systems.
 
-The site opens on the university homepage. **Study**, **Student life**, **Support** and **Research** lead into the university experience; the interactive **Student Guide** helps visitors explore study options. Student journeys connect application guidance, onboarding and a student space. **For colleagues** in the footer opens separate teaching, research and registry workspaces, plus repeatable presenter walkthroughs. Use **How we transform** to visit the separate transformation and learning area. Interactions use prepared examples and local state: they do not call an AI model or connect to university systems.
+## Follow a use case from problem to decision
 
-The **student journey map** connects discovery, application, learning, support, graduation and lifelong learning with the people, digital foundations and trust considerations behind them. It links to prepared examples where available and marks other stages as concepts. Its AI factory lifecycle describes a possible engineering approach, not a deployed factory.
+1. **Start with a human need.** Use the [problem-statement skill](#use-the-problem-statement-skill) to define the problem, identify stakeholders and describe measurable success without assuming AI is the answer.
+2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all ten stages. The footer's **For colleagues** link leads to teaching, research and registry examples.
+3. **Try a pattern.** Open the **Agentic AI Pattern Library** (`#/pattern-library`) from the footer. Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
+4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative. The [site's use-case page](content/pages/student-use-cases.md) identifies Microsoft technology to evaluate for each candidate and explains its role. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
 
-## From demonstrations to reusable patterns
+The separate **Learning area** (`#/learn`) lets readers inspect the prepared code. The Microsoft mappings are optional design references, not deployment requirements or entitlements.
 
-- **Today:** explore the university and its prepared, rules-based experiences. They use local state and do not call models or external services.
-- **Pattern learning:** open **Agentic AI Pattern Library** (`#/pattern-library`) from the footer. Its architecture catalogue, ten student lifecycle candidates and scale decision guide are separate from the hands-on Learning area. The [contributor architecture guide](docs/agentic-patterns.md) and [lifecycle use cases](docs/student-experience-use-cases.md) give more context and source references. These are conceptual designs, not working agent implementations.
-- **Future work:** separately scope and build agent prototypes against approved data and services. Evaluate identity, permissions, human oversight, safety, privacy, observability, cost, licensing and release readiness before any pilot or deployment.
+## Student journey map
 
-The [optional Microsoft mappings](docs/student-experience-use-cases.md#optional-microsoft-platform-mappings) follow the use cases. They explore roles for Microsoft 365, Dynamics 365, Microsoft Foundry and Microsoft IQ without making them requirements. Verify current capabilities and conditions before implementation; names in the guide do not imply connected services or entitlement.
+![Student journey map from choosing a programme through learning and support to graduation and lifelong learning, with university teams and supporting digital platforms shown below](prd/student-journey-map.png)
+
+The map gives the scenarios a shared context:
+
+- **Choosing and joining:** The Student Guide, application navigator and onboarding checklist illustrate how someone can compare programmes, understand their application status and prepare to start.
+- **Learning and progressing:** The student space and support navigator show how learners can find course information and the right support. Assessment and progression are represented as a concept.
+- **Beyond graduation:** Graduation and lifelong learning show where future scenarios could help with the transition to alumni and continuing education.
+
+The curve is illustrative; it does not measure student sentiment or outcomes. See the [lifecycle use cases](docs/student-experience-use-cases.md) for all ten scenarios and [Notices and attribution](NOTICE.md) for image reuse.
 
 ## Use the problem-statement skill
 
 The [problem-statement skill](.github/skills/problem-statement/SKILL.md) helps you draft or review a problem statement before choosing a solution. It covers the problem, stakeholders, measurable success and a check for solution bias. It works outside education and needs no scripts, service credentials or Pine View files.
 
-Visitors can download this same file from the Pattern Library overview. The site also links each architecture to a prepared demo walkthrough and identifies a Microsoft technology to evaluate for each lifecycle candidate.
+Visitors can download this same file from the Pattern Library overview.
 
 - **GitHub Copilot in VS Code:** Open this repository and start a chat with a skills-compatible harness. Select `/problem-statement` from the slash menu and add your context, for example: `/problem-statement Help me frame why new students are missing first-week tasks.` See [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills).
 - **GitHub Copilot CLI:** From the repository, run `copilot skill list` to confirm discovery, then ask Copilot to use the `problem-statement` skill with your notes.
@@ -104,10 +113,18 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `scenarios/prospective-student-guide/`: scenario, licensing assumptions and evidence status.
 - `docs/source-register.md`: claim and evidence process.
 
-Try the unsupported eligibility question in the guide or the evaluation fixtures in the transformation area. These fixtures illustrate desired behavior but do not evaluate an AI model or enforce security. For an actual agent, independently design and test identity, data access, safety, human oversight, evaluation and operations.
+## Disclaimers
 
-## Scope and release gate
+- **Fictional institution.** Pine View is not a real university or education provider. It does not accept applications, enrol students or issue qualifications. People, records, programmes and scenarios are illustrative unless stated otherwise.
+- **Prepared demos, not production systems.** Interactions use local rules and example data. They do not call AI models, connect to university systems or make real admissions, academic or wellbeing decisions. Evaluation examples do not test a live model or enforce security controls. Do not enter real student, personal, customer, commercial or research data, or credentials.
+- **No endorsement, advice or guarantees.** Microsoft references describe technologies to evaluate, not an endorsement, partnership, validated integration or licensing entitlement. Capabilities and terms can change. Costs and benefits are illustrative and unmeasured; they are not financial or licensing advice.
 
-The other five deep experiences, agent catalogue, complete value/licensing modeller and live AI integration in the PRDs remain future work. The sample value hypothesis is not evidence of benefit and is not a financial or licensing recommendation.
+Read the full [demonstration disclaimer](DISCLAIMER.md) and [third-party notices](NOTICE.md).
 
-All Microsoft product, availability and licensing claims added later must follow `prd/prd05-mcp-ms-learn.md` and be supported by current claim-specific primary sources; unverified claims must not be presented as fact. Legal, privacy, security and brand review is required before external/public release. The presenter provides the demonstration context; direct visitors to the public site may not receive that context. See `DISCLAIMER.md` and `NOTICE.md`.
+## Before a live pilot or public release
+
+Scope live agent work separately. Use approved data and independently validate identity, permissions, safety, human oversight, evaluation, monitoring, costs and operational readiness. Follow the [Microsoft evidence workflow](prd/prd05-mcp-ms-learn.md) for product, availability and licensing claims. Complete appropriate legal, privacy, security and brand review before external or public release.
+
+## Licence
+
+Original Pine View repository material is available under the [MIT License](LICENSE). Third-party assets, dependencies and trademarks are not relicensed; see [Notices and attribution](NOTICE.md) for applicable terms and exclusions.

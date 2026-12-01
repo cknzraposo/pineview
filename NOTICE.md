@@ -2,6 +2,8 @@
 
 Pine View University and its programme descriptions are fictional. The site's illustrations are original CSS and SVG; no third-party imagery is included.
 
+The [MIT License](LICENSE) covers original Pine View repository material. It does not grant rights to third-party material or trademarks. The [student journey reference image](prd/student-journey-map.png) is not part of the site and is excluded from the MIT grant; verify its provenance and permissions before reusing it.
+
 Microsoft product names and trademarks belong to Microsoft Corporation. Other project and dependency names are the property of their respective owners. Inclusion does not imply endorsement.
 
 The application depends on open-source packages listed in `package.json` and `package-lock.json`; their licence texts are distributed with their packages. Review all dependency and asset licences and any required attribution before public release.
