@@ -6,11 +6,9 @@ These problem statements are hypotheses to validate with learners, frontline sta
 
 ## Overall problem statement
 
-When prospective students compare programmes or applicants check what to do next, information may be spread across sources, channels and teams. Inconsistent terminology or hard-to-find requirements may leave them unsure which option or action applies.
+Prospective students struggle to get from interest to enrolment because information is scattered, study choices are complex and help isn't there when they need it, while staff rely on manual workarounds. Success is more students converting faster, with confidence and less manual effort.
 
-Registry, admissions, adviser and contact-centre staff may spend time finding information, explaining processes or preparing routine work, leaving less time for cases that require judgement or personal support.
-
-Use walkthroughs, enquiry reasons and staff task observations to confirm which problems occur, who is affected and how often. The accountable service owner for each slice, its baseline and its target must be confirmed locally.
+Treat the stated causes and desired outcomes as hypotheses to validate with learner walkthroughs, enquiry reasons and staff task observations. Define what conversion, faster progress, confidence and manual effort mean for the local journey, and compare them with the current experience. The accountable service owner for each slice, its baseline and its target must be confirmed locally.
 
 ---
 
