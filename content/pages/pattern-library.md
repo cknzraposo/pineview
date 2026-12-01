@@ -12,7 +12,7 @@ This library is for AI enablement leads, agentic AI leads, platform architects a
 
 - **[Follow the architecture walkthroughs](#/pattern-library/patterns).** Try all five patterns in prepared demos and see exactly what each example shows.
 - **[Browse student lifecycle use cases](#/pattern-library/use-cases).** Compare each candidate with a simpler alternative and see how Microsoft capabilities apply at every stage.
-- **[Use the decision guide](#/pattern-library/decision-guide).** Frame the problem without picking a technology, then try the Early student journey MVP pattern to decide what to test and when to proceed or stop.
+- **[Write a problem statement and PRD](#/pattern-library/decision-guide).** See what makes a strong problem statement, turn it into testable requirements, and use the Early student journey MVP pattern to decide what to test.
 
 ## Read and reuse on GitHub
 
@@ -28,4 +28,4 @@ Use the [student journey map](#/journey-map) to see the university context. Visi
 
 Start your team's AI factory exploration by writing a problem statement that doesn't assume a solution. Save the downloaded file as `SKILL.md` in a `problem-statement` folder in your harness's supported skills location. Ask it to apply the skill to a redacted or example brief. If your harness does not discover skills, attach the file as instructions instead.
 
-Try: “Use the problem-statement skill to frame why new students are missing first-week tasks.” Compare the response with the [decision guide](#/pattern-library/decision-guide), then try the relevant demo. The skill does not need credentials or a connection to university systems.
+Try: “Use the problem-statement skill to frame why new students are missing first-week tasks. Flag what is not yet known.” Compare the response with the worked example in the [decision guide](#/pattern-library/decision-guide). The skill does not need credentials or a connection to university systems.

@@ -3,11 +3,13 @@ id: adoption-decisions
 template: pattern-library
 eyebrow: Agentic AI Pattern Library
 title: Decision guide
-description: Describe the problem without naming a solution, then use evidence to decide what to try and whether to scale.
+description: Write an evidence-based problem statement and a testable product requirements document, then decide what to try and whether to scale.
 ---
 
 - [Problem-statement template](#problem-statement-template)
+- [What a good problem statement looks like](#what-a-good-problem-statement-looks-like)
 - [Choose the simplest viable option](#choose-the-simplest-viable-option)
+- [Turn the problem into a PRD](#turn-the-problem-into-a-prd)
 - [Early student journey MVP pattern](#early-student-journey-mvp-pattern)
 - [Decide when to move forward](#decide-when-to-move-forward)
 
@@ -15,14 +17,23 @@ description: Describe the problem without naming a solution, then use evidence t
 
 Copy and complete these four prompts before discussing an architecture:
 
-1. **Problem:** When [people] try to [goal] in [situation], [current difficulty] causes [observable consequence]. We know this from [evidence]; we still need to verify [unknowns].
+1. **Problem:** When [people] try to [goal] in [situation], they encounter [difficulty] and experience [observable consequence]. Record [evidence and who it covers] separately from [possible causes and unknowns].
 2. **Stakeholders:** [Learners and frontline staff] experience or support the work; [service owner] decides. Consult [learner representatives, data owners and relevant governance or accessibility roles].
-3. **Success:** [Observable user or service outcome] should improve against [baseline and comparison method] without worsening [quality, equity, accessibility or other guardrail]. Record the measure, evidence source and owner; agree a target before testing.
+3. **Success:** Record [observable outcome], [how to compare it with the current experience], [baseline], [agreed target] and [guardrail and how to check it]. If the baseline or target is missing, say so and record how to establish it.
 4. **Technology-neutral check:** Remove product names, models, agents and proposed solutions. Could a change to content, policy, staffing or process meet the need? If not, rewrite the statement.
 
-**Instead of:** "Deploy a chatbot to improve onboarding."
+### What a good problem statement looks like
 
-**Write:** "New students may receive conflicting first-week instructions and be unsure what to do next. Verify this with new students, orientation staff and service owners. Success means more students correctly identify their next step without more missed requirements or poorer access. The baseline and target are not yet established."
+**Weak brief:** "Deploy a chatbot to improve onboarding." This names a solution, but not the task that is failing, who is affected or what improvement would look like.
+
+**Worked example:** These numbers illustrate how to use evidence supplied in a brief. They are not Pine View findings or recommended targets.
+
+- **Problem:** In one intake's walkthrough using current first-week instructions, 7 of 12 new students identified their first required orientation task without help. Some mentioned different wording in their welcome email and timetable. This is a possible explanation, not a confirmed cause or a finding about other intakes.
+- **Stakeholders:** New students are affected, and orientation advisers support them. The onboarding service owner decides whether to proceed. Consult students using assistive technology and the owners of the welcome email and timetable.
+- **Success:** Compare equivalent walkthroughs on current and revised instructions, using comparable participants and the same scoring rule. The observed baseline is 7 of 12; the service owner's illustrative pilot target is at least 10 of 12 identifying the task without help. Check that the task is findable and understandable with a keyboard and a screen reader.
+- **Technology-neutral check:** Aligning the email and timetable language or consolidating the instructions into one accessible checklist could address the need. The problem does not require either approach or an AI system.
+
+**Review before handing it off:** Can you point to the evidence for the claim? Can someone compare the outcome with today's experience and check the guardrail? Would the statement still make sense if the proposed technology changed? If any answer is no, revise the statement or record the gap.
 
 ## Choose the simplest viable option
 
@@ -30,6 +41,25 @@ Copy and complete these four prompts before discussing an architecture:
 2. **Compare viable options.** Start with service or content improvements, existing capabilities or deterministic rules. Consider bounded agentic assistance only when interpreting varied requests or synthesising permitted evidence could improve on those options.
 3. **Limit autonomy.** Start with read-only information or drafts. Document what the system may access, where it must stop, who decides and how people get help.
 4. **Record the decision.** Consider user value, strategic fit, measurability, costs and readiness. Name an accountable owner, document what remains unknown and agree when to revisit the decision. Benefits never offset failed privacy, access, safety or human-accountability checks.
+
+## Turn the problem into a PRD
+
+A product requirements document (PRD) turns a validated need into a bounded proposal someone can test. Keep the problem and its evidence separate from the selected approach. For a pilot, one page can be enough.
+
+1. **Problem and owner:** Link the problem statement. Name the affected users, accountable service owner and unresolved evidence gaps.
+2. **Outcome and measurement:** Record the baseline, comparison method, target and guardrails. Distinguish the pilot outcome from acceptance criteria: a feature can pass its tests without improving the outcome.
+3. **Scope and options:** Define the task, users and exclusions. Record the simpler alternatives, what you will test first and why. If proposing AI, state what it must improve over the simpler option.
+4. **Requirements and acceptance criteria:** Specify observable behaviour on the normal path and when information is missing, conflicting or unavailable. Record applicable accessibility, data access, human judgement and fallback boundaries.
+5. **Readiness and decision:** List dependencies, risks, owners and what evidence would justify proceeding, revising or stopping. Keep unconfirmed assumptions visible.
+
+### Worked PRD excerpt: First-week orientation
+
+- **Scope and choice:** Test one read-only checklist for the first required orientation task in one intake. It gives students one place to verify the task. Compare it with an unchanged copy of the current instructions; aligning the existing wording alone is also a viable option. Do not collect student records, activate accounts or make decisions on a student's behalf.
+- **Requirement 1:** Show the first required task and its authoritative source. **Acceptance:** Given an approved, current instruction, when a student opens the checklist, then the task is labelled and its source is linked. Verify that students can find and understand it using a keyboard and a screen reader.
+- **Requirement 2:** Do not give an unverified instruction. **Acceptance:** Given no current instruction, or conflicting instructions, when the checklist is opened, then it says the task cannot be confirmed and provides the orientation contact rather than guessing.
+- **Pilot decision:** The onboarding service owner confirms content ownership and a usable fallback before testing. Compare with the worked problem statement's baseline and target; passing the acceptance tests alone does not justify rollout. Keep the checklist without adding AI if it meets the outcome and guardrail. Revise or stop if it falls short.
+
+For a fuller example with requirements and acceptance scenarios, see the [Early student journey MVP specification on GitHub](https://github.com/cknzraposo/pineview/blob/master/prd/prd07-early-student-journey-mvp.md).
 
 ## Early student journey MVP pattern
 
