@@ -6,7 +6,9 @@ title: Student lifecycle use cases
 description: Ten candidates, each with a human need, a simpler alternative and a decision about what to test next.
 ---
 
-Every Pine View case study maps a university need to Microsoft capabilities and explains the role of each capability. These are design examples, not live integrations: prepared demos use local rules and example data. No baseline, target or benefit has been established. Start with the [architecture walkthroughs](#/pattern-library/patterns), and use the [decision guide](#/pattern-library/decision-guide) to evaluate each candidate.
+Every Pine View case study maps a university need to Microsoft capabilities and explains the role of each capability. These are design examples, not live integrations: prepared demos use local rules and example data. No baseline, target or benefit has been established. Start with the [architecture walkthroughs](#/pattern-library/patterns) to explore the underlying designs.
+
+Use the [decision guide](#/pattern-library/decision-guide) to evaluate each candidate. Its Early student journey MVP pattern shows how to compare study discovery, application navigation and staff workflow support, then test one slice.
 
 - [Choosing and joining](#choosing-and-joining)
 - [Learning and progressing](#learning-and-progressing)

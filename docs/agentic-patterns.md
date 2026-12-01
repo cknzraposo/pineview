@@ -2,9 +2,18 @@
 
 Start with a human need, not a product. AI enablement leads and agentic AI leads can use this library to frame opportunities and assign ownership. Platform architects and engineers can use it to identify reusable controls and decide what to test. These are conceptual designs, not deployed agents or controls. Pine View's prepared examples use local rules and data.
 
+For the walkthroughs and prepared examples, open the [Pattern Library on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library).
+
 1. [Read the architecture catalogue](#architecture-catalogue).
 2. [Frame the problem and decide whether to build](#problem-statement-template).
 3. [Apply the patterns to the ten student lifecycle stages](student-experience-use-cases.md). Every case study maps the design to Microsoft capabilities and explains how they apply.
+4. [Reuse the Early student journey MVP pattern](#early-student-journey-mvp) to compare study discovery, application navigation and staff workflow support before selecting one slice.
+
+## Early student journey MVP
+
+Read the [pattern and copyable decision record in Markdown](../content/pages/adoption-decisions.md#early-student-journey-mvp-pattern), or open the [Decision Guide on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library/decision-guide) and choose **Early student journey MVP pattern**.
+
+Supporting material: [problem statements](../prd/prd07-early-student-journey-problem-statement.md), [discovery and option-pack template](../prd/prd07-early-student-journey-mvp-options.md), [MVP strawman](../prd/prd07-early-student-journey-mvp-strawman.md) and [draft requirements and acceptance scenarios](../prd/prd07-early-student-journey-mvp.md). These are adaptable examples, not findings about an institution or commitments to build.
 
 ## Architecture catalogue
 

@@ -8,8 +8,10 @@ The site pairs a simulated university with a separate **Agentic AI Pattern Libra
 
 1. **Start with a human need.** Use the [problem-statement skill](#use-the-problem-statement-skill) to define the problem, identify stakeholders and describe measurable success without assuming AI is the answer.
 2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all ten stages. The footer's **For colleagues** link leads to teaching, research and registry examples.
-3. **Try a pattern.** Open the **Agentic AI Pattern Library** (`#/pattern-library`) from the footer. Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
+3. **Try a pattern.** Open the [Agentic AI Pattern Library on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library), or read the [pattern library in Markdown](docs/agentic-patterns.md). Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
 4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative and maps the design to Microsoft capabilities. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
+
+To compare study discovery, application navigation and staff workflow support, use the [Decision Guide on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library/decision-guide) and choose **Early student journey MVP pattern**, or [read and copy the pattern in Markdown](content/pages/adoption-decisions.md#early-student-journey-mvp-pattern).
 
 The separate **Learning area** (`#/learn`) lets readers inspect the prepared code. The [Microsoft platform mappings](docs/student-experience-use-cases.md#microsoft-platform-mappings) are a core part of the showcase, not a claim that the demos run those services or that institutions are entitled to use them.
 
@@ -88,7 +90,7 @@ Use focused searches and retrieve primary sources for material claims; record ev
 
 ## Deploy to GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` tests and builds on pushes to `main` or `master` and deploys through GitHub Pages. Pull requests build and test without deploying. Create or connect a GitHub repository, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
+The workflow in `.github/workflows/pages.yml` tests and builds on pushes to `main` or `master`. It deploys to GitHub Pages only from the default branch (`master` in this repository); pull requests build and test without deploying. Create or connect a GitHub repository, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
 
 If the build succeeds but `deploy-pages` reports **404 Not Found**, check that Pages is enabled and **Source** is set to **GitHub Actions**, not **Deploy from a branch**. Confirm that the `github-pages` environment allows the branch you are deploying. After correcting the settings, re-run the failed deployment or run **Build and deploy Pages** from the **Actions** tab.
 

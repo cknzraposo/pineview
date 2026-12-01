@@ -12,7 +12,11 @@ This library is for AI enablement leads, agentic AI leads, platform architects a
 
 - **[Follow the architecture walkthroughs](#/pattern-library/patterns).** Try all five patterns in prepared demos and see exactly what each example shows.
 - **[Browse student lifecycle use cases](#/pattern-library/use-cases).** Compare each candidate with a simpler alternative and see how Microsoft capabilities apply at every stage.
-- **[Use the decision guide](#/pattern-library/decision-guide).** Write a problem statement without picking the technology, then decide what to test, when to scale and when to stop.
+- **[Use the decision guide](#/pattern-library/decision-guide).** Frame the problem without picking a technology, then try the Early student journey MVP pattern to decide what to test and when to proceed or stop.
+
+## Read and reuse on GitHub
+
+Open the [Pine View GitHub repository](https://github.com/cknzraposo/pineview) for the source, or go straight to the [pattern library Markdown and supporting documents](https://github.com/cknzraposo/pineview/blob/master/docs/agentic-patterns.md).
 
 ## Keep the design separate from the demo
 
