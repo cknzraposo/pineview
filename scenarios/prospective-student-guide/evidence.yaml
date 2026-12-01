@@ -1,7 +1,15 @@
 scenario: prospective-student-guide
 status: simulated
-claims: []
+claims:
+  - claim_id: PV-GUIDE-FOUNDRY-001
+    claim: Foundry Agent Service can use a Foundry IQ knowledge base for cited retrieval.
+    status: conditional
+    source_title: Connect a Foundry IQ knowledge base to Foundry Agent Service
+    source_url: https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect
+    source_last_checked: "2026-12-01"
+    conditions:
+      - Verify supported sources, agent configuration, access and feature status.
+      - Limit this design to approved public programme information.
 notes:
-  - No material Microsoft product, availability, configuration or entitlement claims are made in this scenario.
-  - Validate and record each such claim with current official evidence before adding it.
+  - This is a conceptual platform mapping, not a live integration or an entitlement claim.
   - Synthetic catalogue entries are fictional scenario data, not official sources.

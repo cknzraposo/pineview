@@ -70,11 +70,14 @@ test('all authored pages satisfy the content contract', async () => {
   }
 });
 
-test('each published journey case has a sourced Microsoft option and only relevant prepared demo links', async () => {
+test('each published journey case matches its required, sourced Microsoft mapping and prepared demo status', async () => {
   const file = 'student-use-cases.md';
   const { body } = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));
   const chapters = [...body.matchAll(/^## (.+)$/gm)];
-  deepStrictEqual(chapters.map(([, title]) => title), [...journeyChapters, 'Optional Microsoft platform mappings']);
+  deepStrictEqual(chapters.map(([, title]) => title), [...journeyChapters, 'Microsoft platform mappings']);
+  const mapping = /^- \*\*Microsoft capability mapping:\*\* (.+)$/gm;
+  const contributorGuide = await readFile(join('docs', 'student-experience-use-cases.md'), 'utf8');
+  deepStrictEqual([...body.matchAll(mapping)].map(([, text]) => text), [...contributorGuide.matchAll(mapping)].map(([, text]) => text));
 
   const stages = [...body.matchAll(/^### (.+)$/gm)];
   deepStrictEqual(stages.map(([, title]) => title), journeyStages.map(({ label }) => label));
@@ -84,7 +87,7 @@ test('each published journey case has a sourced Microsoft option and only releva
     deepStrictEqual(chapter?.[1], stage.chapter);
     const end = Math.min(stages[index + 1]?.index ?? body.length, chapters.find(({ index }) => index > heading.index)?.index ?? body.length);
     const entry = body.slice(heading.index, end);
-    match(entry, /^- \*\*Microsoft technology to evaluate:\*\* \[[^\]]+\]\(https:\/\/learn\.microsoft\.com\/[^)\r\n]+\)/m, stage.label);
+    match(entry, /^- \*\*Microsoft capability mapping:\*\* \[[^\]]+\]\(https:\/\/learn\.microsoft\.com\/[^)\r\n]+\)/m, stage.label);
     const links = [...entry.matchAll(/\]\((#\/[^)]+)\)/g)].map(([, link]) => link);
     if (stage.status === 'concept') {
       deepStrictEqual(links, []);

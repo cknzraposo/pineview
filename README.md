@@ -9,9 +9,9 @@ The site pairs a simulated university with a separate **Agentic AI Pattern Libra
 1. **Start with a human need.** Use the [problem-statement skill](#use-the-problem-statement-skill) to define the problem, identify stakeholders and describe measurable success without assuming AI is the answer.
 2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all ten stages. The footer's **For colleagues** link leads to teaching, research and registry examples.
 3. **Try a pattern.** Open the **Agentic AI Pattern Library** (`#/pattern-library`) from the footer. Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
-4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative. The [site's use-case page](content/pages/student-use-cases.md) identifies Microsoft technology to evaluate for each candidate and explains its role. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
+4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative and maps the design to Microsoft capabilities. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
 
-The separate **Learning area** (`#/learn`) lets readers inspect the prepared code. The Microsoft mappings are optional design references, not deployment requirements or entitlements.
+The separate **Learning area** (`#/learn`) lets readers inspect the prepared code. The [Microsoft platform mappings](docs/student-experience-use-cases.md#microsoft-platform-mappings) are a core part of the showcase, not a claim that the demos run those services or that institutions are entitled to use them.
 
 ## Student journey map
 
@@ -114,7 +114,7 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `src/features/TransformationDetails.tsx`: interactive comparison and evaluation examples.
 - `src/features/JourneyMap.tsx` and `src/journey-map.ts`: lifecycle map, prepared-example links and conceptual stages.
 - [Agentic pattern library](docs/agentic-patterns.md): reusable architectures, problem-statement template and adoption decisions.
-- [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, with optional platform mappings.
+- [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, each with a Microsoft capability mapping.
 - `src/App.tsx`: route composition, shared site shell and page templates.
 - `src/guide.test.ts`: matching and source behavior tests.
 - `src/content.test.ts`: Markdown metadata, links and required-page validation.

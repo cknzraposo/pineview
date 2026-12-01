@@ -11,7 +11,7 @@ description: Start with a university problem. Reuse an architecture only if it h
 This library is for AI enablement leads, agentic AI leads, platform architects and engineers working with learners, educators and service teams.
 
 - **[Follow the architecture walkthroughs](#/pattern-library/patterns).** Try all five patterns in prepared demos and see exactly what each example shows.
-- **[Browse student lifecycle use cases](#/pattern-library/use-cases).** Compare each candidate with a simpler alternative, then see which Microsoft technology to evaluate and why.
+- **[Browse student lifecycle use cases](#/pattern-library/use-cases).** Compare each candidate with a simpler alternative and see how Microsoft capabilities apply at every stage.
 - **[Use the decision guide](#/pattern-library/decision-guide).** Write a problem statement without picking the technology, then decide what to test, when to scale and when to stop.
 
 ## Keep the design separate from the demo
