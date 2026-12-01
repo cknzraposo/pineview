@@ -6,7 +6,7 @@ title: Student lifecycle use cases
 description: Ten candidates, each with a human need, a simpler alternative and a decision about what to test next.
 ---
 
-These are hypotheses for discovery. No baseline, target or benefit has been established. A prepared example illustrates the experience with local rules or example data; it does not implement the proposed agent. Start with the [architecture patterns](#/pattern-library/patterns), and use the [decision guide](#/pattern-library/decision-guide) to evaluate each candidate.
+These are hypotheses for discovery. No baseline, target or benefit has been established. A prepared example illustrates the experience with local rules or example data; it does not implement the proposed agent. The **Microsoft technology to evaluate** line in each case describes a possible implementation, not what the demo runs. Start with the [architecture walkthroughs](#/pattern-library/patterns), and use the [decision guide](#/pattern-library/decision-guide) to evaluate each candidate.
 
 - [Choosing and joining](#choosing-and-joining)
 - [Learning and progressing](#learning-and-progressing)
@@ -22,6 +22,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More learners identify relevant options and a next step, with no increase in mistaken eligibility expectations. Compare against the current catalogue.
 - **Candidate and simpler alternative:** Compare knowledge-grounded guidance with improved catalogue filters. Use only approved public content and optional session preferences. Advisers handle eligibility; do not retain a prospect profile or promise admission.
 - **Decision:** Keep the filters if they meet the need. Test that the guidance cites current sources and routes unsupported questions to an adviser. **Prepared example:** [Student Guide](#/demo).
+- **Microsoft technology to evaluate:** [Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq) for cited retrieval from the published programme catalogue. Keep admissions decisions and applicant records outside the knowledge base.
 
 ### Apply
 
@@ -30,6 +31,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More applicants correctly identify their next step, with no cross-applicant disclosure or false missing requirements. Compare against the current status view.
 - **Candidate and simpler alternative:** Compare authorised status explanation with clearer status labels and fixed links. Read only the verified applicant's permitted record, showing confirmed facts and a timestamp. Staff handle disputes; do not submit material or decide eligibility.
 - **Decision:** Defer if access or freshness cannot be established. Test delayed, incomplete and unauthorised records before a pilot. **Prepared example:** [Application guidance](#/application).
+- **Microsoft technology to evaluate:** [Microsoft Entra](https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview) for applicant sign-in using an appropriate tenant configuration. The application service must still check that the caller may read that specific record. Start with fixed next-step rules.
 
 ### Assess and offer
 
@@ -38,6 +40,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** Reduce median preparation time without increasing policy mismatches, missing evidence or rework. Time comparable cases under the current process.
 - **Candidate and simpler alternative:** Compare a human-reviewed draft summary with a structured manual evidence checklist. Limit staff to assigned cases and cite the applicable policy. Reviewers assess eligibility and make offers; do not rank applicants, recommend outcomes or send messages.
 - **Decision:** Revise or stop if reviewers miss errors or reviewing the draft erases the time saved. **Prepared example:** [Staff-review scenario](#/application).
+- **Microsoft technology to evaluate:** [Copilot Studio on the Microsoft Copilot harness](https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-human-in-the-loop) for a staff review gate on the prepared evidence. The gate does not give the workflow authority to assess eligibility or issue an offer.
 
 ### Accept and enrol
 
@@ -46,6 +49,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More offer holders sequence their next actions correctly without more skipped requirements. Compare with current instructions.
 - **Candidate and simpler alternative:** Compare read-only checklist coordination with a deterministic checklist by offer type. Show authorised offer, enrolment and fee-readiness statuses and who owns each step. Staff resolve exceptions; students act in the official service. Do not accept offers, change enrolments or collect payment.
 - **Decision:** Prefer the basic checklist if it meets the goal. Defer cross-service coordination unless it clearly flags stale or contradictory data. **Prepared example:** [Onboarding checklist](#/onboarding).
+- **Microsoft technology to evaluate:** [Power Automate cloud flows](https://learn.microsoft.com/en-us/power-automate/overview-cloud) for deterministic coordination of read-only status checks across approved services. Confirm interface access and keep offer acceptance, payments and enrolment changes in the owning systems.
 
 ### Onboard and orient
 
@@ -54,6 +58,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More students identify their next step and confirm first-week readiness, without hiding unresolved prerequisites or reducing access for any group assessed. Compare with current instructions.
 - **Candidate and simpler alternative:** Compare read-only checklist coordination, with approved orientation guidance, against an accessible standard checklist. Show permitted access and timetable statuses; each service owner resolves its exceptions. Do not activate accounts, perform institutional identity checks or change records.
 - **Decision:** Pilot only if a partial outage still leaves an accurate view and a usable human route, and the simpler checklist falls short. **Prepared example:** [Onboarding experience](#/onboarding).
+- **Microsoft technology to evaluate:** [Power Automate cloud flows](https://learn.microsoft.com/en-us/power-automate/overview-cloud) for orchestrating approved timetable and access checks. Keep dependency rules deterministic and mark steps unknown when a source is unavailable.
 
 ## Learning and progressing
 
@@ -64,6 +69,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** Students locate current course sources more reliably or quickly, without more misleading answers, inaccessible content or academic integrity incidents. Compare with the current layout.
 - **Candidate and simpler alternative:** Compare knowledge-grounded guidance with clearer module pages and a maintained FAQ. Use only current materials within verified course access. Staff resolve conflicts and assess work; do not do assessed work, reveal restricted materials or change grades.
 - **Decision:** Stop or revise if course isolation cannot be verified or the guidance adds no value over the revised layout. **Prepared example:** [Student space](#/student).
+- **Microsoft technology to evaluate:** [Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq) for cited retrieval from approved course materials. Verify source support and course-level access in the actual configuration before a pilot.
 
 ### Assess and progress
 
@@ -72,6 +78,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More students distinguish confirmed, pending and unknown states and find the right adviser, with no incorrect grade or progression statements. Compare with the current records view.
 - **Candidate and simpler alternative:** Compare authorised status explanation with clearer results pages and policy links. Use the verified student's visible records and current policy; staff interpret exceptions. Do not grade, forecast or decide progression.
 - **Decision:** Defer if official and provisional data cannot be distinguished. Stop if the design misstates consequential facts. **Concept only.**
+- **Microsoft technology to evaluate:** [Microsoft Entra](https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview) for sign-in to a read-only progression view. The records service must enforce student-level access and supply official statuses; sign-in does not verify a grade.
 
 ### Support and retain
 
@@ -80,6 +87,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More learners find the right contact without more misrouting or sensitive disclosures. Compare with the current directory using example requests.
 - **Candidate and simpler alternative:** Compare published, knowledge-grounded signposting with an accessible topic-based directory. Put direct and urgent human help routes outside the assistant. Do not collect case histories, profile, triage or make wellbeing decisions; people handle individual cases.
 - **Decision:** Keep the directory if it works as well. Stop if guidance delays urgent contact, misroutes safety-sensitive requests or invites unnecessary disclosures. **Prepared example:** [Support options](#/support).
+- **Microsoft technology to evaluate:** [Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq) for cited retrieval from the approved support directory, only if the simpler directory falls short. Keep sensitive case data and urgent routing outside model control.
 
 ## Beyond graduation
 
@@ -90,6 +98,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More students identify their verified status and next action without more incorrect completion statements. Compare with current graduation information.
 - **Candidate and simpler alternative:** Compare authorised status explanation with separate completion and ceremony communications. Use only the student's permitted official status and published event details. Registry confirms completion; do not award credentials, book events or change records.
 - **Decision:** Defer until official completion and event statuses have distinct meanings and owners. Stop if registration is presented as proof of completion. **Concept only.**
+- **Microsoft technology to evaluate:** [Microsoft Entra](https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview) for sign-in before displaying student-specific information. Use the authorised records service for completion and keep public ceremony details separate.
 
 ### Alumni and lifelong learning
 
@@ -98,6 +107,7 @@ These are hypotheses for discovery. No baseline, target or benefit has been esta
 - **Success:** More people identify a current option matching their stated needs without more outdated suggestions or unwanted follow-up. Compare against the public course directory.
 - **Candidate and simpler alternative:** Compare knowledge-grounded guidance with better filters. Use published offerings and voluntarily supplied session preferences. Advisers handle suitability; do not reuse student history, retain profiles, enrol people or send outreach.
 - **Decision:** Keep the filters unless guidance improves outcomes on realistic tasks. Stop if it requires unauthorised profile reuse or unsolicited contact. **Concept only.**
+- **Microsoft technology to evaluate:** [Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq) for cited retrieval from a current public short-course catalogue. No alumni profile or sign-in is needed for this candidate.
 
 ## Optional Microsoft platform mappings
 

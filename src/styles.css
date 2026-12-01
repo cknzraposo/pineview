@@ -577,6 +577,8 @@ select {
   border-top: 1px solid var(--border);
 }
 .markdown-body--pattern-library h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.pattern-library-download { margin: var(--space-4) 0 0; }
+.pattern-library-download a { text-align: center; }
 
 @media (max-width: 850px) {
   .site-header__inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: var(--space-3); padding-block: var(--space-4); }

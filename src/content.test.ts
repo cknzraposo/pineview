@@ -70,7 +70,7 @@ test('all authored pages satisfy the content contract', async () => {
   }
 });
 
-test('the published use cases follow the journey and link only to relevant prepared examples', async () => {
+test('each published journey case has a sourced Microsoft option and only relevant prepared demo links', async () => {
   const file = 'student-use-cases.md';
   const { body } = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));
   const chapters = [...body.matchAll(/^## (.+)$/gm)];
@@ -84,6 +84,7 @@ test('the published use cases follow the journey and link only to relevant prepa
     deepStrictEqual(chapter?.[1], stage.chapter);
     const end = Math.min(stages[index + 1]?.index ?? body.length, chapters.find(({ index }) => index > heading.index)?.index ?? body.length);
     const entry = body.slice(heading.index, end);
+    match(entry, /^- \*\*Microsoft technology to evaluate:\*\* \[[^\]]+\]\(https:\/\/learn\.microsoft\.com\/[^)\r\n]+\)/m, stage.label);
     const links = [...entry.matchAll(/\]\((#\/[^)]+)\)/g)].map(([, link]) => link);
     if (stage.status === 'concept') {
       deepStrictEqual(links, []);

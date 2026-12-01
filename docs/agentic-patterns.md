@@ -66,7 +66,7 @@ The AI factory would maintain shared patterns, policy and permission checks, eva
 
 ## Problem statement template
 
-Copy this before discussing a solution:
+Copy this before discussing a solution, or use the [problem-statement skill](../.github/skills/problem-statement/SKILL.md) to draft or review it with an agent. The [README](../README.md#use-the-problem-statement-skill) explains how to load it in this repository or another harness.
 
 1. **Problem:** When [people] try to [goal] in [situation], [current friction] causes [observable consequence]. We know this from [evidence]; we still need to validate [unknowns].
 2. **Stakeholders:** [Affected learners and frontline staff] experience or support the work; [service owner] is accountable; consult [learner representatives, data owners and relevant governance or accessibility roles].

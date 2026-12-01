@@ -8,9 +8,15 @@ description: Five repeatable designs, from explaining approved information to pr
 
 Keep identity, access checks, recorded facts, calculations and policy rules outside model judgement. A model may help interpret a variable request or explain approved results, but only when that adds value over a simpler approach.
 
+Try the prepared examples below to see a pattern's key behaviour. Each runs locally with example data; none implements a live agent or proves that its proposed controls work.
+
 ## Knowledge-grounded guidance
 
 **Use it** when answers are in approved content but people struggle to find or compare them. Prefer navigation, filters or a maintained FAQ when those meet the need.
+
+**Follow along:** In the [Student Guide](#/demo), choose **Environment & climate** and **Online**, then select **Show study options**. On the Climate and Communities result, open **See where this information comes from**. Then select **Ask an admission eligibility question**.
+
+**Look for:** A source supports the programme match, but not an eligibility decision. The guide points you to an adviser rather than guessing; it does not contact anyone.
 
 **Flow:** Receive a question, retrieve current sources the caller may see, and return a cited explanation and next step. A content owner maintains access scope and effective dates. Do not infer personal status or eligibility.
 
@@ -20,6 +26,10 @@ Keep identity, access checks, recorded facts, calculations and policy rules outs
 
 **Use it** when someone needs help interpreting their own status. Prefer a plain-language status view with fixed next-step links when the states and actions are stable.
 
+**Follow along:** In the [application navigator](#/application), open **Presenter controls**. Under **Application scenario**, choose **One item is needed**, then switch to **Staff review needed**.
+
+**Look for:** A missing item gives the applicant a next step; a review case directs them to an adviser instead of predicting the outcome. The preset is not a real record or an authorisation check.
+
 **Flow:** Verify identity and record-level access, read the authoritative status and timestamp, apply maintained next-step rules, and explain the verified result. Do not calculate eligibility, predict decisions or modify records.
 
 **Fallback and evidence:** Withhold details on denied access. Mark missing or stale data as unknown and send disputes to the record owner. Reuse the read contract and freshness rules. Test cross-user access and whether pending decisions are incorrectly shown as final.
@@ -27,6 +37,10 @@ Keep identity, access checks, recorded facts, calculations and policy rules outs
 ## Read-only checklist coordination
 
 **Use it** when steps depend on several services. Prefer a static checklist for a common path or deterministic rules where the states can already be combined reliably.
+
+**Follow along:** In the [application navigator](#/application), open **Presenter controls** and choose **One item is needed**. Follow **getting ready to start** to see the disabled checklist. Select **Back to application status**, reopen **Presenter controls**, choose **Ready to start**, then select **Prepare to start**.
+
+**Look for:** The same checklist is now available. Checking a task updates only the demo's progress; it does not confirm enrolment or activate an account.
 
 **Flow:** Read statuses the user may see and apply maintained dependency rules. Show confirmed, pending and unknown steps with their owners and freshness. Keep all transactions in the authoritative services; the checklist has no write permission.
 
@@ -36,6 +50,10 @@ Keep identity, access checks, recorded facts, calculations and policy rules outs
 
 **Use it** to prepare evidence or a draft where accountable judgement is needed. Prefer a form or standard template for predictable cases.
 
+**Follow along:** In the [registry workspace](#/registry), choose **Late supporting information**, select **Find guidance with assistance**, inspect **View source**, then select **Route for staff decision**.
+
+**Look for:** The workspace shows the policy and a prepared response, then flags the exception for a person. It sends nothing and changes no case record.
+
 **Flow:** Verify staff and case access, assemble the applicable policy and evidence, and prepare a sourced draft with gaps called out. An authorised reviewer revises, approves or rejects the actual version. Separate the permissions to read, review and perform any separately approved action.
 
 **Fallback and evidence:** Rejection, expired approval, changed evidence or failed permissions stop the action. Reuse review states and audit records. Test duplicate requests, stale drafts and whether reviewers can spot and correct errors without undue effort.
@@ -43,6 +61,10 @@ Keep identity, access checks, recorded facts, calculations and policy rules outs
 ## Governed university-data insights
 
 **Use it** to explore approved aggregate measures for planning or pilot evaluation. Prefer an existing report for fixed questions. Do not score individual learners.
+
+**Follow along:** In the [research workspace](#/research-workspace), select **Review observations**. Subtract the first reading from the second at each location, then compare your mean with the **1.7** shown. Open **Inspect the prepared code example** to check how it was calculated.
+
+**Look for:** The rows and the calculation are inspectable. The result describes only those readings; a researcher still decides what it means. The demo does not query institutional data or enforce disclosure controls.
 
 **Flow:** Authorise the question and data scope, resolve an agreed measure, calculate it deterministically and apply disclosure controls. Return the definition, population, freshness and limitations; the data steward or service lead interprets the result.
 

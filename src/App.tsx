@@ -19,6 +19,7 @@ import { SupportNavigator } from './features/SupportNavigator';
 import { JourneyProvider, useJourney } from './features/JourneyProvider';
 import type { ProgrammeId } from '../data/demo/prospective-student-guide/catalogue.ts';
 import campusIllustration from './assets/pine-view-campus.svg';
+import problemStatementSkillUrl from '../.github/skills/problem-statement/SKILL.md?url&no-inline';
 
 function currentPage(): Page {
   return pageFromHash(window.location.hash);
@@ -133,7 +134,12 @@ function PatternLibraryPage({ page }: { page: PageContent }) {
           </li>)}
         </ul>
       </nav>
-      <MarkdownContent page={page} className="markdown-body--pattern-library" />
+      <div>
+        <MarkdownContent page={page} className="markdown-body--pattern-library" />
+        {page.id === 'pattern-library' && <p className="pattern-library-download">
+          <a className="button button--secondary" href={problemStatementSkillUrl} download="SKILL.md">Download the problem-statement skill (Markdown)</a>
+        </p>}
+      </div>
     </div>
   </main>;
 }

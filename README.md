@@ -16,6 +16,16 @@ The **student journey map** connects discovery, application, learning, support, 
 
 The [optional Microsoft mappings](docs/student-experience-use-cases.md#optional-microsoft-platform-mappings) follow the use cases. They explore roles for Microsoft 365, Dynamics 365, Microsoft Foundry and Microsoft IQ without making them requirements. Verify current capabilities and conditions before implementation; names in the guide do not imply connected services or entitlement.
 
+## Use the problem-statement skill
+
+The [problem-statement skill](.github/skills/problem-statement/SKILL.md) helps you draft or review a problem statement before choosing a solution. It covers the problem, stakeholders, measurable success and a check for solution bias. It works outside education and needs no scripts, service credentials or Pine View files.
+
+Visitors can download this same file from the Pattern Library overview. The site also links each architecture to a prepared demo walkthrough and identifies a Microsoft technology to evaluate for each lifecycle candidate.
+
+- **GitHub Copilot in VS Code:** Open this repository and start a chat with a skills-compatible harness. Select `/problem-statement` from the slash menu and add your context, for example: `/problem-statement Help me frame why new students are missing first-week tasks.` See [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills).
+- **GitHub Copilot CLI:** From the repository, run `copilot skill list` to confirm discovery, then ask Copilot to use the `problem-statement` skill with your notes.
+- **Another harness:** Copy the `problem-statement` folder to a discovery location supported by your [Agent Skills](https://agentskills.io/specification)-compatible harness. If it does not support skill discovery, attach or paste the `SKILL.md` instructions and ask the agent to apply them to your notes.
+
 ## Maintain page content
 
 Edit the Markdown pages in `content/pages/`. The `id`, `template`, `eyebrow`, `title` and `description` frontmatter fields identify and configure each page; write its visible copy in the Markdown body. Preview your changes with `npm run dev`. See [the content authoring guide](docs/content-authoring.md) for supported links, headings, image paths and templates.
