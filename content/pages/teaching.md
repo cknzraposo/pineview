@@ -12,4 +12,4 @@ The studio does not generate or publish course material. An academic remains res
 
 To compare approaches, first outline an activity using a simple template: learning goal, approved source, learner task and accessibility check. Then inspect the studio draft against the same criteria. If any item fails, request revision rather than accepting a faster draft.
 
-[See the teaching and learning decision in the transformation portfolio](#/explore/portfolio).
+[Back to teaching and learning: demo and delivery](#/explore/hills/teaching-and-learning/delivery)

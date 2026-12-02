@@ -10,4 +10,4 @@ Choose a service case to see relevant guidance and a prepared response. Routine 
 
 The assistant prepares information for review. It does not send responses, change case records or make academic decisions.
 
-[See the staff service decision in the transformation portfolio](#/explore/portfolio).
+[Back to staff service delivery: demo and delivery](#/explore/hills/staff-service-delivery/delivery)

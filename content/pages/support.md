@@ -26,4 +26,4 @@ Explore [study options](#/study) and [student life](#/student-life) to see how a
 
 Use the support guide below to explore a next step without entering personal information.
 
-For service teams: [see the student-success decision in the transformation portfolio](#/explore/portfolio).
+For service teams: [back to student success: demo and delivery](#/explore/hills/student-success/delivery).

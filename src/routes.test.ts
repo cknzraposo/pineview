@@ -1,17 +1,37 @@
 import { test } from 'node:test';
-import { strictEqual } from 'node:assert';
+import { deepStrictEqual, strictEqual } from 'node:assert';
 import { pageIds, pageRoutes } from './content/types.ts';
-import { pageFromHash } from './routes.ts';
+import { hillDirectory, hillHref, isHillId } from './hill-routes.ts';
+import { routeFromHash } from './routes.ts';
 
 test('opens the university homepage by default', () => {
   for (const hash of ['', '#/', '#/unknown']) {
-    strictEqual(pageFromHash(hash), 'home');
+    deepStrictEqual(routeFromHash(hash), { kind: 'page', page: 'home' });
   }
 });
 
 test('resolves every authored route, including nested study-area pages', () => {
   for (const page of pageIds) {
     const hash = page === 'home' ? '#/' : `#/${pageRoutes[page]}`;
-    strictEqual(pageFromHash(hash), page);
+    deepStrictEqual(routeFromHash(hash), { kind: 'page', page });
+  }
+});
+
+test('opens both shareable views for every hill without shadowing its demo URL', () => {
+  for (const id of Object.keys(hillDirectory).filter(isHillId)) {
+    deepStrictEqual(routeFromHash(hillHref(id)), { kind: 'hill', id, view: 'decision' });
+    deepStrictEqual(routeFromHash(hillHref(id, 'delivery')), { kind: 'hill', id, view: 'delivery' });
+    const page = hillDirectory[id].demo;
+    deepStrictEqual(routeFromHash(`#/${pageRoutes[page]}`), { kind: 'page', page });
+  }
+  strictEqual(hillHref('student-onboarding', 'delivery'), '#/explore/hills/student-onboarding/delivery');
+});
+
+test('an unknown hill or invalid view goes back to the showcase index', () => {
+  for (const hash of [
+    '#/explore/hills', '#/explore/hills/', '#/explore/hills/missing', '#/explore/hills/toString',
+    '#/explore/hills/student-success/other', '#/explore/hills/student-success/delivery/more',
+  ]) {
+    deepStrictEqual(routeFromHash(hash), { kind: 'page', page: 'explore' }, hash);
   }
 });

@@ -10,4 +10,4 @@ Explore curated project notes, inspect a small set of example readings and prepa
 
 The workspace does not connect to research systems, external collaborators or compute services. Researchers remain responsible for methods, permissions, interpretation and publication.
 
-[See the research services decision in the transformation portfolio](#/explore/portfolio).
+[Back to research services: demo and delivery](#/explore/hills/research-services/delivery)
