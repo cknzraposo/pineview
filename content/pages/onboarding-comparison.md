@@ -1,0 +1,11 @@
+---
+id: onboarding-comparison
+template: editorial
+eyebrow: Transformation hill / Student onboarding
+title: Will new students be ready for day one?
+description: Try the same example across three approaches. Then see what evidence would justify changing how the university supports new students.
+---
+
+Once students accept an offer, they may have to pull together enrolment, timetable, course access and orientation instructions from several services. The onboarding service owner would coordinate those hand-offs; each team would still own its steps and resolve exceptions.
+
+This is a prepared comparison with invented statuses and outcomes. Actual costs are not estimated. It uses no student records, live systems or AI. [Try the student checklist](#/onboarding), [return to the transformation overview](#/explore) or [see how this hill connects to the others](#/explore/portfolio).

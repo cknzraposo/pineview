@@ -1,0 +1,15 @@
+scenario: staff-service-delivery
+status: discovery-only
+evidence:
+  - id: PV-STAFF-COMPARISON
+    category: synthetic-data
+    source: ../../data/demo/transformation-portfolio.ts
+    limitation: Invented handling times and first-pass outcomes; not service evidence. No cost estimate.
+  - id: PV-STAFF-REVIEW
+    category: prepared-interaction
+    source: ../../src/features/RegistryAssistant.tsx
+    limitation: A staff review changes local state only; no record, referral or send.
+  - id: PV-STAFF-PILOT
+    category: evidence-gap
+    owner: Registry service owner
+    covers: Staff capacity, policy coverage, case mix, reviewed versions and authorisation.

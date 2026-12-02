@@ -14,6 +14,7 @@ export interface JourneyStage {
   value?: string;
   status: 'prepared' | 'concept';
   links: Array<{ label: string; page: PageId }>;
+  portfolio: { hill: string } | { question: string };
 }
 
 export const journeyChapters: JourneyChapter[] = [
@@ -32,6 +33,7 @@ export const journeyStages: JourneyStage[] = [
     trust: 'Show sources and refer eligibility questions to a person.',
     value: 'Clearer options might build learner confidence; this has not been measured.',
     status: 'prepared', links: [{ label: 'Try the Student Guide', page: 'demo' }],
+    portfolio: { question: 'Does clearer programme information help learners decide their next step without mistaking guidance for eligibility?' },
   },
   {
     id: 'apply', chapter: 'Choosing and joining', label: 'Apply',
@@ -41,6 +43,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Application guidance and a student records system could provide context.',
     trust: 'Limit access to appropriate information and leave decisions to admissions staff.',
     status: 'prepared', links: [{ label: 'Explore application guidance', page: 'application' }],
+    portfolio: { question: 'Would a clearer list of application requirements reduce repeat contacts without handling applicant records?' },
   },
   {
     id: 'assess-offer', chapter: 'Choosing and joining', label: 'Assess and offer',
@@ -50,6 +53,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Admissions policy and application records could support staff review.',
     trust: 'A person remains responsible for eligibility and offers.',
     status: 'prepared', links: [{ label: 'Explore the staff-review example', page: 'application' }],
+    portfolio: { question: 'What evidence would help staff review complex applications without shifting their decision rights?' },
   },
   {
     id: 'accept-enrol', chapter: 'Choosing and joining', label: 'Accept and enrol',
@@ -59,6 +63,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Admissions and enrolment records could provide the relevant context.',
     trust: 'Confirm identity and permissions before accessing records or making changes.',
     status: 'prepared', links: [{ label: 'Explore the onboarding checklist', page: 'onboarding' }],
+    portfolio: { hill: 'Student onboarding' },
   },
   {
     id: 'onboard', chapter: 'Choosing and joining', label: 'Onboard and orient',
@@ -68,6 +73,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Timetables, course access information and support guidance could be brought together.',
     trust: 'People handle exceptions; the example does not activate accounts or change records.',
     status: 'prepared', links: [{ label: 'Explore onboarding', page: 'onboarding' }],
+    portfolio: { hill: 'Student onboarding' },
   },
   {
     id: 'learn', chapter: 'Learning and progressing', label: 'Learn and engage',
@@ -77,6 +83,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Learning platforms and course materials could provide context.',
     trust: 'Educators retain academic judgement and access follows course permissions.',
     status: 'prepared', links: [{ label: 'Visit the student space', page: 'student' }, { label: 'Explore teaching', page: 'teaching' }],
+    portfolio: { hill: 'Teaching and learning' },
   },
   {
     id: 'progress', chapter: 'Learning and progressing', label: 'Assess and progress',
@@ -86,6 +93,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Assessment information and programme requirements could support guidance.',
     trust: 'Academic decisions remain with people; no predictive assessment is performed here.',
     status: 'concept', links: [],
+    portfolio: { question: 'Can clearer policy explanations help learners prepare for a conversation without predicting progression?' },
   },
   {
     id: 'support', chapter: 'Learning and progressing', label: 'Support and retain',
@@ -96,6 +104,7 @@ export const journeyStages: JourneyStage[] = [
     trust: 'Do not make support decisions solely from predictive signals; protect sensitive information.',
     value: 'Making support easier to find could help learners engage; this has not been measured.',
     status: 'prepared', links: [{ label: 'Explore support options', page: 'support' }],
+    portfolio: { hill: 'Student success' },
   },
   {
     id: 'graduate', chapter: 'Beyond graduation', label: 'Graduate',
@@ -105,6 +114,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Programme completion information and career resources could support the transition.',
     trust: 'Staff confirm completion; no graduation decision or record change occurs here.',
     status: 'concept', links: [],
+    portfolio: { question: 'Which completion steps need clearer guidance while staff retain authority to confirm graduation?' },
   },
   {
     id: 'alumni', chapter: 'Beyond graduation', label: 'Alumni and lifelong learning',
@@ -114,5 +124,6 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Alumni services and learning catalogues could support engagement.',
     trust: 'Respect consent and preferences; no alumni service is connected.',
     status: 'concept', links: [],
+    portfolio: { question: 'What continuing-study information would be useful without relying on personal records or marketing consent?' },
   },
 ];

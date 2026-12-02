@@ -1,0 +1,20 @@
+education_licensing:
+  agreement_construct: EES
+  user_population: mixed
+  user_classification: student
+  base_offer:
+    name: null
+    edition: null
+    source_url: null
+    last_checked: null
+  student_use_benefit:
+    applicable: false
+    status: not-assessed
+    qualifying_coverage: null
+    source_url: null
+  addons: []
+  consumption_services: []
+  azure_services: []
+  entitlement_status: unverified
+  commercial_validation_required: true
+  notes: EES is an illustrative institutional assumption only. Students would read their own statuses; staff would run and support the service. No education tier, entitlement, capacity or vendor rate is assumed for either group. The browser comparison requires no Microsoft licences or services.

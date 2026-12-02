@@ -17,6 +17,8 @@ export type PageId =
   | 'demo'
   | 'journey-map'
   | 'explore'
+  | 'onboarding-comparison'
+  | 'transformation-portfolio'
   | 'learn'
   | 'pattern-library'
   | 'architecture-patterns'
@@ -57,6 +59,8 @@ export const pageIds: PageId[] = [
   'demo',
   'journey-map',
   'explore',
+  'onboarding-comparison',
+  'transformation-portfolio',
   'learn',
   ...patternLibraryPages,
   'about',
@@ -81,6 +85,8 @@ export const pageRoutes: Record<PageId, string> = {
   demo: 'demo',
   'journey-map': 'journey-map',
   explore: 'explore',
+  'onboarding-comparison': 'explore/onboarding',
+  'transformation-portfolio': 'explore/portfolio',
   learn: 'learn',
   'pattern-library': 'pattern-library',
   'architecture-patterns': 'pattern-library/patterns',
@@ -108,6 +114,8 @@ export const pageTemplates: Record<PageId, PageTemplate> = {
   demo: 'guide',
   'journey-map': 'article',
   explore: 'editorial',
+  'onboarding-comparison': 'editorial',
+  'transformation-portfolio': 'editorial',
   learn: 'learning',
   'pattern-library': 'pattern-library',
   'architecture-patterns': 'pattern-library',
