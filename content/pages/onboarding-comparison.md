@@ -11,3 +11,5 @@ Once students accept an offer, they may have to pull together enrolment, timetab
 [Back to student onboarding: demo and delivery](#/explore/hills/student-onboarding/delivery)
 
 This is a prepared comparison with invented statuses and outcomes. Actual costs are not estimated. It uses no student records, live systems or AI. [Try the student checklist](#/onboarding) or [see all hills](#/explore).
+
+Using this example from the library? [Return to the read-only checklist pattern](#/pattern-library/patterns/read-only-checklist-coordination).

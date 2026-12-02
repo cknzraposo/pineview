@@ -2,6 +2,7 @@ import { access, readdir, readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import type { Plugin } from 'vite';
 import { createContentRegistry, parsePageSource } from './validation';
+import { readLibraryContent } from './library-content';
 
 const virtualModuleId = 'virtual:pine-view-content';
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
@@ -55,6 +56,7 @@ export function markdownContentPlugin(): Plugin {
         }
       }
       const registry = createContentRegistry(pages);
+      readLibraryContent(registry);
       return `export default ${JSON.stringify(registry)};`;
     },
     configureServer(server) {

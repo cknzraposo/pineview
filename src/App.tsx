@@ -2,9 +2,10 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'rea
 import { routeFromHash } from './routes';
 import type { Page } from './routes';
 import { hillDirectory, type HillId } from './hill-routes';
+import { libraryCatalogue, libraryHeading, type LibraryEntry } from './library-routes';
 import pages from 'virtual:pine-view-content';
 import { MarkdownContent } from './content/markdown-content';
-import { pageRoutes, patternLibraryPages, type PageContent } from './content/types';
+import { pageRoutes, type PageContent } from './content/types';
 import { StudentGuide } from './features/StudentGuide';
 import { TransformationDetails } from './features/TransformationDetails';
 import { JourneyMap } from './features/JourneyMap';
@@ -20,11 +21,11 @@ import { SupportNavigator } from './features/SupportNavigator';
 import { JourneyProvider, useJourney } from './features/JourneyProvider';
 import type { ProgrammeId } from '../data/demo/prospective-student-guide/catalogue.ts';
 import campusIllustration from './assets/pine-view-campus.svg';
-import problemStatementSkillUrl from '../.github/skills/problem-statement/SKILL.md?url&no-inline';
 
 const TransformationPortfolio = lazy(() => import('./features/TransformationPortfolio').then(({ TransformationPortfolio }) => ({ default: TransformationPortfolio })));
 const OnboardingComparison = lazy(() => import('./features/OnboardingComparison').then(({ OnboardingComparison }) => ({ default: OnboardingComparison })));
 const TransformationHill = lazy(() => import('./features/TransformationHill').then(({ TransformationHill }) => ({ default: TransformationHill })));
+const PatternLibraryContent = lazy(() => import('./features/PatternLibraryContent'));
 
 function focusMain(options?: FocusOptions) {
   const main = document.getElementById('main-content');
@@ -63,7 +64,7 @@ function SiteFooter() {
   </footer>;
 }
 
-function PageHero({ page }: { page: PageContent }) {
+function PageHero({ page }: { page: Pick<PageContent, 'eyebrow' | 'title' | 'description'> }) {
   return <header className="page-hero">
     <p className="page-eyebrow">{page.eyebrow}</p>
     <h1>{page.title}</h1>
@@ -132,26 +133,16 @@ function LearningPage({ page }: { page: PageContent }) {
   </main>;
 }
 
-function PatternLibraryPage({ page }: { page: PageContent }) {
+function PatternLibraryPage({ page, entry }: { page: PageContent; entry?: LibraryEntry }) {
   return <main id="main-content" className="page page--pattern-library page-width">
-    <PageHero page={page} />
-    <div className="pattern-library-layout">
-      <nav className="pattern-library-nav" aria-label="Pattern library">
-        <ul>
-          {patternLibraryPages.map((id) => <li key={id}>
-            <a href={`#/${pageRoutes[id]}`} aria-current={page.id === id ? 'page' : undefined}>
-              {id === 'pattern-library' ? 'Library overview' : pages[id].title}
-            </a>
-          </li>)}
-        </ul>
-      </nav>
-      <div>
-        <MarkdownContent page={page} className="markdown-body--pattern-library" />
-        {page.id === 'pattern-library' && <p className="pattern-library-download">
-          <a className="button button--secondary" href={problemStatementSkillUrl} download="SKILL.md">Download the problem-statement skill (Markdown)</a>
-        </p>}
-      </div>
-    </div>
+    {entry && <nav className="library-breadcrumb" aria-label="Library location">
+      <a href="#/pattern-library">Library overview</a>
+      <a href={`#/${pageRoutes[page.id]}`}>Back to {page.title.toLowerCase()}</a>
+    </nav>}
+    <PageHero page={entry ? libraryHeading(entry) : page} />
+    <Suspense fallback={<p role="status">Loading the library…</p>}>
+      <PatternLibraryContent page={page} entry={entry} />
+    </Suspense>
   </main>;
 }
 
@@ -284,9 +275,10 @@ function PageContentView({ page }: { page: Page }) {
 export default function App() {
   const [hash, setHash] = useState(() => window.location.hash);
   const route = routeFromHash(hash);
-  const page = route.kind === 'page' ? route.page : 'explore';
-  const title = route.kind === 'hill' ? `${hillDirectory[route.id].title} - ${route.view === 'decision' ? 'Decision brief' : 'Demo and delivery'}` : pages[page].title;
-  const descriptionText = route.kind === 'hill' ? 'Explore the decision and the prepared example for this transformation hill.' : pages[page].description;
+  const page = route.kind === 'page' ? route.page : route.kind === 'library' ? libraryCatalogue(route.entry) : 'explore';
+  const display = route.kind === 'library' ? libraryHeading(route.entry) : pages[page];
+  const title = route.kind === 'hill' ? `${hillDirectory[route.id].title} - ${route.view === 'decision' ? 'Decision brief' : 'Demo and delivery'}` : display.title;
+  const descriptionText = route.kind === 'hill' ? 'Explore the decision and the prepared example for this transformation hill.' : display.description;
   const previousHash = useRef(hash);
   useEffect(() => {
     const onHashChange = () => { setHash(window.location.hash); window.scrollTo(0, 0); };
@@ -307,7 +299,7 @@ export default function App() {
     <SiteExperience page={page} hill={route.kind === 'hill' ? route.id : undefined}>
       {route.kind === 'hill' ? <main id="main-content" className="page page-width">
         <Suspense fallback={<p role="status">Loading the hill.</p>}><TransformationHill id={route.id} view={route.view} /></Suspense>
-      </main> : <PageContentView page={page} />}
+      </main> : route.kind === 'library' ? <PatternLibraryPage page={pages[page]} entry={route.entry} /> : <PageContentView page={page} />}
     </SiteExperience>
   </JourneyProvider>;
 }
