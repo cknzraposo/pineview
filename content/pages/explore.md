@@ -3,14 +3,14 @@ id: explore
 template: editorial
 eyebrow: The Frontier University showcase
 title: Improve one university service at a time
-description: Five transformation hills show what could improve, what the university should test next, and how to try each prepared example.
+description: 'Hill climbing means improving one service at a time with evidence: compare options, start from a baseline and decide whether to continue, change direction or stop.'
 ---
 
-## How Pine View approaches change
+## What does hill climbing mean?
+
+A transformation hill is a bounded improvement to a service, measured against how it works today. Hill climbing means moving toward a better outcome one evidence-led step at a time: define the problem and baseline, compare the simplest credible alternatives, then use evidence to decide whether to test a limited change, refine the proposal, try another route or stop. Not every hill leads to scale. More AI is not the goal, and an agent is optional. The hills on this page are discovery proposals, not proven improvements. The [institutional working model](#/explore/portfolio) explains what teams share and which decisions stay with the people who own each service.
 
 Pine View is an imagined university in Aotearoa New Zealand. For this showcase, assume 28,000 students, 3,200 staff, three campuses and online study. These are illustrative planning figures, not measured performance or a benchmark.
-
-A transformation hill is one service change to test. Start with the problem and a simpler alternative. Then compare outcomes, costs and risks before deciding whether to scale, refine, replace or stop. More AI is not the goal. The [institutional working model](#/explore/portfolio) explains what teams share and which decisions stay with the people who own each service.
 
 ## Explore related experiences and patterns
 
