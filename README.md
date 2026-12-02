@@ -1,15 +1,21 @@
 # Pine View University
 
-Pine View University is a fictional university and a hands-on learning resource for teams reimagining education experiences with agentic AI. It helps **AI enablement leads, agentic AI leads, AI platform architects and AI engineers** work with educators and service teams to establish an **agentic AI factory**: a repeatable way to frame problems, compare solutions, evaluate evidence and decide what to scale.
+Pine View University is a fictional university in Aotearoa New Zealand and a hands-on showcase for improving student and staff services. It starts with how a service works today, tests a bounded change to roles and processes, and asks whether the outcome, cost and risk justify the next investment. Agentic AI is one option, not the goal.
 
-The site pairs a simulated university with a separate **Agentic AI Pattern Library**. University teams can reuse its patterns, walkthroughs and portable skills to explore what they might build on Microsoft's AI platform. Pine View does not deploy an AI factory or connect to live university systems.
+Start with the [transformation showcase](content/pages/explore.md) (`#/explore`). It lists all five hills and recommends starting with onboarding. Each hill has a **Decision brief** for leaders and **Demo and delivery** for practitioners. For example, `#/explore/hills/student-onboarding` opens the decision brief; add `/delivery` to share the practitioner view. The baseline and outcome are not yet measured; the current decision is discovery only. See the [Repository Assessment and Transformation Plan](docs/repository-assessment-and-transformation-plan.md) and [common hill record](docs/transformation-hills.md) for the supporting method.
+
+The [student onboarding reference scenario](scenarios/student-onboarding/scenario.md) records the requirements, economic evidence to collect, controls and decision. The `#/explore/onboarding` comparison makes the three approaches and their evidence limits visible without changing the existing student checklist. Round-dollar examples explain the method only; no hill is priced.
+
+Open `#/explore/portfolio` to compare all five hill decisions. The [institutional model](docs/frontier-institutional-model.md) traces shared responsibilities, architecture, controls and economics across the hills. The [completion plan](docs/transformation-completion-plan.md) and [validation record](docs/frontier-showcase-validation.md) separate showcase release from live-pilot approval.
+
+The site pairs a simulated university with a separate **Agentic AI Pattern Library**. Educators, service teams, AI enablement leads, architects and engineers can reuse its patterns, walkthroughs and portable skills to explore what they might build on Microsoft's AI platform. Pine View does not deploy an AI factory or connect to live university systems.
 
 ## Follow a use case from problem to decision
 
 1. **Start with a human need.** Use the [problem-statement skill](#use-the-problem-statement-skill) to define the problem, identify stakeholders and describe measurable success without assuming AI is the answer.
 2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all ten stages. The footer's **For colleagues** link leads to teaching, research and registry examples.
 3. **Try a pattern.** Open the [Agentic AI Pattern Library on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library), or read the [pattern library in Markdown](docs/agentic-patterns.md). Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
-4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) compares a candidate with a simpler alternative and maps the design to Microsoft capabilities. Use the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to decide what evidence would justify a prototype, pilot or wider rollout.
+4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) links to a dedicated detail page with a simpler comparator, relevant patterns and conditional Microsoft mappings. Use the [decision and test record](docs/decision-and-test-record.md) and the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to agree what evidence would justify a prototype, pilot or wider rollout.
 
 To compare study discovery, application navigation and staff workflow support, use the [Decision Guide on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library/decision-guide) and choose **Early student journey MVP pattern**, or [read and copy the pattern in Markdown](content/pages/adoption-decisions.md#early-student-journey-mvp-pattern).
 
@@ -117,7 +123,7 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `src/features/TeachingStudio.tsx`, `ResearchWorkspace.tsx` and `RegistryAssistant.tsx`: prepared colleague-workspace interactions.
 - `src/guide.ts`: programme matching logic.
 - `data/demo/prospective-student-guide/catalogue.ts`: curated guide catalogue and source references.
-- `src/features/TransformationDetails.tsx`: interactive comparison and evaluation examples.
+- `src/features/TransformationDetails.tsx`: interactive comparison for study discovery. `src/features/LearningExamples.tsx` contains the source examples and worked Student Guide safety checks.
 - `src/features/JourneyMap.tsx` and `src/journey-map.ts`: lifecycle map, prepared-example links and conceptual stages.
 - [Agentic pattern library](docs/agentic-patterns.md): reusable architectures, problem-statement template and adoption decisions.
 - [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, each with a Microsoft capability mapping.

@@ -13,3 +13,5 @@ The checklist is held in this browser session. It does not activate accounts, ch
 ## Continue your journey
 
 When you're ready, open [your student space](#/student) to explore the week ahead.
+
+For service teams: [compare ways to coordinate onboarding](#/explore/onboarding) or [return to student onboarding: demo and delivery](#/explore/hills/student-onboarding/delivery).

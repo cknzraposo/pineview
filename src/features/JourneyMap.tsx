@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { pageRoutes } from '../content/types';
+import { hillDirectory, hillHref } from '../hill-routes';
 import { journeyChapters, journeyStages } from '../journey-map';
 
 export function JourneyMap() {
@@ -37,6 +38,9 @@ export function JourneyMap() {
           <div><dt>Trust and human oversight</dt><dd>{selected.trust}</dd></div>
           {selected.value && <div><dt>Value hypothesis</dt><dd>{selected.value}</dd></div>}
         </dl>
+        {'hill' in selected.portfolio
+          ? <p><strong>Portfolio hill:</strong> <a href={hillHref(selected.portfolio.hill)}>{hillDirectory[selected.portfolio.hill].title}</a>.</p>
+          : <p><strong>Adjacent discovery question:</strong> {selected.portfolio.question}</p>}
         {selected.links.length > 0 && <div className="journey-map__links">
           {selected.links.map((link) => <a key={link.page} href={`#/${pageRoutes[link.page]}`}>{link.label}</a>)}
         </div>}

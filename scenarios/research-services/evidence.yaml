@@ -1,0 +1,15 @@
+scenario: research-services
+status: discovery-only
+evidence:
+  - id: PV-RESEARCH-COMPARISON
+    category: synthetic-data
+    source: ../../data/demo/transformation-portfolio.ts
+    limitation: Invented correct-source counts, not institutional performance. No cost estimate.
+  - id: PV-RESEARCH-MISSING-POLICY
+    category: prepared-interaction
+    source: ../../src/features/ResearchWorkspace.tsx
+    limitation: Shows referral when policy is unavailable; does not validate university policy.
+  - id: PV-RESEARCH-PILOT
+    category: evidence-gap
+    owner: Research Services lead
+    covers: Representative questions, approved policy index, ownership and version coverage.

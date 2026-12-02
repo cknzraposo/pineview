@@ -1,0 +1,15 @@
+scenario: student-success
+status: discovery-only
+evidence:
+  - id: PV-SUCCESS-COMPARISON
+    category: synthetic-data
+    source: ../../data/demo/transformation-portfolio.ts
+    limitation: Invented task counts; not observed outcomes. No cost estimate.
+  - id: PV-SUCCESS-HANDOFF
+    category: demonstration-check
+    source: ../../src/transformation.test.ts
+    limitation: Checks public directory fallback; not a live hand-off or accessibility study.
+  - id: PV-SUCCESS-PILOT
+    category: evidence-gap
+    owner: Student Support lead
+    covers: Task baseline, representative accessibility, staffed hand-off, and urgent-route rehearsal.

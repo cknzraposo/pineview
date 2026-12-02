@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { directoryExamples, timetableHandoff } from '../support-directory';
 
 const pathways = {
   study: {
@@ -38,6 +39,25 @@ function pathwayId(value: string): PathwayId {
   throw new Error(`Unknown support pathway "${value}".`);
 }
 
+function TimetableHandoff() {
+  const [example, setExample] = useState<(typeof directoryExamples)[number]>(directoryExamples[0]);
+  const handoff = timetableHandoff(example);
+  return <details className="timetable-handoff">
+    <summary>Try a timetable hand-off</summary>
+    <p>These are public directory examples, not your personal timetable. Nothing from onboarding is shared with this guide.</p>
+    <label>Choose a directory example
+      <select value={example.label} onChange={(event) => {
+        const selected = directoryExamples[event.currentTarget.selectedIndex];
+        if (!selected) throw new Error('No matching support directory example.');
+        setExample(selected);
+      }}>
+        {directoryExamples.map(({ label }) => <option key={label}>{label}</option>)}
+      </select>
+    </label>
+    <p role="status"><strong>Ask {handoff.team}.</strong> {handoff.reason} {handoff.kind === 'staffed-fallback' && 'A support person can verify the route without relying on the directory entry.'}</p>
+  </details>;
+}
+
 export function SupportNavigator() {
   const [selected, setSelected] = useState<PathwayId>('study');
   const [resultVisible, setResultVisible] = useState(false);
@@ -67,8 +87,9 @@ export function SupportNavigator() {
         ? <a className="button button--secondary" href="#/student">Open your student space</a>
         : <div>
           <button className="button button--secondary" type="button" onClick={() => setConversationPrepared(true)}>Prepare for a conversation</button>
-          {conversationPrepared && <p className="notice-inline">No message was sent. A support person remains the next step.</p>}
+          {conversationPrepared && <p className="notice-inline" role="status">No message was sent. A support person remains the next step.</p>}
         </div>}
+      {selected === 'timetable' && <TimetableHandoff />}
     </div>}
     <p className="small-note">This guide uses the topic you choose. It does not collect personal details or assess wellbeing.</p>
   </section>;

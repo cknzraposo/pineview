@@ -26,12 +26,22 @@ Copy and complete these four prompts before discussing an architecture:
 
 **Weak brief:** "Deploy a chatbot to improve onboarding." This names a solution, but not the task that is failing, who is affected or what improvement would look like.
 
-**Worked example:** These numbers illustrate how to use evidence supplied in a brief. They are not Pine View findings or recommended targets.
+**Worked example with invented inputs:** The numbers below show how to read a discovery brief. They are not Pine View findings, recommended targets or the onboarding hill's baseline.
 
-- **Problem:** In one intake's walkthrough using current first-week instructions, 7 of 12 new students identified their first required orientation task without help. Some mentioned different wording in their welcome email and timetable. This is a possible explanation, not a confirmed cause or a finding about other intakes.
+- **Problem:** Suppose 7 of 12 new students in an example walkthrough identified their first required orientation task without help. Some report different wording in the welcome email and timetable. This suggests a possible cause to test, not a finding about other intakes.
 - **Stakeholders:** New students are affected, and orientation advisers support them. The onboarding service owner decides whether to proceed. Consult students using assistive technology and the owners of the welcome email and timetable.
-- **Success:** Compare equivalent walkthroughs on current and revised instructions, using comparable participants and the same scoring rule. The observed baseline is 7 of 12; the service owner's illustrative pilot target is at least 10 of 12 identifying the task without help. Check that the task is findable and understandable with a keyboard and a screen reader.
+- **Success:** Compare equivalent walkthroughs on current and revised instructions, using comparable participants and the same scoring rule. The example baseline is 7 of 12; the example target is at least 10 of 12 identifying the task without help. Check that the task is findable and understandable with a keyboard and a screen reader.
 - **Technology-neutral check:** Aligning the email and timetable language or consolidating the instructions into one accessible checklist could address the need. The problem does not require either approach or an AI system.
+
+**Another example: From interest to enrolment**
+
+> Prospective students struggle to get from interest to enrolment because information is scattered, study choices are complex and help isn't there when they need it, while staff rely on manual workarounds. Success is more students converting faster, with confidence and less manual effort.
+
+This is a technology-neutral starting point for discovery, not a finding about Pine View. Before turning it into a PRD:
+
+- **Validate the friction:** Ask prospective students where they get stuck and observe which steps admissions and enrolment staff handle manually. Confirm who owns the decision across those teams.
+- **Make success measurable:** For a defined group and intake, compare how many prospects enrol and how long it takes from a defined point of interest. Check whether students feel confident about their next step and how much staff time goes into manual workarounds. Establish baselines and agree targets before testing, without sacrificing accuracy or accessibility.
+- **Keep options open:** Clearer programme information, easier access to advisers or simpler hand-offs could help without requiring an AI system.
 
 **Review before handing it off:** Can you point to the evidence for the claim? Can someone compare the outcome with today's experience and check the guardrail? Would the statement still make sense if the proposed technology changed? If any answer is no, revise the statement or record the gap.
 
@@ -75,11 +85,7 @@ Use the [architecture walkthroughs](#/pattern-library/patterns) and [lifecycle u
 
 ### Copy this decision record
 
-1. **Problem and evidence:** Who is affected, what are they trying to do, where does the current process fail, and what evidence is still missing?
-2. **Slice and comparator:** Which single task will we test, what simpler option will we compare it with, and what data and actions are out of scope?
-3. **Owners and controls:** Who owns the service, content, process and technical delivery? Record approved sources, freshness, access scope and minimum data and retention. Name the responsible human decision-maker and an accessible fallback. Clarify incomplete requests; withhold unsupported, stale, conflicting or unauthorised information and route users to the appropriate team rather than guessing.
-4. **Outcome and guardrails:** Record the baseline, comparison method, representative cohort and locally agreed target before testing. Check accuracy, access, accessibility and staff review burden alongside the outcome. Include unsupported questions, denied access, stale records and missing evidence as applicable. Baselines and targets are not supplied by the pattern.
-5. **Decision and next review:** Record the evidence, remaining gaps, accountable owner and next review trigger. Keep the simpler option if it meets the need; otherwise proceed, revise, defer or stop using the [adoption gates](#decide-when-to-move-forward).
+Use the **Decision and test record** at the top of this page. In the repository, use the same [Markdown template](https://github.com/cknzraposo/pineview/blob/master/docs/decision-and-test-record.md). Start with one task and name who can make the decision. Keep untested controls, baseline gaps and estimates explicit, then use the [adoption gates](#decide-when-to-move-forward) to decide what happens next.
 
 Answering and guiding, personalising, taking controlled actions and selectively automating are different levels of scope, not a required sequence. Start at the lowest level that solves the local problem. Consider writes or extensions into enrolment and onboarding only after separate evidence and approval; no progression transfers another service's permissions or decision authority.
 

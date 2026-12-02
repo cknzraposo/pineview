@@ -1,0 +1,37 @@
+scenario: student-onboarding
+status: discovery-only
+evidence:
+  - id: PV-ONBOARD-COMPARATOR
+    category: synthetic-data
+    source: ../../data/demo/student-onboarding/examples.ts
+    covers: Example service statuses, intake counts and support hours.
+    limitation: Not collected data or measured benefit. No cost estimate.
+  - id: PV-ONBOARD-CONTROLS
+    category: demonstration-check
+    source: ../../src/onboarding.test.ts
+    covers: Denied access, stale or absent data, conflicting statuses, dependency blocking, readiness and numerical screens.
+    limitation: Does not test authentication, live integrations, privacy, representative accessibility or staffed service operation.
+  - id: PV-ONBOARD-PILOT
+    category: evidence-gap
+    owner: Onboarding service owner
+    status: not-established
+    covers: Measured baseline, accessible comparator walkthroughs, approved budget, signed-off controls and outcome evidence.
+claims:
+  - claim_id: PV-ONBOARD-ENTRA-001
+    claim: The Microsoft identity platform supports application sign-in.
+    status: conditional
+    source_title: What is the Microsoft identity platform?
+    source_url: https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview
+    source_last_checked: "2026-12-02"
+    conditions:
+      - Check account types and tenant configuration for the proposed audience.
+      - The institution must enforce record-level access separately.
+  - claim_id: PV-ONBOARD-FLOWS-001
+    claim: Power Automate cloud flows can perform actions across connected services.
+    status: conditional
+    source_title: Overview of cloud flows
+    source_url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+    source_last_checked: "2026-12-02"
+    conditions:
+      - Validate approved source interfaces, connectors, authentication and permissions.
+      - Confirm licence or capacity requirements commercially; no entitlement or live connection is assumed.
