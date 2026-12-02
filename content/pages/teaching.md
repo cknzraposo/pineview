@@ -9,3 +9,7 @@ description: Shape a course activity from its learning question, course material
 Explore a prepared activity and review criteria for a selected programme. Inspect the course source, then accept the draft for review, request a revision or reject it.
 
 The studio does not generate or publish course material. An academic remains responsible for the final activity and its use with learners.
+
+To compare approaches, first outline an activity using a simple template: learning goal, approved source, learner task and accessibility check. Then inspect the studio draft against the same criteria. If any item fails, request revision rather than accepting a faster draft.
+
+[See the teaching and learning decision in the transformation portfolio](#/explore/portfolio).

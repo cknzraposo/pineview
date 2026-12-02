@@ -1,8 +1,14 @@
 # Pine View University
 
-Pine View University is a fictional university and a hands-on learning resource for teams reimagining education experiences with agentic AI. It helps **AI enablement leads, agentic AI leads, AI platform architects and AI engineers** work with educators and service teams to establish an **agentic AI factory**: a repeatable way to frame problems, compare solutions, evaluate evidence and decide what to scale.
+Pine View University is a fictional university in Aotearoa New Zealand and a hands-on showcase for improving student and staff services. It starts with how a service works today, tests a bounded change to roles and processes, and asks whether the outcome, cost and risk justify the next investment. Agentic AI is one option, not the goal.
 
-The site pairs a simulated university with a separate **Agentic AI Pattern Library**. University teams can reuse its patterns, walkthroughs and portable skills to explore what they might build on Microsoft's AI platform. Pine View does not deploy an AI factory or connect to live university systems.
+Start with [How we transform](content/pages/explore.md), where student onboarding is the first proposed **transformation hill**. The baseline and outcome are not yet measured; the current decision is discovery only. See the [Repository Assessment and Transformation Plan](docs/repository-assessment-and-transformation-plan.md) for the priorities and the [common hill record](docs/transformation-hills.md) for how to trace changes, measures and evidence.
+
+The [student onboarding reference scenario](scenarios/student-onboarding/scenario.md) records the requirements, economic evidence to collect, controls and decision. The `#/explore/onboarding` comparison makes the three approaches and their evidence limits visible without changing the existing student checklist. Round-dollar examples explain the method only; no hill is priced.
+
+Open `#/explore/portfolio` to compare all five hill decisions. The [institutional model](docs/frontier-institutional-model.md) traces shared responsibilities, architecture, controls and economics across the hills. The [completion plan](docs/transformation-completion-plan.md) and [validation record](docs/frontier-showcase-validation.md) separate showcase release from live-pilot approval.
+
+The site pairs a simulated university with a separate **Agentic AI Pattern Library**. Educators, service teams, AI enablement leads, architects and engineers can reuse its patterns, walkthroughs and portable skills to explore what they might build on Microsoft's AI platform. Pine View does not deploy an AI factory or connect to live university systems.
 
 ## Follow a use case from problem to decision
 

@@ -33,6 +33,10 @@ export function ResearchWorkspace() {
       {sourcesVisible && <div className="source-list" aria-live="polite">
         {sourceNotes.map((source) => <article key={source.title}><h3>{source.title}</h3><p>{source.summary}</p></article>)}
       </div>}
+      {sourcesVisible && <details>
+        <summary>What if a current policy is missing?</summary>
+        <p>No approved funding or ethics policy is in this example notebook. Ask Research Services for the current source before relying on any deadline, eligibility rule or approval requirement. Do not infer it from project notes.</p>
+      </details>}
       {analysisVisible && <div className="research-analysis" aria-live="polite">
         <h3>Example observation set</h3>
         <table>

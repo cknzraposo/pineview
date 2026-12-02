@@ -1,0 +1,15 @@
+scenario: teaching-and-learning
+status: discovery-only
+evidence:
+  - id: PV-TEACH-COMPARISON
+    category: synthetic-data
+    source: ../../data/demo/transformation-portfolio.ts
+    limitation: Invented timings and rubric outcomes; not results from educators. No cost estimate.
+  - id: PV-TEACH-REVIEW
+    category: prepared-interaction
+    source: ../../src/features/TeachingStudio.tsx
+    limitation: Local review state only; no assessment or publication.
+  - id: PV-TEACH-PILOT
+    category: evidence-gap
+    owner: Course coordinator
+    covers: Usability rubric, baseline, source permission and independent quality review.

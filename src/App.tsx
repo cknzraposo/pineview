@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { pageFromHash } from './routes';
 import type { Page } from './routes';
 import pages from 'virtual:pine-view-content';
@@ -21,8 +21,18 @@ import type { ProgrammeId } from '../data/demo/prospective-student-guide/catalog
 import campusIllustration from './assets/pine-view-campus.svg';
 import problemStatementSkillUrl from '../.github/skills/problem-statement/SKILL.md?url&no-inline';
 
+const TransformationPortfolio = lazy(() => import('./features/TransformationPortfolio').then(({ TransformationPortfolio }) => ({ default: TransformationPortfolio })));
+const OnboardingComparison = lazy(() => import('./features/OnboardingComparison').then(({ OnboardingComparison }) => ({ default: OnboardingComparison })));
+
 function currentPage(): Page {
   return pageFromHash(window.location.hash);
+}
+
+function focusMain(options?: FocusOptions) {
+  const main = document.getElementById('main-content');
+  if (!main) return;
+  main.tabIndex = -1;
+  main.focus(options);
 }
 
 function SiteHeader({ page }: { page: Page }) {
@@ -105,11 +115,11 @@ function GuidePage({ page }: { page: PageContent }) {
   </main>;
 }
 
-function TransformationPage({ page }: { page: PageContent }) {
+function TransformationPage({ page, children }: { page: PageContent; children: ReactNode }) {
   return <main id="main-content" className="page page--editorial page-width">
     <PageHero page={page} />
     <MarkdownContent page={page} />
-    <TransformationDetails />
+    <Suspense fallback={<p role="status">Loading the example.</p>}>{children}</Suspense>
   </main>;
 }
 
@@ -245,8 +255,10 @@ function PageContentView({ page }: { page: Page }) {
       if (page !== 'demo') break;
       return <GuidePage page={content} />;
     case 'editorial':
-      if (page !== 'explore') break;
-      return <TransformationPage page={content} />;
+      if (page === 'explore') return <TransformationPage page={content}><TransformationDetails /></TransformationPage>;
+      if (page === 'onboarding-comparison') return <TransformationPage page={content}><OnboardingComparison /></TransformationPage>;
+      if (page === 'transformation-portfolio') return <TransformationPage page={content}><TransformationPortfolio /></TransformationPage>;
+      break;
     case 'learning':
       if (page !== 'learn') break;
       return <LearningPage page={content} />;
@@ -270,6 +282,7 @@ function PageContentView({ page }: { page: Page }) {
 
 export default function App() {
   const [page, setPage] = useState<Page>(currentPage);
+  const previousPage = useRef(page);
   useEffect(() => {
     const onHashChange = () => { setPage(currentPage()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', onHashChange);
@@ -280,6 +293,10 @@ export default function App() {
     document.title = `${content.title} | Pine View University`;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = content.description;
+    if (previousPage.current !== page) {
+      previousPage.current = page;
+      focusMain({ preventScroll: true });
+    }
   }, [page]);
 
   return <JourneyProvider>
@@ -294,9 +311,7 @@ function SiteExperience({ page, children }: { page: Page; children: ReactNode })
   return <>
       <a className="skip-link" href="#main-content" onClick={(event) => {
         event.preventDefault();
-        const main = document.getElementById('main-content');
-        main?.setAttribute('tabindex', '-1');
-        main?.focus();
+        focusMain();
       }}>Skip to content</a>
       <SiteHeader page={page} />
       {state.presenterMode && <PresenterControls page={page} />}
