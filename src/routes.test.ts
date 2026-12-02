@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import { deepStrictEqual, strictEqual } from 'node:assert';
 import { pageIds, pageRoutes } from './content/types.ts';
 import { hillDirectory, hillHref, isHillId } from './hill-routes.ts';
+import { isCaseId, libraryHref, patternIds } from './library-routes.ts';
+import { journeyStages } from './journey-map.ts';
 import { routeFromHash } from './routes.ts';
 
 test('opens the university homepage by default', () => {
@@ -34,4 +36,17 @@ test('an unknown hill or invalid view goes back to the showcase index', () => {
   ]) {
     deepStrictEqual(routeFromHash(hash), { kind: 'page', page: 'explore' }, hash);
   }
+});
+
+test('all 15 library details have addressable routes under their existing catalogue', () => {
+  const cases = journeyStages.map(({ id }) => id).filter(isCaseId);
+  strictEqual(patternIds.length + cases.length, 15);
+  for (const id of patternIds) {
+    deepStrictEqual(routeFromHash(libraryHref({ kind: 'pattern', id })), { kind: 'library', entry: { kind: 'pattern', id } });
+  }
+  for (const id of cases) {
+    deepStrictEqual(routeFromHash(libraryHref({ kind: 'case', id })), { kind: 'library', entry: { kind: 'case', id } });
+  }
+  deepStrictEqual(routeFromHash('#/pattern-library/patterns/not-a-pattern'), { kind: 'page', page: 'architecture-patterns' });
+  deepStrictEqual(routeFromHash('#/pattern-library/use-cases/graduate/unknown'), { kind: 'page', page: 'student-use-cases' });
 });

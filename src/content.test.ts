@@ -7,6 +7,8 @@ import { createContentRegistry, parsePageSource } from './content/validation.ts'
 import { pageIds, pageRoutes } from './content/types.ts';
 import type { PageContent } from './content/types.ts';
 import { journeyChapters, journeyStages } from './journey-map.ts';
+import { readLibraryContent, requireLibraryEntry } from './content/library-content.ts';
+import { casePatterns, isCaseId, libraryHref, patternIds } from './library-routes.ts';
 
 const validPage = `---
 id: home
@@ -70,32 +72,46 @@ test('all authored pages satisfy the content contract', async () => {
   }
 });
 
-test('each published journey case matches its required, sourced Microsoft mapping and prepared demo status', async () => {
+test('library records have sourced mappings, related patterns, and only the demos allowed for their lifecycle stage', async () => {
   const file = 'student-use-cases.md';
-  const { body } = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));
+  const cases = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));
+  const patternsFile = 'architecture-patterns.md';
+  const patterns = parsePageSource(patternsFile, await readFile(join('content', 'pages', patternsFile), 'utf8'));
+  const library = readLibraryContent({ 'student-use-cases': cases, 'architecture-patterns': patterns });
+  const { body } = cases;
   const chapters = [...body.matchAll(/^## (.+)$/gm)];
   deepStrictEqual(chapters.map(([, title]) => title), [...journeyChapters, 'Microsoft platform mappings']);
-  const mapping = /^- \*\*Microsoft capability mapping:\*\* (.+)$/gm;
-  const contributorGuide = await readFile(join('docs', 'student-experience-use-cases.md'), 'utf8');
-  deepStrictEqual([...body.matchAll(mapping)].map(([, text]) => text), [...contributorGuide.matchAll(mapping)].map(([, text]) => text));
-
   const stages = [...body.matchAll(/^### (.+)$/gm)];
   deepStrictEqual(stages.map(([, title]) => title), journeyStages.map(({ label }) => label));
   for (const [index, stage] of journeyStages.entries()) {
     const heading = stages[index];
     const chapter = chapters.filter(({ index }) => index < heading.index).at(-1);
     deepStrictEqual(chapter?.[1], stage.chapter);
-    const end = Math.min(stages[index + 1]?.index ?? body.length, chapters.find(({ index }) => index > heading.index)?.index ?? body.length);
-    const entry = body.slice(heading.index, end);
-    match(entry, /^- \*\*Microsoft capability mapping:\*\* \[[^\]]+\]\(https:\/\/learn\.microsoft\.com\/[^)\r\n]+\)/m, stage.label);
-    const links = [...entry.matchAll(/\]\((#\/[^)]+)\)/g)].map(([, link]) => link);
+    if (!isCaseId(stage.id)) throw new Error(`Unknown case: ${stage.id}`);
+    const entry = requireLibraryEntry(library.cases, stage.id);
+    match(entry.mapping, /\[[^\]]+\]\(https:\/\/learn\.microsoft\.com\/[^)\r\n]+\)/, stage.label);
+    ok(casePatterns[stage.id].every((id) => library.patterns.has(id)), stage.label);
+    const links = [...(entry.demo ?? '').matchAll(/\]\((#\/[^)]+)\)/g)].map(([, link]) => link);
     if (stage.status === 'concept') {
       deepStrictEqual(links, []);
-      match(entry, /\*\*Concept only\.\*\*/, stage.label);
+      deepStrictEqual(entry.demo, null);
     } else {
       const expected = new Set(stage.links.map(({ page }) => `#/${pageRoutes[page]}`));
       ok(links.length > 0 && links.every((link) => expected.has(link)), `${stage.label} must link to a prepared example`);
-      match(entry, /\*\*Prepared example:\*\*/, stage.label);
     }
   }
+  for (const id of patternIds) {
+    const pattern = requireLibraryEntry(library.patterns, id);
+    match(pattern, /\*\*Follow along:\*\*/);
+    match(pattern, /\*\*Look for:\*\*/);
+    match(pattern, /\*\*Fallback and evidence:\*\*/);
+    ok(Object.values(casePatterns).some((ids) => ids.some((patternId) => patternId === id)), id);
+  }
+});
+
+test('Markdown accepts known library details and rejects unknown details instead of falling back silently', () => {
+  const replaceLink = (target: string) => validPage.replace('#find-your-direction', target);
+  const path = libraryHref({ kind: 'case', id: 'graduate' });
+  match(parsePageSource('home.md', replaceLink(path)).body, /\/use-cases\/graduate/);
+  throws(() => parsePageSource('home.md', replaceLink(`${path}/unknown`)), /unsupported route link/);
 });

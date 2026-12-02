@@ -42,7 +42,7 @@ Headings get stable, lowercase section IDs. Link to a heading on the same page w
 [Skip to this section](#explore-the-source)
 ```
 
-External links must use `https://` or `mailto:`. Internal links must match a registered page in `src/content/types.ts` or a hill in `src/hill-routes.ts`. Use `#/explore/hills/<hill-id>` for the decision brief and append `/delivery` for the practitioner view. Link a demo back to its delivery view, not just to the portfolio. Raw HTML, file-system links and other URL schemes are rejected.
+External links must use `https://` or `mailto:`. Internal links must match a registered page in `src/content/types.ts`, a hill in `src/hill-routes.ts`, or a library detail in `src/library-routes.ts`. Use `#/explore/hills/<hill-id>` for the decision brief and append `/delivery` for the practitioner view. Link a demo back to its delivery view, not just to the portfolio. Raw HTML, file-system links and other URL schemes are rejected.
 
 ## Add an image
 
@@ -74,7 +74,7 @@ The development server reloads when a Markdown page changes. The build validates
 
 Content is bundled into the static Vite build; no server or content service is required.
 
-Keep the published pattern names, lifecycle labels and evidence boundaries aligned with [the contributor architecture guide](agentic-patterns.md) and [lifecycle use cases](student-experience-use-cases.md). The site's use-case page follows the journey-map order and does not link to a demo for concept-only stages. Each case study must name relevant Microsoft capabilities, explain their role, link to Microsoft Learn and distinguish the mapping from what the demo actually runs. Keep each mapping the same in the site and contributor pages.
+The [pattern Markdown](../content/pages/architecture-patterns.md) and [case Markdown](../content/pages/student-use-cases.md) are canonical. The site uses their existing section headings and labelled case fields to build dedicated detail views and short catalogue indexes. Keep the titles aligned with the route manifest and journey-map labels. Use `#/pattern-library/patterns/<pattern-id>` and `#/pattern-library/use-cases/<stage-id>` for links between entries. Prepared cases link to an existing demo; concept-only cases must not advertise one. Keep conditional Microsoft mappings and sources in the case record, not in the [contributor index](student-experience-use-cases.md). The [decision and test record](decision-and-test-record.md) is the same Markdown the decision guide copies and downloads.
 
 ## Shared typography
 

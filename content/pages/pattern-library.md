@@ -6,13 +6,22 @@ title: Agentic AI Pattern Library
 description: Start with a university problem. Reuse an architecture only if it helps, and decide what evidence would justify taking it further.
 ---
 
-## Find the right starting point
+## What are you working on?
 
 This library is for AI enablement leads, agentic AI leads, platform architects and engineers working with learners, educators and service teams.
 
-- **[Follow the architecture walkthroughs](#/pattern-library/patterns).** Try all five patterns in prepared demos and see exactly what each example shows.
-- **[Browse student lifecycle use cases](#/pattern-library/use-cases).** Compare each candidate with a simpler alternative and see how Microsoft capabilities apply at every stage.
-- **[Write a problem statement and PRD](#/pattern-library/decision-guide).** See what makes a strong problem statement, turn it into testable requirements, and use the Early student journey MVP pattern to decide what to test.
+- **[Find a use case](#/pattern-library/use-cases).** Start with a task students or staff find difficult. See which simpler option to compare, what to measure and whether a demo is available.
+- **[Compare patterns](#/pattern-library/patterns).** Choose a design by the job it does. See when not to use it, what permissions it needs and how to rehearse failure.
+- **[Plan a test](#/pattern-library/decision-guide).** Copy the decision and test record, name an accountable owner and agree what evidence would justify going further.
+
+## Follow one worked example
+
+1. Start with [Onboard and orient](#/pattern-library/use-cases/onboard): new students need to know what is ready and where to ask for help.
+2. Compare a static checklist with [read-only checklist coordination](#/pattern-library/patterns/read-only-checklist-coordination).
+3. In the [prepared comparison](#/explore/onboarding), choose **Timetable status is stale**. Check that the view does not mark the learner ready and names the Timetable team.
+4. Open the worked onboarding record in [Plan a test](#/pattern-library/decision-guide). It explains why investigating the static checklist first is a valid discovery decision.
+
+For university leaders: [compare the five hills and open their decision briefs](#/explore).
 
 ## Read and reuse on GitHub
 
