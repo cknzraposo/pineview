@@ -22,4 +22,4 @@ A transformation hill is one service change to test. Start with the problem and 
 
 Comparing programme information across disconnected pages can leave learners unsure of their options. The [prepared Student Guide](#/demo) uses a curated example catalogue to suggest options and show its sources. Advisers remain responsible for advice, eligibility and exceptions. A connected design would need to separate user and software identities, grant only the access each needs, and hand off to a person without guessing. No relationship-management system or other service is connected.
 
-The comparison and evaluation examples below belong to this study-discovery example. They illustrate what to test, not results from an AI model or proof that controls work. Before a pilot, establish learner confidence and conversion baselines; then review answer quality, adoption, risk, cost and adviser feedback before making a decision.
+Use the comparison below to see how the student experience and adviser responsibilities could change. If you are designing a future guide, the [Learning area](#/learn) includes sample safety checks.
