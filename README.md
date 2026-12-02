@@ -123,7 +123,7 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `src/features/TeachingStudio.tsx`, `ResearchWorkspace.tsx` and `RegistryAssistant.tsx`: prepared colleague-workspace interactions.
 - `src/guide.ts`: programme matching logic.
 - `data/demo/prospective-student-guide/catalogue.ts`: curated guide catalogue and source references.
-- `src/features/TransformationDetails.tsx`: interactive comparison and evaluation examples.
+- `src/features/TransformationDetails.tsx`: interactive comparison for study discovery. `src/features/LearningExamples.tsx` contains the source examples and worked Student Guide safety checks.
 - `src/features/JourneyMap.tsx` and `src/journey-map.ts`: lifecycle map, prepared-example links and conceptual stages.
 - [Agentic pattern library](docs/agentic-patterns.md): reusable architectures, problem-statement template and adoption decisions.
 - [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, each with a Microsoft capability mapping.

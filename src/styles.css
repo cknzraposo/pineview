@@ -357,7 +357,7 @@ button, select, summary { min-height: 2.75rem; }
 
 .page--guide > .markdown-body { margin-bottom: var(--space-5); }
 .demo-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(250px, 0.75fr); align-items: start; gap: var(--space-7); }
-.experience-card, .sidebar-card, .architecture {
+.experience-card, .sidebar-card {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -407,11 +407,6 @@ select {
 .comparison { padding-block: var(--space-5); }
 .comparison h3 { margin-bottom: var(--space-2); }
 .comparison p { margin: 0; }
-.architecture h3 { margin-bottom: var(--space-3); }
-.architecture > p { max-width: 65ch; }
-.architecture .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-4); }
-.architecture .actions .button { flex: 1 1 8rem; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.fixture-result { margin: var(--space-4) 0 0; padding: var(--space-4); border-left: 4px solid var(--gold); background: var(--surface-raised); }
 
 .onboarding-comparison { display: grid; gap: var(--space-7); margin-top: var(--space-7); }
 .onboarding-comparison h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); }
@@ -463,6 +458,8 @@ select {
 
 .page--learning > .markdown-body { margin-bottom: var(--space-6); }
 .learning-examples { max-width: 72ch; }
+.student-guide-checks { margin-top: var(--space-7); }
+.student-guide-checks summary:focus-visible { outline-color: var(--pine-ink); }
 .source-view { border-top: 1px solid var(--border); }
 .source-view:last-child { border-bottom: 1px solid var(--border); }
 .source-view summary { display: flex; min-height: 3.25rem; align-items: center; font-weight: 700; cursor: pointer; }
