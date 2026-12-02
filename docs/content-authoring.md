@@ -42,7 +42,7 @@ Headings get stable, lowercase section IDs. Link to a heading on the same page w
 [Skip to this section](#explore-the-source)
 ```
 
-External links must use `https://` or `mailto:`. Internal links must match a registered route in `src/content/types.ts`. Raw HTML, file-system links and other URL schemes are rejected.
+External links must use `https://` or `mailto:`. Internal links must match a registered page in `src/content/types.ts` or a hill in `src/hill-routes.ts`. Use `#/explore/hills/<hill-id>` for the decision brief and append `/delivery` for the practitioner view. Link a demo back to its delivery view, not just to the portfolio. Raw HTML, file-system links and other URL schemes are rejected.
 
 ## Add an image
 

@@ -39,4 +39,4 @@ Explore how people, technology and AI could shape the future of education, and h
 
 [Explore the student journey](#/journey-map)
 
-[Explore how we transform](#/explore)
+[Explore the transformation showcase](#/explore)

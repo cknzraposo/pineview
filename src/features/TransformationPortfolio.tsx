@@ -1,33 +1,33 @@
 import { transformationHills } from '../../data/demo/transformation-portfolio';
-import { pageRoutes } from '../content/types';
-import { IllustrativeCosts } from './IllustrativeCosts';
+import { hillDirectory, hillHref } from '../hill-routes';
 
 export function TransformationPortfolio() {
   return <section className="hill-register" aria-labelledby="hill-decisions">
-    <h2 id="hill-decisions">Hill decisions</h2>
-    <p>Every hill is still in discovery. The measures are examples, not observed outcomes. No hill has a cost estimate or approved budget. The cost example below shows a calculation only and does not apply to any hill.</p>
-    <IllustrativeCosts />
+    <div className="hill-register__start">
+      <h2 id="hill-decisions">Start with student onboarding</h2>
+      <p>Follow one problem from first-week instructions to a decision about what to test. Choose the decision brief to see why, or demo and delivery to try the example and inspect its controls.</p>
+      <div className="hill-actions">
+        <a className="button button--primary" href={hillHref('student-onboarding')}>Start with student onboarding</a>
+        <a className="hill-link" href={hillHref('student-onboarding', 'delivery')}>Start with demo and delivery</a>
+      </div>
+    </div>
+    <h2>All five hills</h2>
+    <p>Start anywhere. Each hill tests a different service change, and what one team learns may help another. Pine View is an imagined university. All five hills are in discovery; their examples are not measured results or pilot approvals.</p>
     <ol className="hill-register__entries">
       {transformationHills.map((hill) =>
         <li key={hill.id}>
           <article aria-labelledby={`${hill.id}-title`}>
-            <h3 id={`${hill.id}-title`}>{hill.title}</h3>
+            <h3 id={`${hill.id}-title`}>{hillDirectory[hill.id].title}</h3>
             <p>{hill.problem}</p>
-            <p className="hill-register__decision"><strong>{hill.decision}.</strong> {hill.rationale}</p>
-            <p><a href={`#/${pageRoutes[hill.page]}`}>Open the {hill.title.toLowerCase()} example</a></p>
-            <details>
-              <summary>Measures, costs and controls</summary>
-              <dl className="hill-register__facts">
-                <dt>Task to try</dt><dd>{hill.exercise}</dd>
-                <dt>Measure</dt><dd>{hill.measure} Real baseline not established.</dd>
-                <dt>Cost evidence to collect</dt><dd>{hill.costEvidence}</dd>
-                <dt>People and limits</dt><dd>{hill.owner}. {hill.boundary}</dd>
-                <dt>What carries forward</dt><dd>{hill.next}</dd>
-              </dl>
-            </details>
+            <p><strong>What would improve:</strong> {hill.outcome}</p>
+            <p><strong>Example decision:</strong> {hill.decision}.</p>
+            <div className="hill-actions">
+              <a className="hill-link" href={hillHref(hill.id)} aria-label={`Decision brief: ${hillDirectory[hill.id].title}`}>Decision brief</a>
+              <a className="hill-link" href={hillHref(hill.id, 'delivery')} aria-label={`Demo and delivery: ${hillDirectory[hill.id].title}`}>Demo and delivery</a>
+            </div>
           </article>
         </li>)}
     </ol>
-    <p><a href="#/journey-map">Return to the ten-stage student journey</a></p>
+    <p><a href="#/journey-map">See where the hills fit in the ten-stage student journey</a></p>
   </section>;
 }

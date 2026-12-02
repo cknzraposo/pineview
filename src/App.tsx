@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import { pageFromHash } from './routes';
+import { routeFromHash } from './routes';
 import type { Page } from './routes';
+import { hillDirectory, type HillId } from './hill-routes';
 import pages from 'virtual:pine-view-content';
 import { MarkdownContent } from './content/markdown-content';
 import { pageRoutes, patternLibraryPages, type PageContent } from './content/types';
@@ -23,10 +24,7 @@ import problemStatementSkillUrl from '../.github/skills/problem-statement/SKILL.
 
 const TransformationPortfolio = lazy(() => import('./features/TransformationPortfolio').then(({ TransformationPortfolio }) => ({ default: TransformationPortfolio })));
 const OnboardingComparison = lazy(() => import('./features/OnboardingComparison').then(({ OnboardingComparison }) => ({ default: OnboardingComparison })));
-
-function currentPage(): Page {
-  return pageFromHash(window.location.hash);
-}
+const TransformationHill = lazy(() => import('./features/TransformationHill').then(({ TransformationHill }) => ({ default: TransformationHill })));
 
 function focusMain(options?: FocusOptions) {
   const main = document.getElementById('main-content');
@@ -35,7 +33,7 @@ function focusMain(options?: FocusOptions) {
   main.focus(options);
 }
 
-function SiteHeader({ page }: { page: Page }) {
+function SiteHeader({ page, hill }: { page: Page; hill?: HillId }) {
   const studyPages = new Set<Page>(['study', 'climate', 'digital-futures', 'community-health']);
   return <header className="site-header">
     <div className="site-header__inner page-width">
@@ -49,6 +47,7 @@ function SiteHeader({ page }: { page: Page }) {
         <a href="#/support" aria-current={page === 'support' ? 'page' : undefined}>Support</a>
         <a href="#/research" aria-current={page === 'research' ? 'page' : undefined}>Research</a>
         <a href="#/demo" aria-current={page === 'demo' ? 'page' : undefined}>Student Guide</a>
+        <a href="#/explore" aria-current={hill || page === 'transformation-portfolio' || page === 'onboarding-comparison' ? 'location' : page === 'explore' ? 'page' : undefined}>Transformation showcase</a>
       </nav>
     </div>
   </header>;
@@ -87,6 +86,7 @@ function UniversityPage({ page }: { page: PageContent }) {
             target?.focus();
           }}>Explore study areas</a>
         </div>
+        <a className="home-showcase-link" href="#/explore">Explore the transformation showcase</a>
         <p className="university-hero__note">Aotearoa New Zealand</p>
       </div>
       <figure className="campus-art">
@@ -115,11 +115,12 @@ function GuidePage({ page }: { page: PageContent }) {
   </main>;
 }
 
-function TransformationPage({ page, children }: { page: PageContent; children: ReactNode }) {
+function TransformationPage({ page, children, showIndex = false }: { page: PageContent; children?: ReactNode; showIndex?: boolean }) {
   return <main id="main-content" className="page page--editorial page-width">
     <PageHero page={page} />
+    {showIndex && <Suspense fallback={<p role="status">Loading the hills.</p>}><TransformationPortfolio /></Suspense>}
     <MarkdownContent page={page} />
-    <Suspense fallback={<p role="status">Loading the example.</p>}>{children}</Suspense>
+    {children && <Suspense fallback={<p role="status">Loading the example.</p>}>{children}</Suspense>}
   </main>;
 }
 
@@ -255,9 +256,9 @@ function PageContentView({ page }: { page: Page }) {
       if (page !== 'demo') break;
       return <GuidePage page={content} />;
     case 'editorial':
-      if (page === 'explore') return <TransformationPage page={content}><TransformationDetails /></TransformationPage>;
+      if (page === 'explore') return <TransformationPage page={content} showIndex><TransformationDetails /></TransformationPage>;
       if (page === 'onboarding-comparison') return <TransformationPage page={content}><OnboardingComparison /></TransformationPage>;
-      if (page === 'transformation-portfolio') return <TransformationPage page={content}><TransformationPortfolio /></TransformationPage>;
+      if (page === 'transformation-portfolio') return <TransformationPage page={content} showIndex />;
       break;
     case 'learning':
       if (page !== 'learn') break;
@@ -281,39 +282,44 @@ function PageContentView({ page }: { page: Page }) {
 }
 
 export default function App() {
-  const [page, setPage] = useState<Page>(currentPage);
-  const previousPage = useRef(page);
+  const [hash, setHash] = useState(() => window.location.hash);
+  const route = routeFromHash(hash);
+  const page = route.kind === 'page' ? route.page : 'explore';
+  const title = route.kind === 'hill' ? `${hillDirectory[route.id].title} - ${route.view === 'decision' ? 'Decision brief' : 'Demo and delivery'}` : pages[page].title;
+  const descriptionText = route.kind === 'hill' ? 'Explore the decision and the prepared example for this transformation hill.' : pages[page].description;
+  const previousHash = useRef(hash);
   useEffect(() => {
-    const onHashChange = () => { setPage(currentPage()); window.scrollTo(0, 0); };
+    const onHashChange = () => { setHash(window.location.hash); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
   useEffect(() => {
-    const content = pages[page];
-    document.title = `${content.title} | Pine View University`;
+    document.title = `${title} | Pine View University`;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description) description.content = content.description;
-    if (previousPage.current !== page) {
-      previousPage.current = page;
+    if (description) description.content = descriptionText;
+    if (previousHash.current !== hash) {
+      previousHash.current = hash;
       focusMain({ preventScroll: true });
     }
-  }, [page]);
+  }, [descriptionText, hash, title]);
 
   return <JourneyProvider>
-    <SiteExperience page={page}>
-      <PageContentView page={page} />
+    <SiteExperience page={page} hill={route.kind === 'hill' ? route.id : undefined}>
+      {route.kind === 'hill' ? <main id="main-content" className="page page-width">
+        <Suspense fallback={<p role="status">Loading the hill.</p>}><TransformationHill id={route.id} view={route.view} /></Suspense>
+      </main> : <PageContentView page={page} />}
     </SiteExperience>
   </JourneyProvider>;
 }
 
-function SiteExperience({ page, children }: { page: Page; children: ReactNode }) {
+function SiteExperience({ page, hill, children }: { page: Page; hill?: HillId; children: ReactNode }) {
   const { state } = useJourney();
   return <>
       <a className="skip-link" href="#main-content" onClick={(event) => {
         event.preventDefault();
         focusMain();
       }}>Skip to content</a>
-      <SiteHeader page={page} />
+      <SiteHeader page={page} hill={hill} />
       {state.presenterMode && <PresenterControls page={page} />}
       {children}
       <SiteFooter />

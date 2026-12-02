@@ -1,4 +1,5 @@
 import type { PageId } from './content/types.ts';
+import type { HillId } from './hill-routes.ts';
 
 export type JourneyChapter = 'Choosing and joining' | 'Learning and progressing' | 'Beyond graduation';
 
@@ -14,7 +15,7 @@ export interface JourneyStage {
   value?: string;
   status: 'prepared' | 'concept';
   links: Array<{ label: string; page: PageId }>;
-  portfolio: { hill: string } | { question: string };
+  portfolio: { hill: HillId } | { question: string };
 }
 
 export const journeyChapters: JourneyChapter[] = [
@@ -63,7 +64,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Admissions and enrolment records could provide the relevant context.',
     trust: 'Confirm identity and permissions before accessing records or making changes.',
     status: 'prepared', links: [{ label: 'Explore the onboarding checklist', page: 'onboarding' }],
-    portfolio: { hill: 'Student onboarding' },
+    portfolio: { hill: 'student-onboarding' },
   },
   {
     id: 'onboard', chapter: 'Choosing and joining', label: 'Onboard and orient',
@@ -73,7 +74,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Timetables, course access information and support guidance could be brought together.',
     trust: 'People handle exceptions; the example does not activate accounts or change records.',
     status: 'prepared', links: [{ label: 'Explore onboarding', page: 'onboarding' }],
-    portfolio: { hill: 'Student onboarding' },
+    portfolio: { hill: 'student-onboarding' },
   },
   {
     id: 'learn', chapter: 'Learning and progressing', label: 'Learn and engage',
@@ -83,7 +84,7 @@ export const journeyStages: JourneyStage[] = [
     foundations: 'Learning platforms and course materials could provide context.',
     trust: 'Educators retain academic judgement and access follows course permissions.',
     status: 'prepared', links: [{ label: 'Visit the student space', page: 'student' }, { label: 'Explore teaching', page: 'teaching' }],
-    portfolio: { hill: 'Teaching and learning' },
+    portfolio: { hill: 'teaching-and-learning' },
   },
   {
     id: 'progress', chapter: 'Learning and progressing', label: 'Assess and progress',
@@ -104,7 +105,7 @@ export const journeyStages: JourneyStage[] = [
     trust: 'Do not make support decisions solely from predictive signals; protect sensitive information.',
     value: 'Making support easier to find could help learners engage; this has not been measured.',
     status: 'prepared', links: [{ label: 'Explore support options', page: 'support' }],
-    portfolio: { hill: 'Student success' },
+    portfolio: { hill: 'student-success' },
   },
   {
     id: 'graduate', chapter: 'Beyond graduation', label: 'Graduate',

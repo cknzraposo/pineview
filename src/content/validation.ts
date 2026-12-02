@@ -2,6 +2,7 @@ import matter from 'gray-matter';
 import type { ContentRegistry, PageContent, PageId, PageTemplate } from './types.ts';
 import { pageIds, pageRoutes, pageTemplates } from './types.ts';
 import { slugifyHeading } from './anchors.ts';
+import { hillFromHash } from '../hill-routes.ts';
 
 const templates: ReadonlySet<string> = new Set(Object.values(pageTemplates));
 const routes = new Set(pageIds.map((id) => id === 'home' ? '#/' : `#/${pageRoutes[id]}`));
@@ -82,7 +83,7 @@ export function parsePageSource(file: string, source: string): PageContent {
   for (const match of prose.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)/g)) {
     const target = match[1];
     if (target.startsWith('#/')) {
-      if (!routes.has(target)) fail(file, `unsupported route link "${target}"`);
+      if (!routes.has(target) && !hillFromHash(target)) fail(file, `unsupported route link "${target}"`);
     } else if (target.startsWith('#')) {
       if (!headingIds.has(target.slice(1))) fail(file, `heading link "${target}" has no matching heading`);
     } else if (/^https:\/\//i.test(target) || /^mailto:/i.test(target)) {
