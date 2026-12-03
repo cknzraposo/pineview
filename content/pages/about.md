@@ -16,7 +16,7 @@ Pine View starts with the human problem. Agentic AI is one option to consider, n
 
 ## Two ways to read the factory
 
-- **What an institution could set up.** A factory takes a service need through a governed cycle: define the problem, choose approved data and permissions, build, evaluate, approve, publish, observe, measure, then improve or retire. Each cycle leaves reusable patterns, controls and evidence for the next one. The [transformation showcase](#/explore) and [Agentic AI Pattern Library](#/pattern-library) show this cycle.
+- **What an institution could set up.** A factory takes a service need through a governed cycle: define the problem, choose approved data and permissions, build, evaluate, approve, publish, observe, measure, then improve or retire. Each cycle leaves reusable patterns, controls and evidence for the next one. The [transformation showcase](#/explore) and [Agentic AI Pattern Library](#/pattern-library) show this cycle. [How do I do this?](#/pattern-library/build-guide) maps each stage to Microsoft platform capabilities.
 - **How Pine View itself was built.** Product requirements documents and agent briefs went to GitHub Copilot agents. Repository instructions and reusable skills guided their work. Every change then went through a pull request with Copilot review, required automated tests and a build, and a human decision to merge before the site was published.
 
 The combined idea: an agentic factory approach was used to build a showcase about how a university could run one.
@@ -36,6 +36,7 @@ You can inspect each step in the [Pine View repository](https://github.com/cknzr
 - **University and service leaders:** Open the [transformation showcase](#/explore) to see how one service at a time could change, and what evidence each decision needs.
 - **Service teams and educators:** Follow the [student journey](#/journey-map), then try the [Student Guide](#/demo) and [colleague workspaces](#/staff).
 - **AI enablement leads and architects:** Use the [Agentic AI Pattern Library](#/pattern-library) to compare simpler options, reusable designs and adoption decisions.
+- **Architects and AI engineers building on Microsoft:** Read [How do I do this?](#/pattern-library/build-guide) for Microsoft Learn guides to each factory stage, from agent identity to evaluation, publishing and tracing.
 - **Engineers:** Inspect the prepared code in the [Learning area](#/learn) and the [repository](https://github.com/cknzraposo/pineview).
 
 ## What Pine View is not

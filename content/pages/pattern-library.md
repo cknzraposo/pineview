@@ -13,6 +13,7 @@ This library is for AI enablement leads, agentic AI leads, platform architects a
 - **[Find a use case](#/pattern-library/use-cases).** Start with a task students or staff find difficult. See which simpler option to compare, what to measure and whether a demo is available.
 - **[Compare patterns](#/pattern-library/patterns).** Choose a design by the job it does. See when not to use it, what permissions it needs and how to rehearse failure.
 - **[Plan a test](#/pattern-library/decision-guide).** Copy the decision and test record, name an accountable owner and agree what evidence would justify going further.
+- **[How do I do this?](#/pattern-library/build-guide)** For architects and AI engineers: map each factory stage to Microsoft platform capabilities, with Microsoft Learn how-to guides.
 
 ## Follow one worked example
 
