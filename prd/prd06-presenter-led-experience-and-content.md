@@ -15,7 +15,7 @@ This amendment records the current experience direction and supersedes conflicti
 
 The presenter supplies the context for the demonstration. Do not place repeated fictional/synthetic-data disclosures in the site header, footer or page entry areas. Do not describe the institution, sample records or services as real, deployed or connected. Keep route-specific operational limitations where they help a person understand what an interaction does or does not do.
 
-Direct visitors to the public GitHub Pages URL may not receive the presenter’s context. This is a known limitation, not permission to add customer information, imply real outcomes or bypass the existing release-review process.
+Direct visitors to the public GitHub Pages URL may not receive the presenter’s context. To address this for public sharing, the site shell shows one slim notice above the header that identifies Pine View as an imagined university and agentic software factory demo, linking to the About page. The About page explains the purpose, how the site was built, where to start and how to collaborate. Do not add further repeated disclosures to the header, footer or page entry areas. This does not permit adding customer information, implying real outcomes or bypassing the existing release-review process.
 
 ## Content ownership and implementation
 

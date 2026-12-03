@@ -59,7 +59,7 @@ function SiteFooter() {
     <div className="site-footer__inner page-width">
       <a className="footer-brand" href="#/">Pine View University</a>
       <p>A place to learn boldly and think ahead.</p>
-      <nav aria-label="More information"><a href="#/staff">For colleagues</a><a href="#/explore">How we transform</a><a href="#/learn">Learning area</a><a href="#/pattern-library">Agentic AI Pattern Library</a><a href="#/about">About Pine View</a></nav>
+      <nav aria-label="More information"><a href="#/staff">For colleagues</a><a href="#/explore">How we transform</a><a href="#/learn">Learning area</a><a href="#/pattern-library">Agentic AI Pattern Library</a><a href="#/about">About this demo</a><a href="https://github.com/cknzraposo/pineview">View on GitHub</a></nav>
     </div>
   </footer>;
 }
@@ -311,6 +311,9 @@ function SiteExperience({ page, hill, children }: { page: Page; hill?: HillId; c
         event.preventDefault();
         focusMain();
       }}>Skip to content</a>
+      <aside className="demo-notice" aria-label="Demonstration notice">
+        <p className="page-width">Pine View is an imagined university and an open demo of an agentic software factory. <a href="#/about">About this demo</a></p>
+      </aside>
       <SiteHeader page={page} hill={hill} />
       {state.presenterMode && <PresenterControls page={page} />}
       {children}

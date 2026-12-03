@@ -106,6 +106,11 @@ button, select, summary { min-height: 2.75rem; }
 }
 .skip-link:focus { top: 1rem; }
 
+.demo-notice { background: var(--gold); color: #0a2240; font-size: 0.875rem; }
+.demo-notice p { margin-block: 0; margin-inline: auto; padding-block: var(--space-2); color: #0a2240; }
+.demo-notice a { color: #0a2240; font-weight: 650; }
+.demo-notice a:focus-visible { outline-color: #0a2240; }
+
 .site-header { background: var(--pine); color: var(--on-primary); }
 .site-header__inner {
   min-height: 5.5rem;
