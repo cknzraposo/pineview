@@ -1,5 +1,17 @@
 # Pine View University
 
+## At a glance
+
+- **What it is:** A fictional university in Aotearoa New Zealand and an open demonstration of an **agentic software factory**: a governed, repeatable path from a student or staff service problem to a tested change.
+- **Why it exists:** To help institutions move beyond isolated AI pilots. Each change starts with a human problem, is tested against simpler options, and leaves reusable patterns, controls and evidence. Agentic AI is one option, not the goal.
+- **How it was built:** The same way it describes. Product requirements documents and agent briefs in [`prd/`](prd/) went to GitHub Copilot agents, guided by [repository instructions](.github/copilot-instructions.md) and [skills](.github/skills/). Each change went through a pull request, Copilot review, required tests and build, and a human merge decision before [publishing](.github/workflows/pages.yml).
+- **Who it's for:** University and service leaders, educators, AI enablement leads, architects and engineers.
+- **Where to start:** Visit the [live demo](https://cknzraposo.github.io/pineview/) and read [About this demo](https://cknzraposo.github.io/pineview/#/about). Leaders can start with the [transformation showcase](https://cknzraposo.github.io/pineview/#/explore), practitioners with the [Agentic AI Pattern Library](https://cknzraposo.github.io/pineview/#/pattern-library).
+- **What it is not:** A real university, a running AI factory or a live integration. It uses fictional data and reports no measured outcomes. See the [disclaimers](#disclaimers).
+- **Collaborate:** Bring a service challenge, improve a pattern or [open an issue](https://github.com/cknzraposo/pineview/issues). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Overview
+
 Pine View University is a fictional university in Aotearoa New Zealand and a hands-on showcase for improving student and staff services. It starts with how a service works today, tests a bounded change to roles and processes, and asks whether the outcome, cost and risk justify the next investment. Agentic AI is one option, not the goal.
 
 Start with the [transformation showcase](content/pages/explore.md) (`#/explore`). It lists all five hills and recommends starting with onboarding. Each hill has a **Decision brief** for leaders and **Demo and delivery** for practitioners. For example, `#/explore/hills/student-onboarding` opens the decision brief; add `/delivery` to share the practitioner view. The baseline and outcome are not yet measured; the current decision is discovery only. See the [Repository Assessment and Transformation Plan](docs/repository-assessment-and-transformation-plan.md) and [common hill record](docs/transformation-hills.md) for the supporting method.
