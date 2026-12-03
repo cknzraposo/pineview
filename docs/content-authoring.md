@@ -16,7 +16,7 @@ description: Big questions. New perspectives. A community that learns by doing.
 ---
 ```
 
-Keep the existing `id` and its matching `template` unless changing the route deliberately. `src/content/types.ts` is the source of truth for page IDs, hash paths and templates. University destinations and the colleague portal use the shared `article` template; the study directory uses `university-directory`; application, onboarding, student and interactive colleague workspaces use `journey`. The practitioner library uses `pattern-library` for its overview and three reference pages. The page body supports standard Markdown headings, paragraphs, ordered and unordered lists, emphasis, links, blockquotes and fenced code.
+Keep the existing `id` and its matching `template` unless changing the route deliberately. `src/content/types.ts` is the source of truth for page IDs, hash paths and templates. University destinations and the colleague portal use the shared `article` template; the study directory uses `university-directory`; application, onboarding, student and interactive colleague workspaces use `journey`. The practitioner library uses `pattern-library` for its overview and four reference pages. The page body supports standard Markdown headings, paragraphs, ordered and unordered lists, emphasis, links, blockquotes and fenced code.
 
 ## Link to a route or section
 
