@@ -14,7 +14,7 @@ A learner asks Registry about a course change. Could staff give a correct next s
 2. [Run the team exercise](#/pattern-library/decision-guide). Leave with a comparator, a measure, a decision owner and an agreed next test.
 3. [Trace the technology](#/learn). See how to test “prepare but do not send”, then explore what a Microsoft implementation would require.
 
-**[Microsoft, how would you help us do this?](#/pattern-library/build-guide)** Follow a CIO, CTO and AI officer’s decision about Registry: what the existing service can do, where Microsoft might help, and what evidence would justify the investment. The [Frontier Transformation narrative](https://www.microsoft.com/en-us/ai/frontier-transformation) is about better work and services, not the number of agents deployed.
+**[Microsoft, how would you help us do this?](#/pattern-library/build-guide)** Bring your own university priority to a technical discussion with Microsoft. Use Registry as an example of how to compare options, agree what stays under university control and decide what would justify investment. The [Frontier Transformation narrative](https://www.microsoft.com/en-us/ai/frontier-transformation) is about better work and services, not the number of agents deployed.
 
 ## What does hill climbing mean?
 
