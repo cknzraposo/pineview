@@ -6,6 +6,17 @@ title: From inspiration to implementation.
 description: Try the prepared experience, inspect its source code and consider what a real agent would need.
 ---
 
+## Trace a Registry requirement: prepare but do not send
+
+The learner needs a reliable next step, not an automatically sent reply. Follow the [human-reviewed workflow](#/pattern-library/patterns/human-reviewed-workflow) from an approved source to a draft, staff review and an exception path. Rehearse it in the [Registry workspace](#/registry), or run the site locally using the commands below. No account or model is required.
+
+1. **Routine request:** Choose **Course information request**, find guidance with assistance, open **View source**, then review the low-risk local action. Before checking the approval box, **Apply approved local action** must be unavailable. After approval, applying it sets a page flag once; it does not send anything.
+2. **Exception:** Switch to **Late supporting information**. In **Controlled local action**, the routine approval is unavailable. Route the case for a staff decision. The message should confirm that no response was sent and no case record changed.
+3. **Inspect why:** In the [Registry interaction source](https://github.com/cknzraposo/pineview/blob/master/src/features/RegistryAssistant.tsx), find the two prepared cases, the `needsReview` branch and the reset when the case changes. The example uses these rules, not a model or enforced access policy.
+4. **Design the next test:** Give the maintained template and an assisted draft the same invented cases. Independently check whether each cites the applicable policy, gives the correct next step and leaves exceptions to a person. Count review effort and failed attempts. A disabled button is not proof of server-side authority or real model quality.
+
+[Explore the Microsoft implementation option](#/pattern-library/build-guide), then [use the decision record with your team](#/pattern-library/decision-guide). For a contrast, [compare the onboarding checklist](#/explore/onboarding): a useful service change need not involve AI.
+
 ## Explore the prepared experience
 
 Follow the [student journey](#/journey-map), then inspect the local rules behind the Student Guide. The examples do not call an AI model or connect to Microsoft services.

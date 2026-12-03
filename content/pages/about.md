@@ -17,7 +17,7 @@ Pine View starts with the human problem. Agentic AI is one option to consider, n
 ## Two ways to read the factory
 
 - **What an institution could set up.** A factory takes a service need through a governed cycle: define the problem, choose approved data and permissions, build, evaluate, approve, publish, observe, measure, then improve or retire. Each cycle leaves reusable patterns, controls and evidence for the next one. The [transformation showcase](#/explore) and [Agentic AI Pattern Library](#/pattern-library) show this cycle. [How do I do this?](#/pattern-library/build-guide) maps each stage to Microsoft platform capabilities.
-- **How Pine View itself was built.** Product requirements documents and agent briefs went to GitHub Copilot agents. Repository instructions and reusable skills guided their work. Every change then went through a pull request with Copilot review, required automated tests and a build, and a human decision to merge before the site was published.
+- **How Pine View itself is maintained.** Product requirements and repository instructions guide contributors and GitHub Copilot agents. In the current workflow, Copilot feedback is advisory, tests and a build check the proposed change, and a person decides whether to merge. The [build-guide change](https://github.com/cknzraposo/pineview/pull/15) and its separate [publication run](https://github.com/cknzraposo/pineview/actions/runs/47018094661) show one example.
 
 The combined idea: an agentic factory approach was used to build a showcase about how a university could run one.
 
@@ -33,11 +33,14 @@ You can inspect each step in the [Pine View repository](https://github.com/cknzr
 
 ## Start here
 
-- **University and service leaders:** Open the [transformation showcase](#/explore) to see how one service at a time could change, and what evidence each decision needs.
-- **Service teams and educators:** Follow the [student journey](#/journey-map), then try the [Student Guide](#/demo) and [colleague workspaces](#/staff).
-- **AI enablement leads and architects:** Use the [Agentic AI Pattern Library](#/pattern-library) to compare simpler options, reusable designs and adoption decisions.
-- **Architects and AI engineers building on Microsoft:** Read [How do I do this?](#/pattern-library/build-guide) for Microsoft Learn guides to each factory stage, from agent identity to evaluation, publishing and tracing.
-- **Engineers:** Inspect the prepared code in the [Learning area](#/learn) and the [repository](https://github.com/cknzraposo/pineview).
+Anyone can [experience the Registry request](#/registry), [run the team exercise](#/pattern-library/decision-guide) and [follow the technical trace](#/learn). Bring a different question to the same decision:
+
+- **University leader:** Which learner or staff outcome would justify investment? [Compare the five service decisions](#/explore/portfolio).
+- **Service owner:** Would a maintained template work as well? [Agree on the comparator, staffing and next decision](#/pattern-library/decision-guide).
+- **Technology platform lead:** Which source can be trusted, who may see the case and who handles an exception? [Trace the review boundary](#/pattern-library/patterns/human-reviewed-workflow).
+- **AI engineering lead:** What would count as a good draft or a missed exception? [Rehearse both cases](#/learn), then [inspect a Microsoft implementation option](#/pattern-library/build-guide).
+
+For teaching, research and other contexts, follow the [student journey](#/journey-map) or [colleague workspaces](#/staff).
 
 ## What Pine View is not
 
@@ -55,4 +58,4 @@ Pine View is open, and collaboration is welcome. You can:
 - **Bring a challenge.** Share a student or staff service problem, and test it against the patterns using example data.
 - **Frame a problem.** Use the [problem-statement skill](https://github.com/cknzraposo/pineview/blob/master/.github/skills/problem-statement/SKILL.md) to describe a need before choosing a solution.
 - **Improve a pattern or scenario.** Follow the [GitHub collaboration guide](https://github.com/cknzraposo/pineview/blob/master/docs/github-collaboration-guide.md) to propose a change. You do not need write access.
-- **Start a conversation.** [Open an issue](https://github.com/cknzraposo/pineview/issues) with feedback, questions or ideas.
+- **Contribute without code.** [Draft a service challenge or evidence correction](https://github.com/cknzraposo/pineview/issues/new?template=service-challenge.yml), or [use the plain-text prompts](https://github.com/cknzraposo/pineview/blob/master/CONTRIBUTING.md#bring-a-service-challenge-without-code). Keep private decisions and real records out of public issues.

@@ -6,12 +6,31 @@ title: Decision guide
 description: Write an evidence-based problem statement and a testable product requirements document, then decide what to try and whether to scale.
 ---
 
+- [Run the Registry team exercise](#run-the-registry-team-exercise)
 - [Problem-statement template](#problem-statement-template)
 - [What a good problem statement looks like](#what-a-good-problem-statement-looks-like)
 - [Choose the simplest viable option](#choose-the-simplest-viable-option)
 - [Turn the problem into a PRD](#turn-the-problem-into-a-prd)
 - [Early student journey MVP pattern](#early-student-journey-mvp-pattern)
 - [Decide when to move forward](#decide-when-to-move-forward)
+
+## Run the Registry team exercise
+
+Anyone can facilitate. Bring a university leader, service owner, platform lead and AI engineering lead together, or use these questions on your own to identify whom to involve. [Try the Registry request and exception](#/registry). Copy or download the blank **Decision and test record** above. Keep your local working copy private; use invented cases in the demo and in any public contribution.
+
+1. **Agree on the change for people.** Ask the leader what outcome is worth investing in. Ask the service owner what the learner experiences today, what staff do and who owns the next step when the policy does not settle a case.
+2. **Challenge the AI option.** Could a maintained response template do as well? Ask the platform lead which policy source is authoritative, who may see the case and who can stop the workflow. Ask the engineering lead how to test the draft and the exception against the template.
+3. **Make a decision together.** Write down the comparator, measure, quality floor and next decision. Invite a reason **not** to proceed. Record unresolved disagreements, who will gather the missing evidence and who decides afterwards. Agreement on a test is enough; it is not approval to pilot.
+
+### A worked Registry record
+
+- **Problem and owner:** A learner needs a correct next step without being passed around. The Registry service owner is accountable. It is not yet known how often the current service falls short.
+- **Options:** Observe manual lookup, then compare a maintained template with a policy-grounded draft reviewed by staff. Keep both routine requests and exceptions in the comparison.
+- **Value and baseline:** The invented example moves median handling time from 14 to 10 minutes with 18 of 20 first-pass quality checks in both cases. It does not measure learner wait, savings or the template's performance. Establish those baselines. Compare correct next steps, end-to-end staff and reviewer effort including rework, and cost per correctly resolved request over the same case mix.
+- **Guardrail and test:** A routine request needs a checked source and a named reviewer. Late information goes to a person; no automatic sending or record changes. Rehearse both cases. A faster draft cannot compensate for worse advice or a missed exception.
+- **Disagreement and next decision:** The sponsor sees potential capacity; the service owner suspects review could consume it. Investigate, do not pilot. Registry will baseline the template and reviewer effort; the platform lead will check source access; the engineering lead will prepare expected results. The sponsor and service owner revisit the choice with that evidence.
+
+**Try the method elsewhere:** Pick a different invented service and fill in the same blank record without copying the Registry answer. In the [onboarding comparison](#/explore/onboarding), the read-only design adds only three illustrative percentage points over a static checklist against a five-point screen. Keeping the checklist is a legitimate result. To inspect the Registry design, [follow the requirement from policy to review](#/learn).
 
 ## Problem-statement template
 

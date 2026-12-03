@@ -1,0 +1,28 @@
+name: Service challenge or evidence correction
+description: Propose a better service example, comparison, source or test without writing code.
+body:
+  - type: markdown
+    attributes:
+      value: This issue will be public. Use invented examples only. Do not enter credentials, identifying details, real records, private policy or internal decisions.
+  - type: input
+    id: task
+    attributes:
+      label: Role, task and example
+      description: Which perspective and service task should we consider? Include the public Pine View page if useful.
+      placeholder: Registry service owner comparing a template with a reviewed draft
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Friction and expected improvement
+      description: What is missing or unclear? Describe a simpler comparator, corrected claim or expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, unknowns and next check
+      description: Distinguish a prepared observation from a hypothesis. If evidence is missing, say what someone should test next.
+    validations:
+      required: true
