@@ -61,6 +61,11 @@ export function TransformationHill({ id, view }: { id: HillId; view: HillView })
       </details>
       <IllustrativeCosts />
     </section>}
+    {(id === 'staff-service-delivery' || id === 'student-onboarding') &&
+      <nav className="hill-actions" aria-label="Adapt this decision">
+        <a className="hill-link" href="#/pattern-library/decision-guide">Use the team exercise and decision record</a>
+        {id === 'staff-service-delivery' && <a className="hill-link" href="#/learn">Trace the Registry requirement</a>}
+      </nav>}
     <section className="hill-page__next" aria-labelledby="hill-next-heading">
       <h2 id="hill-next-heading">What carries forward</h2>
       <p>{hill.next}</p>

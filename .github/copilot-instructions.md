@@ -1,4 +1,8 @@
-# Pine View pull requests
+# Pine View repository instructions
+
+For every task, follow the [repository purpose and practitioner blueprint in AGENTS.md](../AGENTS.md). Plan and review changes against that intent: help practitioners experience a possible university service, agree what value to test, and trace the change to a responsible implementation.
+
+## Pull requests
 
 - Review the diff for actionable regressions in behaviour, accessibility, content accuracy, and deployment. Explain the affected scenario and point to the changed lines. Skip style preferences and unrelated issues. Do not treat a review with no findings as proof that the change is safe.
 - Keep visitor-facing copy in `content/pages/`. Preserve supported frontmatter, hash routes, heading links, and shared templates. Keep interaction logic in TypeScript. For UI changes, check keyboard access, focus, and existing shared design tokens.

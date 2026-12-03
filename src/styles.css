@@ -436,7 +436,6 @@ select {
 
 .hill-register, .hill-page { max-width: 75ch; }
 .hill-register { margin-block: var(--space-5) var(--space-7); }
-.hill-register__start { padding: clamp(1rem, 3vw, 2rem); margin-bottom: var(--space-6); border-left: 4px solid var(--pine-ink); background: var(--surface); }
 .hill-register__entries { margin: var(--space-5) 0; padding-left: 1.5rem; }
 .hill-register__entries > li { padding: var(--space-5) 0 var(--space-5) var(--space-2); border-top: 1px solid var(--border); }
 .hill-register__entries > li::marker { color: var(--pine-ink); font-weight: 700; }

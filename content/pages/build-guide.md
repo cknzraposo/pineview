@@ -1,12 +1,30 @@
 ---
 id: build-guide
 template: pattern-library
-eyebrow: For architects and AI engineers
+eyebrow: From service value to implementation
 title: How do I do this?
-description: Map each stage of the agentic software factory to Microsoft platform capabilities, with Microsoft Learn how-to guides for architects and AI engineers.
+description: See what Microsoft could contribute to a university service, what the university would still own and how to decide whether the investment is worthwhile.
 ---
 
-Pine View shows the factory cycle using prepared, rules-based examples. This page shows how architects and AI engineers could build the same cycle on the Microsoft platform. Each stage links to the Microsoft Learn guide to start with.
+## Microsoft, how would you help us do this?
+
+A learner asks Registry whether they can change course. They need a correct next step, not a faster acknowledgement. The opportunity for Microsoft is to help the university test whether bringing the **applicable policy and a draft reply to the officer together** improves that service. The officer checks the advice; a late or unusual request goes to a person. [Try both requests in Registry](#/registry). The site uses prepared responses, not a connected Microsoft service.
+
+This is how [Microsoft’s Frontier Transformation](https://www.microsoft.com/en-us/ai/frontier-transformation) translates into university value: **for staff**, less time finding policy and more time resolving exceptions; **for learners**, fewer repeat explanations; **for the service**, a better hand-off from intake to decision. **For the next team**, the useful innovation is a review method and test cases it can adapt without inheriting Registry’s records or permissions. Each is a hypothesis, not a result.
+
+### What to ask Microsoft to show
+
+1. **Start with the CIO and service owner: where would investment make a difference?** Bring the current case process, a maintained response template and two invented requests. If clearer wording solves the problem, use the template. If requests reach the wrong team, fix routing in the existing case system. Test assisted drafting only if finding and applying policy still causes delays or rework. Leave with a baseline to collect, not a product order.
+2. **Ask the CTO and architect to trace one request alongside Microsoft.** For an illustrative Microsoft option, [Copilot Studio knowledge sources](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio) can ground a response in configured material, and a [workflow review gate](https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-human-in-the-loop) can pause for a person on the supported Microsoft Copilot harness. Ask to see which policy was used, what happens when it is missing, and where the workflow stops. The university still owns the policy version, authority to read a case, reviewer and official decision. Keep case records in the existing system; give the experiment no send or write tool. Check source authentication, tenant fit and commercial terms before choosing this option.
+3. **Ask the AI officer and engineering lead for evidence, not a polished demo.** Use the same mix of routine and exception requests for the template, the existing workflow and the Microsoft-assisted option. For a routine request, a reviewer must find the policy that supports the next step. For late information or a missing policy, expect a staffed hand-off, not an invented ruling. Measure correct next steps, repeat contacts, total handling time **including review and rework**, and cost per correctly resolved request including unsuccessful attempts. Separate setup, source upkeep, staff time and any platform charges; time released is not automatically cash saved.
+
+### The decision to take away
+
+Ask your Microsoft account or delivery team for **a capability map, a comparison on the same cases and the assumptions that could change the decision**. Use the [decision and test record](#/pattern-library/decision-guide) to agree the target and who can stop the experiment. Keep the existing workflow if it performs as well. Stop or redesign if policy cannot be verified, an exception bypasses a person or review merely shifts work to another team. Only the university can authorise a pilot. The illustrative handling times in the Registry case are not Microsoft results or a forecast.
+
+## Apply the guide to a Registry request
+
+For the architect or engineer taking that decision forward: [rehearse “prepare but do not send”](#/learn), then inspect the [human-reviewed workflow](#/pattern-library/patterns/human-reviewed-workflow). A citation is not an access check. Approval applies to the actual version reviewed; a changed source or draft needs fresh review. Before any live trial, show how staff can return to the manual route. Use the Microsoft Learn references below for the capabilities your design needs, not as a required stack.
 
 ## How to read this guide
 

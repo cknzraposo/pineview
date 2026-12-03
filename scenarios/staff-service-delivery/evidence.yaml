@@ -13,3 +13,23 @@ evidence:
     category: evidence-gap
     owner: Registry service owner
     covers: Staff capacity, policy coverage, case mix, reviewed versions and authorisation.
+claims:
+  - claim_id: PV-STAFF-POLICY-SOURCE
+    claim: Copilot Studio agents can use configured knowledge sources to ground responses in enterprise material.
+    status: conditional
+    source_title: Knowledge sources summary
+    source_url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+    source_last_checked: "2026-12-04"
+    conditions:
+      - Source support, authentication and limits depend on the source type and configuration.
+      - The university must own policy currency and separately verify case access and response quality. No live source or licence is assumed.
+  - claim_id: PV-STAFF-REVIEW-GATE
+    claim: A supported Copilot Studio workflow can pause at a predefined point for human input or approval.
+    status: conditional
+    source_title: Add human-in-the-loop gates to workflows
+    source_url: https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-human-in-the-loop
+    source_last_checked: "2026-12-04"
+    conditions:
+      - The cited guidance applies to the Microsoft Copilot harness.
+      - Verify the review channel, roles, source permissions and commercial prerequisites separately.
+      - A review gate alone does not enforce case isolation or grant permission to send. Pine View runs no connected workflow.

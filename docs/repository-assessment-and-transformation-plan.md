@@ -1,5 +1,7 @@
 # Repository Assessment and Transformation Plan
 
+**Historical assessment, not today's inventory.** The current-state table below records gaps at the start of the transformation. Five hills have since been implemented for the fictional showcase. Use the [completion plan](transformation-completion-plan.md) and [validation record](frontier-showcase-validation.md) to distinguish delivered features, rehearsals and open acceptance gates.
+
 ## What exists and what to preserve
 
 Pine View is a static React/TypeScript site built by Vite for GitHub Pages. A [typed route and template registry](../src/content/types.ts), validated [Markdown pages](content-authoring.md) and a [shared shell](../src/App.tsx) separate editorial content from interactions. The site has no backend, live AI, institution integrations, telemetry or persistent journey data. The [journey reducer](../src/journey.ts) holds example state in memory; the [programme catalogue](../data/demo/prospective-student-guide/catalogue.ts), [application presets](../src/journey-data.ts) and prepared workspaces use invented records or local fixtures. All 18 baseline tests passed before changes.

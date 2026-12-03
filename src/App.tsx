@@ -116,11 +116,11 @@ function GuidePage({ page }: { page: PageContent }) {
   </main>;
 }
 
-function TransformationPage({ page, children, showIndex = false }: { page: PageContent; children?: ReactNode; showIndex?: boolean }) {
+function TransformationPage({ page, children, portfolio }: { page: PageContent; children?: ReactNode; portfolio?: 'directory' | 'comparison' }) {
   return <main id="main-content" className="page page--editorial page-width">
     <PageHero page={page} />
-    {showIndex && <Suspense fallback={<p role="status">Loading the hills.</p>}><TransformationPortfolio /></Suspense>}
     <MarkdownContent page={page} />
+    {portfolio && <Suspense fallback={<p role="status">Loading the hills.</p>}><TransformationPortfolio view={portfolio} /></Suspense>}
     {children && <Suspense fallback={<p role="status">Loading the example.</p>}>{children}</Suspense>}
   </main>;
 }
@@ -247,9 +247,9 @@ function PageContentView({ page }: { page: Page }) {
       if (page !== 'demo') break;
       return <GuidePage page={content} />;
     case 'editorial':
-      if (page === 'explore') return <TransformationPage page={content} showIndex><TransformationDetails /></TransformationPage>;
+      if (page === 'explore') return <TransformationPage page={content} portfolio="directory"><TransformationDetails /></TransformationPage>;
       if (page === 'onboarding-comparison') return <TransformationPage page={content}><OnboardingComparison /></TransformationPage>;
-      if (page === 'transformation-portfolio') return <TransformationPage page={content} showIndex />;
+      if (page === 'transformation-portfolio') return <TransformationPage page={content} portfolio="comparison" />;
       break;
     case 'learning':
       if (page !== 'learn') break;

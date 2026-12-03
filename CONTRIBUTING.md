@@ -4,9 +4,21 @@ Thank you for your interest. Pine View is a fictional university and an open dem
 
 ## Ways to contribute
 
-- **Bring a challenge.** [Open an issue](https://github.com/cknzraposo/pineview/issues) to describe a student or staff service problem. Use example data only.
+- **Bring a challenge.** Use the [no-code prompts below](#bring-a-service-challenge-without-code) for a service problem, missing test or evidence correction.
 - **Frame a problem.** Use the [problem-statement skill](.github/skills/problem-statement/SKILL.md) to describe a need before choosing a solution.
 - **Improve the content.** Clarify a walkthrough, improve a pattern, or add a source to the [evidence register](docs/source-register.md).
+
+## Bring a service challenge without code
+
+You do not need a fork. Issues are public: do not enter credentials, real records, private policy, internal decisions or identifying details. Use invented examples only. [Open the guided issue form](https://github.com/cknzraposo/pineview/issues/new?template=service-challenge.yml) or copy the prompts below into a private draft. If you choose to share it later, use a [plain GitHub issue](https://github.com/cknzraposo/pineview/issues/new).
+
+1. Which role, task and example page are you writing about?
+2. What is unclear or missing? What simpler option or expected behaviour would you compare?
+3. What evidence supports the suggestion, what remains unknown and what should someone check next?
+
+**Example:** “Registry service owner, late supporting information. The right outcome is reaching a person, not a quicker draft. Compare the template with the reviewed draft on the same invented late case. The demo shows the exception message; it does not show whether anyone receives the referral. Add a task to check who would own that hand-off.”
+
+A university leader might contribute a missing value measure; a service owner, a better comparator; a platform lead, a source or access assumption; an AI engineering lead, a fictional regression case and its expected result. The maintainer can ask for more evidence, accept a scoped change or explain why it should be deferred. An issue is not approval for a pilot.
 
 ## How to propose a change
 
