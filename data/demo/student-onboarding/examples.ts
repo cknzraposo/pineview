@@ -7,17 +7,25 @@ interface ReadinessExample {
 }
 
 const confirmed = [
+  { step: 'check-course-registration', status: 'confirmed', ageHours: 2 },
   { step: 'confirm-enrolment', status: 'confirmed', ageHours: 2 },
   { step: 'review-timetable', status: 'confirmed', ageHours: 4 },
   { step: 'check-course-access', status: 'confirmed', ageHours: 3 },
   { step: 'plan-orientation', status: 'confirmed', ageHours: 6 },
 ] as const satisfies readonly ReadinessSnapshot[];
 
+const withStatus = (step: ReadinessSnapshot['step'], status: ReadinessSnapshot['status']) =>
+  confirmed.map((snapshot) => snapshot.step === step ? { ...snapshot, status } : snapshot);
+
 export const readinessExamples: readonly ReadinessExample[] = [
   { label: 'All steps confirmed', allowed: true, snapshots: confirmed },
   {
-    label: 'Enrolment pending', allowed: true,
-    snapshots: [{ step: 'confirm-enrolment', status: 'pending', ageHours: 2 }, ...confirmed.slice(1)],
+    label: 'Course approval needs changes', allowed: true,
+    snapshots: withStatus('check-course-registration', 'pending'),
+  },
+  {
+    label: 'Courses registered, enrolment not yet confirmed', allowed: true,
+    snapshots: withStatus('confirm-enrolment', 'pending'),
   },
   {
     label: 'Timetable status is stale', allowed: true,

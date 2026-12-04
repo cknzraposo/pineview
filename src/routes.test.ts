@@ -38,9 +38,9 @@ test('an unknown hill or invalid view goes back to the showcase index', () => {
   }
 });
 
-test('all 15 library details have addressable routes under their existing catalogue', () => {
+test('all 19 library details have addressable routes under their existing catalogue', () => {
   const cases = journeyStages.map(({ id }) => id).filter(isCaseId);
-  strictEqual(patternIds.length + cases.length, 15);
+  strictEqual(patternIds.length + cases.length, 19);
   for (const id of patternIds) {
     deepStrictEqual(routeFromHash(libraryHref({ kind: 'pattern', id })), { kind: 'library', entry: { kind: 'pattern', id } });
   }

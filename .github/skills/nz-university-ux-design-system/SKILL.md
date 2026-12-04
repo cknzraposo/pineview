@@ -1,6 +1,6 @@
 ---
 name: nz-university-ux-design-system
-description: Use when designing, implementing, or reviewing university websites and interfaces inspired by New Zealand tertiary education design conventions. Covers eight university themes, reusable UI tokens, accessibility, responsive design, and fictional education experiences.
+description: Use when designing, implementing, or reviewing university websites and interfaces inspired by New Zealand tertiary education design conventions. Covers eight anonymised theme archetypes, reusable UI tokens, accessibility, responsive design, and fictional education experiences that do not name or imitate real institutions.
 ---
 
 # New Zealand University UX/UI Design System Reference
@@ -9,25 +9,26 @@ description: Use when designing, implementing, or reviewing university websites 
 
 This document provides an agent-ready visual design reference for creating compelling, accessible and recognisably New Zealand tertiary education experiences.
 
-It covers the eight New Zealand universities and translates their publicly documented or observable digital colour palettes into reusable design tokens, CSS custom properties, component guidance and agent instructions.
+It offers eight anonymised theme archetypes drawn from colour and layout conventions common in New Zealand tertiary education, and translates them into reusable design tokens, CSS custom properties, component guidance and agent instructions. The archetypes describe kinds of institution, not any real university.
 
 Use this reference when an agent is asked to:
 
 - design a university-themed website, portal, dashboard or prototype
 - create a multi-university comparison or discovery experience
 - produce a fictional education experience inspired by New Zealand university design conventions
-- theme reusable components for a specific university
+- theme reusable components for a theme archetype
 - generate accessible CSS, HTML, React or other frontend code
 - create high-fidelity UX/UI specifications for designers or developers
 
 ## Important usage notes
 
-1. These palettes are a practical digital reference, not permission to reproduce university trademarks, logos or protected visual identity assets.
-2. Do not imply endorsement, affiliation or authorship by a university unless that relationship is genuine and authorised.
-3. For production use, validate colours and branding requirements against the university's latest official brand guide.
-4. Some universities publish comprehensive official colour specifications. Others provide limited public guidance, so parts of this reference reflect the dominant current website palette.
-5. Do not copy a university website layout. Use the palette and design principles to create an original experience.
-6. For fictional demonstrations, use a fictional institution name and include a clear disclaimer.
+1. Do not name, imitate or claim to represent a real institution. Themes are archetypes; Pine View and other demonstrations must use a fictional institution name.
+2. These palettes are original illustrative values. They are not drawn from, and must not be adjusted to match, any university's colours, trademarks, logos or protected visual identity. If a generated design starts to resemble a real institution, change it.
+3. Do not imply endorsement, affiliation or authorship by a university unless that relationship is genuine and authorised.
+4. For an institution's own production use, validate colours and branding requirements against that institution's latest official brand guide.
+5. Palette values are illustrative starting points, not official specifications.
+6. Do not copy any university website layout. Use the palette and design principles to create an original experience.
+7. For demonstrations, include a clear disclaimer that the institution and its experiences are invented.
 
 ---
 
@@ -35,7 +36,7 @@ Use this reference when an agent is asked to:
 
 When applying this design system, the agent must:
 
-1. Identify the selected university theme before generating UI code.
+1. Identify the selected theme archetype before generating UI code.
 2. Load the matching design tokens from this document.
 3. Map raw palette values to semantic roles, such as primary, accent, background, surface and text.
 4. Use the primary colour for major navigation, structural emphasis and high-confidence actions.
@@ -52,7 +53,7 @@ When applying this design system, the agent must:
 
 For each generated experience, provide:
 
-- selected university theme
+- selected theme archetype
 - semantic colour-token mapping
 - typography recommendation
 - component and layout approach
@@ -66,7 +67,7 @@ For each generated experience, provide:
 
 ## Shared semantic design-token model
 
-Each university palette must map to this common token structure:
+Each theme palette must map to this common token structure:
 
 ```css
 :root {
@@ -103,405 +104,401 @@ Do not use brand accent colours as status colours unless the visual meaning rema
 
 ---
 
-# University themes
+# Theme archetypes
 
-## 1. University of Auckland | Waipapa Taumata Rau
+These palettes are original to this reference. They were chosen to avoid the colour pairings associated with any real institution. Each foreground and background pair in the tokens meets WCAG 2.2 AA contrast, and every value is illustrative.
+
+## Theme A: Metropolitan research university
 
 ### Visual character
 
-A confident, research-led and institutional palette built around dark blue, mid blue and restrained greys. Suitable for authoritative information architecture, research content, student services and data-rich experiences.
+A measured, research-led palette built around deep indigo, periwinkle and cool greys. Suitable for authoritative information architecture, research content, student services and data-rich experiences.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | Dark blue | `#00457D` | Header, navigation, primary actions, key headings |
-| Secondary | Mid blue | `#0098C3` | Links, highlights, active controls, diagrams |
-| Neutral dark | Dark grey | `#333333` | Body text and dark surfaces |
-| Neutral | Silver | `#CCCCCC` | Borders, dividers and disabled controls |
-| Surface | Light grey | `#F1F1F1` | Subtle sections, cards and page backgrounds |
+| Primary | Deep indigo | `#2F2A5E` | Header, navigation, primary actions and key headings |
+| Secondary | Periwinkle | `#7B83D6` | Highlights, selected states and diagrams |
+| Neutral dark | Graphite | `#2B2D33` | Body text and dark surfaces |
+| Neutral | Cool grey | `#C9CCD6` | Borders, dividers and disabled controls |
+| Surface | Mist | `#F1F2F7` | Subtle sections, cards and page backgrounds |
 | Base | White | `#FFFFFF` | Main content surface |
 
 ### CSS tokens
 
 ```css
-.theme-auckland {
-  --theme-primary: #00457d;
-  --theme-primary-hover: #003761;
-  --theme-primary-active: #002b4d;
+.theme-metro-research {
+  --theme-primary: #2f2a5e;
+  --theme-primary-hover: #262250;
+  --theme-primary-active: #1d1a40;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #0098c3;
-  --theme-secondary-hover: #007fa3;
-  --theme-on-secondary: #ffffff;
-  --theme-accent: #0098c3;
-  --theme-on-accent: #ffffff;
+  --theme-secondary: #7b83d6;
+  --theme-secondary-hover: #9aa0e0;
+  --theme-on-secondary: #14122b;
+  --theme-accent: #7b83d6;
+  --theme-on-accent: #14122b;
   --theme-background: #ffffff;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #f1f1f1;
-  --theme-border: #cccccc;
-  --theme-text: #333333;
-  --theme-text-muted: #5f6368;
-  --theme-link: #00457d;
-  --theme-focus: #0098c3;
+  --theme-surface-subtle: #f1f2f7;
+  --theme-border: #c9ccd6;
+  --theme-text: #2b2d33;
+  --theme-text-muted: #5a5d6b;
+  --theme-link: #3f3a80;
+  --theme-focus: #5a62c4;
 }
 ```
 
 ### UX direction
 
-- Use dark blue as the structural anchor.
-- Use mid blue to create momentum and draw attention to interactive elements.
+- Use deep indigo as the structural anchor.
+- Use periwinkle sparingly to draw attention to interactive and selected elements, with dark text.
 - Keep pages editorial and spacious rather than visually dense.
-- Use full-width blue bands sparingly for major calls to action or section transitions.
+- Use full-width indigo bands only for major calls to action or section transitions.
 
 ---
 
-## 2. Auckland University of Technology | AUT
+## Theme B: Applied and career-focused university
 
 ### Visual character
 
-Bold, practical and contemporary. The orange-led palette supports energetic, career-focused and applied-learning experiences. It works well with assertive typography, human-centred photography and modular layouts.
+Practical, contemporary and confident. A deep teal and mint palette supports applied-learning and career-focused experiences, and works well with direct typography, human-centred photography and modular layouts.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | Vivid orange | `#FF5A1E` | Hero emphasis, primary action, active navigation |
-| Secondary | Warm amber | `#FFAC4C` | Supporting highlights and secondary emphasis |
-| Dark accent | Deep orange | `#AD270C` | Hover states, dark accents and strong labels |
-| Neutral dark | Black | `#000000` | Typography and navigation |
+| Primary | Deep teal | `#0B5D5B` | Primary action, active navigation and hero emphasis |
+| Secondary | Mint | `#7FD1BD` | Supporting highlights and secondary emphasis |
+| Dark accent | Spruce | `#064240` | Hover states, dark accents and strong labels |
+| Neutral dark | Near black | `#151918` | Typography and navigation |
 | Base | White | `#FFFFFF` | Content surfaces and contrast |
 
 ### CSS tokens
 
 ```css
-.theme-aut {
-  --theme-primary: #ff5a1e;
-  --theme-primary-hover: #df4510;
-  --theme-primary-active: #ad270c;
-  --theme-on-primary: #111111;
-  --theme-secondary: #ffac4c;
-  --theme-secondary-hover: #f2942c;
-  --theme-on-secondary: #111111;
-  --theme-accent: #ad270c;
+.theme-applied-career {
+  --theme-primary: #0b5d5b;
+  --theme-primary-hover: #084e4c;
+  --theme-primary-active: #064240;
+  --theme-on-primary: #ffffff;
+  --theme-secondary: #7fd1bd;
+  --theme-secondary-hover: #62c2aa;
+  --theme-on-secondary: #0d2622;
+  --theme-accent: #064240;
   --theme-on-accent: #ffffff;
   --theme-background: #ffffff;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #fff3ed;
-  --theme-border: #d6d6d6;
-  --theme-text: #111111;
-  --theme-text-muted: #555555;
-  --theme-link: #8f210c;
-  --theme-focus: #ff5a1e;
+  --theme-surface-subtle: #eaf6f2;
+  --theme-border: #c8d9d5;
+  --theme-text: #151918;
+  --theme-text-muted: #4f5c59;
+  --theme-link: #0b5d5b;
+  --theme-focus: #0b7f7b;
 }
 ```
 
 ### UX direction
 
-- Use orange with discipline. Large orange fields should be balanced by white and black.
-- Use dark text on the vivid orange and amber unless contrast testing confirms another combination.
+- Use teal with discipline; balance large teal fields with white and near-black.
+- Use dark text on mint and confirm any other combination with contrast testing.
 - Favour direct language, strong action labels and clear task completion states.
-- Use angular or modular layouts to reinforce a hands-on, technology-led identity.
+- Use modular layouts to reinforce a hands-on, practice-led identity.
 
 ---
 
-## 3. University of Waikato | Te Whare Wānanga o Waikato
+## Theme C: Regional university with a cultural voice
 
 ### Visual character
 
-A strong red and gold identity supported by dark charcoal and light neutral surfaces. Appropriate for confident navigation, strong editorial statements and distinctive cultural or institutional storytelling.
+A warm berry and blush palette supported by charcoal and soft neutral surfaces. Appropriate for confident navigation, strong editorial statements and community, place-based and cultural storytelling.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | Waikato red | `#D40100` | Primary actions, navigation and key emphasis |
-| Primary alternative | Medium red | `#BE0403` | Hover states and large colour fields |
-| Dark red | Dark red | `#AA0000` | Active states and deep accents |
-| Secondary | Light gold | `#FAA61A` | Highlight, active indicators and data accents |
-| Secondary dark | Dark gold | `#E79000` | Hover and supporting emphasis |
-| Neutral dark | Blue grey | `#32373D` | Typography, footer and dark surfaces |
-| Surface | Light grey | `#F2F2F2` | Cards and section backgrounds |
+| Primary | Berry | `#7A1F4B` | Primary actions, navigation and key emphasis |
+| Primary dark | Deep berry | `#5C1738` | Hover states and large colour fields |
+| Secondary | Blush | `#F2B8C6` | Highlights, active indicators and data accents |
+| Neutral dark | Charcoal | `#2E2F33` | Typography, footer and dark surfaces |
+| Surface | Warm grey | `#F4F1F1` | Cards and section backgrounds |
 
 ### CSS tokens
 
 ```css
-.theme-waikato {
-  --theme-primary: #d40100;
-  --theme-primary-hover: #be0403;
-  --theme-primary-active: #aa0000;
+.theme-regional-cultural {
+  --theme-primary: #7a1f4b;
+  --theme-primary-hover: #681a40;
+  --theme-primary-active: #5c1738;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #faa61a;
-  --theme-secondary-hover: #e79000;
-  --theme-on-secondary: #222222;
-  --theme-accent: #faa61a;
-  --theme-on-accent: #222222;
+  --theme-secondary: #f2b8c6;
+  --theme-secondary-hover: #e99cb0;
+  --theme-on-secondary: #2a0d1a;
+  --theme-accent: #f2b8c6;
+  --theme-on-accent: #2a0d1a;
   --theme-background: #ffffff;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #f2f2f2;
-  --theme-border: #d3d3d3;
-  --theme-text: #32373d;
-  --theme-text-muted: #5f6062;
-  --theme-link: #aa0000;
-  --theme-focus: #faa61a;
+  --theme-surface-subtle: #f4f1f1;
+  --theme-border: #d8cdd1;
+  --theme-text: #2e2f33;
+  --theme-text-muted: #5f5a5e;
+  --theme-link: #7a1f4b;
+  --theme-focus: #a8336c;
 }
 ```
 
 ### UX direction
 
-- Use red for confidence and direction rather than as a general background everywhere.
-- Use gold for selection, momentum and storytelling accents.
+- Use berry for confidence and direction rather than as a general background everywhere.
+- Use blush for selection, momentum and storytelling accents, always with dark text.
 - Pair strong colour with clear grid alignment and calm neutral space.
-- Avoid using red alone for errors because it is also the institutional primary colour. Add an error icon, label and message.
+- Do not rely on berry alone for errors; use the shared danger token with an icon, label and message.
 
 ---
 
-## 4. Massey University | Te Kunenga ki Pūrehuroa
+## Theme D: Multi-campus and distance university
 
 ### Visual character
 
-A flexible blue family with a gold accent. It can feel formal and established when dark blue dominates, or more contemporary and energetic when light and bright blues are introduced.
+A calm slate and sky family that feels steady across many locations and modes of study. It reads as formal when slate dominates and lighter and more open when sky tints are introduced.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | Massey blue | `#004B8D` | Navigation, primary actions and links |
-| Primary dark | Massey dark blue | `#0A2240` | Header, footer, hero overlay and formal content |
-| Supporting blue | Massey light blue | `#4789C8` | Charts, cards and supporting interactions |
-| Bright accent | Massey bright blue | `#25AAE1` | Highlights and selected states |
-| Secondary | Massey gold | `#E4A024` | Calls to action and selective emphasis |
+| Primary | Slate | `#3E5468` | Navigation, primary actions and links |
+| Primary dark | Deep slate | `#24333F` | Header, footer, hero overlay and formal content |
+| Secondary | Sky | `#8CBFE0` | Highlights, selected states and calls to action |
+| Supporting surface | Pale sky | `#EDF4F9` | Charts, cards and information panels |
 | Base | White | `#FFFFFF` | Main surface |
 
 ### CSS tokens
 
 ```css
-.theme-massey {
-  --theme-primary: #004b8d;
-  --theme-primary-hover: #003d73;
-  --theme-primary-active: #0a2240;
+.theme-multi-campus {
+  --theme-primary: #3e5468;
+  --theme-primary-hover: #334657;
+  --theme-primary-active: #24333f;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #e4a024;
-  --theme-secondary-hover: #c78713;
-  --theme-on-secondary: #1a1a1a;
-  --theme-accent: #25aae1;
-  --theme-on-accent: #102030;
+  --theme-secondary: #8cbfe0;
+  --theme-secondary-hover: #6faad2;
+  --theme-on-secondary: #13222e;
+  --theme-accent: #8cbfe0;
+  --theme-on-accent: #13222e;
   --theme-background: #ffffff;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #eef5fb;
-  --theme-border: #b9c8d7;
-  --theme-text: #0a2240;
-  --theme-text-muted: #526273;
-  --theme-link: #004b8d;
-  --theme-focus: #25aae1;
+  --theme-surface-subtle: #edf4f9;
+  --theme-border: #bccad6;
+  --theme-text: #24333f;
+  --theme-text-muted: #536373;
+  --theme-link: #2f5c85;
+  --theme-focus: #3a7ab0;
 }
 ```
 
 ### UX direction
 
-- Make blue the dominant colour family.
-- Use gold only where the design needs to pop, such as a key action, badge or selected data point.
-- Do not pair gold and bright blue as equal competing accents.
-- Use dark blue for formal executive, research or institutional experiences.
+- Make slate the dominant colour family.
+- Use sky only where the design needs lift, such as a selected state, badge or key data point.
+- Keep online and on-campus experiences visually consistent so learners recognise the same service.
+- Use deep slate for formal executive, research or institutional experiences.
 
 ---
 
-## 5. Victoria University of Wellington | Te Herenga Waka
+## Theme E: Civic and policy-focused university
 
 ### Visual character
 
-A sophisticated green system with warm off-white, yellow and teal accents. It is well suited to civic, policy, research, culture and place-based storytelling.
+A restrained granite and sage system with warm off-white surfaces. It suits civic, policy, research and place-based storytelling where clarity and calm matter more than visual energy.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | University green | `#0D4C38` | Header, primary navigation and main actions |
-| Primary alternative | Pounamu | `#105742` | Deep sections and tonal layering |
-| Supporting green | Mid green | `#669787` | Cards, diagrams and secondary UI |
-| Secondary | Mānuka yellow | `#FCE500` | High-energy accent and key highlights |
-| Accent | Teal | `#3EC2B4` | Data, illustration and active details |
-| Surface | Warm off-white | `#F8F5F0` | Main page background and editorial sections |
+| Primary | Granite | `#3A3F47` | Header, primary navigation and main actions |
+| Secondary | Sage | `#9DB8A0` | Cards, diagrams and secondary UI |
+| Accent | Deep sage | `#4E6B52` | Data, links in context and active details |
+| Surface | Warm off-white | `#F7F5F0` | Main page background and editorial sections |
 | Base | White | `#FFFFFF` | High-contrast surfaces |
 
 ### CSS tokens
 
 ```css
-.theme-wellington {
-  --theme-primary: #0d4c38;
-  --theme-primary-hover: #105742;
-  --theme-primary-active: #09392b;
+.theme-civic-policy {
+  --theme-primary: #3a3f47;
+  --theme-primary-hover: #30343b;
+  --theme-primary-active: #25282e;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #fce500;
-  --theme-secondary-hover: #e0cb00;
-  --theme-on-secondary: #16362b;
-  --theme-accent: #3ec2b4;
-  --theme-on-accent: #103c38;
-  --theme-background: #f8f5f0;
+  --theme-secondary: #9db8a0;
+  --theme-secondary-hover: #86a68a;
+  --theme-on-secondary: #18241a;
+  --theme-accent: #4e6b52;
+  --theme-on-accent: #ffffff;
+  --theme-background: #f7f5f0;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #e5efeb;
-  --theme-border: #99b9af;
-  --theme-text: #17372d;
-  --theme-text-muted: #536b63;
-  --theme-link: #0d4c38;
-  --theme-focus: #fce500;
+  --theme-surface-subtle: #e9eee8;
+  --theme-border: #b9c4ba;
+  --theme-text: #25282e;
+  --theme-text-muted: #555b60;
+  --theme-link: #3e5a42;
+  --theme-focus: #4e6b52;
 }
 ```
 
 ### UX direction
 
-- Let green and warm off-white dominate the interface.
-- Use yellow as a controlled attention device, not as body-text colour.
-- Use teal for supporting data visualisation and digital interaction states.
-- Favour an editorial design style with strong typography and place-based imagery.
+- Let granite and warm off-white dominate the interface.
+- Use sage as a supporting tone, not as body-text colour.
+- Use deep sage for data visualisation and digital interaction states.
+- Favour an editorial style with strong typography and place-based imagery.
 
 ---
 
-## 6. University of Canterbury | Te Whare Wānanga o Waitaha
+## Theme F: Established campus university
 
 ### Visual character
 
-A red and maroon system that conveys confidence, heritage and momentum. Best balanced with generous white space, restrained gold and highly legible typography.
+A charcoal and copper system that conveys confidence, heritage and momentum. Best balanced with generous white space and highly legible typography.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | UC red | `#CC0011` | Primary action, active navigation and campaign emphasis |
-| Secondary | UC maroon | `#872E46` | Header, footer, hover states and formal content |
-| Supporting accent | Gold | Validate before production | Small highlights and heritage references |
-| Neutral dark | Black | `#000000` | Text and dark UI |
+| Primary | Charcoal | `#2F3138` | Header, navigation and formal content |
+| Secondary | Copper | `#A35F34` | Primary action emphasis and campaign highlights |
+| Secondary dark | Deep copper | `#8C5230` | Hover states and copper-coloured text |
+| Surface | Parchment | `#F7F2EC` | Section backgrounds and cards |
 | Base | White | `#FFFFFF` | Main surface |
 
 ### CSS tokens
 
 ```css
-.theme-canterbury {
-  --theme-primary: #cc0011;
-  --theme-primary-hover: #ad0010;
-  --theme-primary-active: #8f0010;
+.theme-established-campus {
+  --theme-primary: #2f3138;
+  --theme-primary-hover: #25272d;
+  --theme-primary-active: #1b1c21;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #872e46;
-  --theme-secondary-hover: #6f2439;
+  --theme-secondary: #a35f34;
+  --theme-secondary-hover: #8c5230;
   --theme-on-secondary: #ffffff;
-  --theme-accent: #872e46;
+  --theme-accent: #8c5230;
   --theme-on-accent: #ffffff;
   --theme-background: #ffffff;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #f7eff1;
-  --theme-border: #d7c2c8;
-  --theme-text: #1a1a1a;
-  --theme-text-muted: #5d5557;
-  --theme-link: #a00010;
-  --theme-focus: #cc0011;
+  --theme-surface-subtle: #f7f2ec;
+  --theme-border: #d9cdc2;
+  --theme-text: #1f2025;
+  --theme-text-muted: #5b5a5d;
+  --theme-link: #8c5230;
+  --theme-focus: #a35f34;
 }
 ```
 
 ### UX direction
 
-- Use red for active, energetic and action-oriented elements.
-- Use maroon for depth, formality and large background areas.
-- Avoid excessive red across dense task interfaces.
-- If gold is required, validate the current official colour value before production.
+- Use charcoal for structure, formality and large background areas.
+- Use copper for active, action-oriented elements; use deep copper for copper-coloured text.
+- Avoid excessive copper across dense task interfaces.
+- Let photography and content carry heritage rather than decorative ornament.
 
 ---
 
-## 7. Lincoln University | Te Whare Wānaka o Aoraki
+## Theme G: Land-based specialist university
 
 ### Visual character
 
-A vibrant royal-blue and yellow digital palette supported by charcoal. It creates a modern, optimistic experience appropriate for sustainability, land, food, science and applied research themes.
+A grounded moss and clay palette supported by charcoal. It creates a practical, optimistic experience appropriate for sustainability, land, food, science and applied research themes.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | Royal blue | `#2B4AE7` | Navigation, buttons, links and key data |
-| Secondary | Bright yellow | `#FEDA2A` | Highlights, active states and calls to attention |
-| Neutral dark | Charcoal | `#3C3C3C` | Text, footer and dark interface regions |
+| Primary | Moss | `#3F6133` | Navigation, buttons, links and key data |
+| Secondary | Clay | `#C88D5E` | Highlights, selected states and calls to attention |
+| Neutral dark | Charcoal | `#33352F` | Text, footer and dark interface regions |
+| Surface | Oat | `#F5F2EA` | Information panels and soft backgrounds |
 | Base | White | `#FFFFFF` | Main content surface |
 
 ### CSS tokens
 
 ```css
-.theme-lincoln {
-  --theme-primary: #2b4ae7;
-  --theme-primary-hover: #203bc7;
-  --theme-primary-active: #172eaa;
+.theme-land-based {
+  --theme-primary: #3f6133;
+  --theme-primary-hover: #34512a;
+  --theme-primary-active: #2a4222;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #feda2a;
-  --theme-secondary-hover: #e2bf12;
-  --theme-on-secondary: #222222;
-  --theme-accent: #feda2a;
-  --theme-on-accent: #222222;
+  --theme-secondary: #c88d5e;
+  --theme-secondary-hover: #b77a4a;
+  --theme-on-secondary: #2a1a0e;
+  --theme-accent: #c88d5e;
+  --theme-on-accent: #2a1a0e;
   --theme-background: #ffffff;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #f1f3ff;
-  --theme-border: #c9cdec;
-  --theme-text: #2f2f2f;
-  --theme-text-muted: #606060;
-  --theme-link: #203bc7;
-  --theme-focus: #feda2a;
+  --theme-surface-subtle: #f5f2ea;
+  --theme-border: #cfd3c4;
+  --theme-text: #33352f;
+  --theme-text-muted: #5c5f55;
+  --theme-link: #3f6133;
+  --theme-focus: #5a8a48;
 }
 ```
 
 ### UX direction
 
-- Use blue as the main structural and interaction colour.
-- Use yellow for optimistic highlights and selected states with dark text.
-- Bring land and sustainability themes through imagery, content and patterns rather than introducing unapproved greens.
+- Use moss as the main structural and interaction colour.
+- Use clay for warm highlights and selected states with dark text.
+- Bring land and sustainability themes through imagery, content and patterns rather than extra colours.
 - Keep the visual system clean and contemporary.
 
 ---
 
-## 8. University of Otago | Ōtākou Whakaihu Waka
+## Theme H: Historic collegiate university
 
 ### Visual character
 
-A distinctive blue and gold system that combines heritage with contemporary energy. It supports strong storytelling, premium institutional experiences and expressive digital communications.
+A deep ink and verdigris system on warm parchment that combines heritage with contemporary clarity. It supports strong storytelling, long-form reading and expressive institutional communications.
 
 ### Core palette
 
 | Role | Colour | HEX | Suggested use |
 |---|---|---:|---|
-| Primary | St Andrew's Blue | `#060D87` | Header, navigation, primary actions and hero areas |
-| Secondary | Gold Rush | `#F4B142` | Calls to action, highlights and storytelling |
-| Primary dark | Deep blue | `#000044` | Footer, formal content and high-contrast panels |
-| Secondary dark | Deep gold | `#EE8A07` | Hover states and warm accents |
-| Digital accent | True blue | `#317BFF` | Links, data and interactive highlights |
-| Supporting surface | Sky | `#DAEBFC` | Information panels and soft backgrounds |
-| Main surface | Ivory | `#FBF9ED` | Warm editorial background |
+| Primary | Ink | `#1C2B33` | Header, navigation, primary actions and hero areas |
+| Secondary | Verdigris | `#5E9C8F` | Highlights, storytelling and selected states |
+| Secondary dark | Deep verdigris | `#3D6E63` | Interaction details and accent text |
+| Supporting surface | Pale verdigris | `#E4EFEC` | Information panels and soft backgrounds |
+| Main surface | Parchment | `#FAF7EF` | Warm editorial background |
 | Base | White | `#FFFFFF` | High-contrast content surface |
 
 ### CSS tokens
 
 ```css
-.theme-otago {
-  --theme-primary: #060d87;
-  --theme-primary-hover: #050a6f;
-  --theme-primary-active: #000044;
+.theme-historic-collegiate {
+  --theme-primary: #1c2b33;
+  --theme-primary-hover: #152128;
+  --theme-primary-active: #0e171c;
   --theme-on-primary: #ffffff;
-  --theme-secondary: #f4b142;
-  --theme-secondary-hover: #ee8a07;
-  --theme-on-secondary: #060d87;
-  --theme-accent: #317bff;
+  --theme-secondary: #5e9c8f;
+  --theme-secondary-hover: #74ada1;
+  --theme-on-secondary: #0b1a17;
+  --theme-accent: #3d6e63;
   --theme-on-accent: #ffffff;
-  --theme-background: #fbf9ed;
+  --theme-background: #faf7ef;
   --theme-surface: #ffffff;
-  --theme-surface-subtle: #daebfc;
-  --theme-border: #b8c8df;
-  --theme-text: #000044;
-  --theme-text-muted: #4d5275;
-  --theme-link: #060d87;
-  --theme-focus: #f4b142;
+  --theme-surface-subtle: #e4efec;
+  --theme-border: #c2cfcb;
+  --theme-text: #1c2b33;
+  --theme-text-muted: #4f5c61;
+  --theme-link: #2c5a68;
+  --theme-focus: #3d6e63;
 }
 ```
 
 ### UX direction
 
-- Use St Andrew's Blue as the dominant institutional colour.
-- Use Gold Rush to create warmth and draw attention to priority actions.
-- Use ivory instead of pure white for large editorial backgrounds when a warmer experience is desired.
-- Use true blue for digital interaction details, but do not let it compete with the main institutional blue.
+- Use ink as the dominant institutional colour.
+- Use verdigris to create warmth and draw attention to priority actions, with dark text.
+- Use parchment instead of pure white for large editorial backgrounds when a warmer experience is desired.
+- Use deep verdigris for interaction details so it does not compete with the main ink colour.
 
 ---
 
@@ -804,14 +801,14 @@ Avoid:
 
 ---
 
-# Multi-university experiences
+# Multi-theme experiences
 
-When multiple universities appear in one interface:
+When multiple fictional institutions or themes appear in one interface:
 
 1. Use a neutral parent design system for the overall application shell.
-2. Apply university colours only to the relevant card, profile, filter, tab or detail page.
-3. Do not use all eight university colours simultaneously in the same navigation system.
-4. Keep comparison charts neutral and use university colours as identifiers only.
+2. Apply theme colours only to the relevant card, profile, filter, tab or detail page.
+3. Do not use all eight theme palettes simultaneously in the same navigation system.
+4. Keep comparison charts neutral and use theme colours as identifiers only.
 5. Include text labels and legends because colour alone is insufficient.
 6. Maintain equal visual weight unless ranking or prioritisation is intentional and explained.
 
@@ -845,14 +842,14 @@ Use the following logic when selecting a theme:
 
 | Experience goal | Recommended theme characteristics |
 |---|---|
-| Formal research or executive experience | Auckland, Massey dark-blue treatment, Wellington green, Otago deep-blue treatment |
-| Applied learning or career-focused experience | AUT or Lincoln |
-| Strong heritage and institutional confidence | Canterbury, Otago or Waikato |
-| Civic, policy or community narrative | Wellington |
-| Data-rich student or research portal | Auckland, Massey or Lincoln |
-| Warm editorial storytelling | Wellington or Otago |
+| Formal research or executive experience | A, D (dark-blue treatment), E or H (deep-blue treatment) |
+| Applied learning or career-focused experience | B or G |
+| Strong heritage and institutional confidence | C, F or H |
+| Civic, policy or community narrative | E |
+| Data-rich student or research portal | A, D or G |
+| Warm editorial storytelling | E or H |
 
-Do not select a university theme merely because its colour is visually appealing. The theme should support the experience, audience and content.
+Do not select a theme merely because its colour is visually appealing. The theme should support the experience, audience and content.
 
 ---
 
@@ -870,12 +867,12 @@ Primary user goal:
 [user goal]
 
 Selected theme:
-[university theme]
+[theme archetype]
 
 Use the matching semantic tokens from the New Zealand University UX/UI Design System Reference.
 
 Requirements:
-- Create an original design rather than copying the university website.
+- Create an original design for a fictional institution; do not copy or name any real university.
 - Meet WCAG 2.2 AA.
 - Use New Zealand English.
 - Preserve te reo Māori names and macrons.
@@ -902,18 +899,18 @@ Deliver:
 
 Before completing a design, the agent must verify:
 
-- [ ] The selected university theme is clearly stated.
+- [ ] The selected theme archetype is clearly stated.
 - [ ] All colours come from the relevant theme or approved semantic status tokens.
 - [ ] Primary and secondary colours are not used with equal visual dominance.
 - [ ] Text contrast has been checked.
-- [ ] Yellow and gold surfaces use dark foreground text where required.
+- [ ] Light secondary surfaces, such as mint, blush, sky, sage or clay, use dark foreground text.
 - [ ] Focus states are visible and not removed.
 - [ ] Navigation works at mobile width.
 - [ ] Components include hover, focus, active and disabled states.
 - [ ] Error states include text and an icon, not colour alone.
 - [ ] Māori names and macrons are preserved.
 - [ ] The experience uses New Zealand English.
-- [ ] The design is original and does not reproduce a university website.
+- [ ] The design is original, uses a fictional institution and does not name or reproduce any real university.
 - [ ] No affiliation or endorsement is implied without authorisation.
 - [ ] Any non-official or inferred values are clearly identified.
 
@@ -921,27 +918,8 @@ Before completing a design, the agent must verify:
 
 # Source status and confidence
 
-| University | Palette status | Production guidance |
+| Theme archetypes | Palette status | Guidance |
 |---|---|---|
-| University of Auckland | Public web-style values available, but the historic web guide may not represent every current token | Validate against the latest brand platform before production |
-| AUT | Current public digital palette is observable, but comprehensive current official colour documentation is limited publicly | Validate with AUT Marketing before production |
-| University of Waikato | Web colours documented through a public reference based on Waikato brand standards | Confirm against the latest official brand standards |
-| Massey University | Official public brand-library values | Use in accordance with Massey's brand usage rules |
-| Victoria University of Wellington | Official public primary and additional colour guidance | Use the published colour hierarchy and accessibility guidance |
-| University of Canterbury | Official public UC red and maroon values available | Validate any gold or extended palette before production |
-| Lincoln University | Current public digital palette is observable, but a comprehensive official public guide was not identified | Validate with Lincoln University before production |
-| University of Otago | Official public brand-guide values | Use in accordance with Otago's brand and accessibility guidance |
+| A to H | Illustrative values derived from colour conventions observed across public New Zealand university websites; no theme is an official or endorsed palette | Use only with a fictional institution. Review any value that closely resembles a current institutional identity and adjust it before public use. An institution adapting this reference should substitute its own approved brand tokens. |
 
----
-
-# Reference URLs
-
-- University of Auckland web style guide: https://cdn.auckland.ac.nz/assets/central/about/the-university/how-the-university-works/policy-and-administration/web-style-guide.pdf
-- AUT website: https://www.aut.ac.nz/
-- University of Waikato website: https://www.waikato.ac.nz/
-- Massey University brand guidelines: https://brandlibrary.massey.ac.nz/brand-guidelines
-- Victoria University of Wellington branding colours: https://www.wgtn.ac.nz/international/agents/about-our-university
-- Victoria University of Wellington additional colours: https://cms.wgtn.ac.nz/__data/assets/pdf_file/0018/2211048/additional-branding-colours.pdf
-- University of Canterbury brand management policy: https://www.canterbury.ac.nz/about-uc/corporate-information/policies/advertising-and-brand-management-policy
-- Lincoln University website: https://www.lincoln.ac.nz/
-- University of Otago brand guide: https://www.otago.ac.nz/marketing-services/resources/university-of-otago-brand-guide
+Source references to individual institutions have been removed so that this reference does not represent or imply affiliation with any university. Do not reintroduce institution names, brand names or brand-guide links.

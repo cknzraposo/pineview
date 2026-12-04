@@ -2,14 +2,20 @@ import { onboardingTasks, type OnboardingTaskId } from './journey.ts';
 import { readFreshEvidence } from './status-evidence.ts';
 
 type EssentialStep = Extract<OnboardingTaskId,
-  'confirm-enrolment' | 'review-timetable' | 'check-course-access' | 'plan-orientation'>;
+  'check-course-registration' | 'confirm-enrolment' | 'review-timetable' | 'check-course-access' | 'plan-orientation'>;
 
 const essentials = [
-  { id: 'confirm-enrolment', owner: 'Registry', prerequisite: null },
+  { id: 'check-course-registration', owner: 'Registry', prerequisite: null },
+  { id: 'confirm-enrolment', owner: 'Registry', prerequisite: 'check-course-registration' },
   { id: 'review-timetable', owner: 'Timetable team', prerequisite: 'confirm-enrolment' },
   { id: 'check-course-access', owner: 'Account access team', prerequisite: 'confirm-enrolment' },
   { id: 'plan-orientation', owner: 'Orientation team', prerequisite: null },
 ] as const satisfies readonly { id: EssentialStep; owner: string; prerequisite: EssentialStep | null }[];
+
+const blockedReasons = {
+  'check-course-registration': 'Course registration must be confirmed before this step.',
+  'confirm-enrolment': 'Confirm enrolment before relying on this step.',
+} as const satisfies Partial<Record<EssentialStep, string>>;
 
 export const onboardingSteps = essentials.map((step) => {
   const task = onboardingTasks.find(({ id }) => id === step.id);
@@ -41,7 +47,7 @@ export function assessReadiness(allowed: boolean, snapshots: readonly ReadinessS
   const steps: StepResult[] = [];
   for (const step of onboardingSteps) {
     if (step.prerequisite && !steps.some(({ step: previous, status }) => previous.id === step.prerequisite && status === 'confirmed')) {
-      steps.push({ step, status: 'blocked', reason: 'Confirm enrolment before relying on this step.' });
+      steps.push({ step, status: 'blocked', reason: blockedReasons[step.prerequisite] });
       continue;
     }
     const evidence = readFreshEvidence(snapshots.filter((snapshot) => snapshot.step === step.id), maxStatusAgeHours);

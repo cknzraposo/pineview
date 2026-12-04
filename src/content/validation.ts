@@ -139,6 +139,7 @@ export function createContentRegistry(pages: PageContent[]): ContentRegistry {
     registry: requiredPage('registry'),
     demo: requiredPage('demo'),
     'journey-map': requiredPage('journey-map'),
+    'lifecycle-glossary': requiredPage('lifecycle-glossary'),
     explore: requiredPage('explore'),
     'onboarding-comparison': requiredPage('onboarding-comparison'),
     'transformation-portfolio': requiredPage('transformation-portfolio'),

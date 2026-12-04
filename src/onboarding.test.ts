@@ -3,13 +3,14 @@ import { test } from 'node:test';
 import { intakeExamples, readinessExamples } from '../data/demo/student-onboarding/examples.ts';
 import { assessReadiness, compareModelledOptions, type ReadinessSnapshot } from './onboarding.ts';
 
-test('only fully confirmed steps produce readiness, and unresolved enrolment blocks dependent steps', () => {
+test('only fully confirmed steps produce readiness, and unresolved registration or enrolment blocks dependent steps', () => {
   const expected = [
-    { ready: true, statuses: ['confirmed', 'confirmed', 'confirmed', 'confirmed'] },
-    { ready: false, statuses: ['pending', 'blocked', 'blocked', 'confirmed'] },
-    { ready: false, statuses: ['confirmed', 'unknown', 'confirmed', 'confirmed'] },
-    { ready: false, statuses: ['confirmed', 'confirmed', 'unknown', 'confirmed'] },
-    { ready: false, statuses: ['confirmed', 'confirmed', 'confirmed', 'unknown'] },
+    { ready: true, statuses: ['confirmed', 'confirmed', 'confirmed', 'confirmed', 'confirmed'] },
+    { ready: false, statuses: ['pending', 'blocked', 'blocked', 'blocked', 'confirmed'] },
+    { ready: false, statuses: ['confirmed', 'pending', 'blocked', 'blocked', 'confirmed'] },
+    { ready: false, statuses: ['confirmed', 'confirmed', 'unknown', 'confirmed', 'confirmed'] },
+    { ready: false, statuses: ['confirmed', 'confirmed', 'confirmed', 'unknown', 'confirmed'] },
+    { ready: false, statuses: ['confirmed', 'confirmed', 'confirmed', 'confirmed', 'unknown'] },
   ];
   strictEqual(readinessExamples.filter(({ allowed }) => allowed).length, expected.length);
   for (const [index, example] of readinessExamples.filter(({ allowed }) => allowed).entries()) {
@@ -17,6 +18,9 @@ test('only fully confirmed steps produce readiness, and unresolved enrolment blo
     if (result.access !== 'allowed') throw new Error(`Unexpected denial: ${example.label}`);
     deepStrictEqual({ ready: result.ready, statuses: result.steps.map(({ status }) => status) }, expected[index], example.label);
   }
+  const registrationPending = assessReadiness(true, readinessExamples[1].snapshots);
+  if (registrationPending.access !== 'allowed') throw new Error('Unexpected denial');
+  strictEqual(registrationPending.steps[1].reason, 'Course registration must be confirmed before this step.');
 });
 
 test('denied record access emits neither a readiness flag nor any record detail', () => {

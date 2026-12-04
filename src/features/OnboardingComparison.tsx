@@ -42,7 +42,7 @@ export function OnboardingComparison() {
           <ol>
             {onboardingSteps.map(({ id, label, owner }) => <li key={id}>{label}. <small>{owner}</small></li>)}
           </ol>
-          <p>Confirm enrolment before relying on your timetable or course access.</p>
+          <p>Course registration comes first; confirm enrolment is complete before relying on your timetable or course access.</p>
         </section>
         <section className="onboarding-comparison__live" aria-labelledby="read-only-view">
           <h3 id="read-only-view">Read-only readiness view</h3>
@@ -50,7 +50,7 @@ export function OnboardingComparison() {
             {result.access === 'denied'
               ? <p><strong>Record not shown.</strong> The example could not verify access. Contact student support to check access.</p>
               : result.ready
-                ? <p><strong>Ready in this example.</strong> All four essential steps have current confirmations.</p>
+                ? <p><strong>Ready in this example.</strong> All {onboardingSteps.length} essential steps have current confirmations.</p>
                 : <p><strong>Readiness not confirmed.</strong> {nextStep && <>Start with {nextStep.step.owner}: {nextStep.step.label.toLowerCase()}.</>}</p>}
           </div>
           {result.access === 'allowed' && <ul>
@@ -65,7 +65,7 @@ export function OnboardingComparison() {
 
     <section aria-labelledby="modelled-intakes">
       <h2 id="modelled-intakes">What would change across an intake?</h2>
-      <p>These invented intake figures are not observed outcomes. Readiness means all four steps completed by the first scheduled teaching day.</p>
+      <p>These invented intake figures are not observed outcomes. Readiness means all {onboardingSteps.length} essential steps completed by the first scheduled teaching day.</p>
       <div className="onboarding-comparison__grid">
         {(['current', 'checklist', 'readOnly'] as const).map((id) => {
           const input = intakeExamples[id];

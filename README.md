@@ -34,7 +34,7 @@ The site pairs a simulated university with a separate **Agentic AI Pattern Libra
 ## Follow a use case from problem to decision
 
 1. **Start with a human need.** Use the [problem-statement skill](#use-the-problem-statement-skill) to define the problem, identify stakeholders and describe measurable success without assuming AI is the answer.
-2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all ten stages. The footer's **For colleagues** link leads to teaching, research and registry examples.
+2. **Follow the student journey.** Use the [map below](#student-journey-map) to see where each scenario fits, then open the interactive map (`#/journey-map`) to explore all fourteen stages. The map follows business events rather than any one university's labels, and the lifecycle glossary (`#/journey-map/glossary`) helps teams map their own terms. The footer's **For colleagues** link leads to teaching, research and registry examples.
 3. **Try a pattern.** Open the [Agentic AI Pattern Library on GitHub Pages](https://cknzraposo.github.io/pineview/#/pattern-library), or read the [pattern library in Markdown](docs/agentic-patterns.md). Five [architecture walkthroughs](content/pages/architecture-patterns.md) show what to click, what to notice and what the demo cannot prove.
 4. **Compare options and decide what to test.** Each [lifecycle use case](docs/student-experience-use-cases.md) links to a dedicated detail page with a simpler comparator, relevant patterns and conditional Microsoft mappings. Use the [decision and test record](docs/decision-and-test-record.md) and the [adoption decision guide](docs/agentic-patterns.md#decision-guide-for-adoption-at-scale) to agree what evidence would justify a prototype, pilot or wider rollout.
 
@@ -48,11 +48,11 @@ The separate **Learning area** (`#/learn`) lets readers inspect the prepared cod
 
 The map gives the scenarios a shared context:
 
-- **Choosing and joining:** The Student Guide, application navigator and onboarding checklist illustrate how someone can compare programmes, understand their application status and prepare to start.
-- **Learning and progressing:** The student space and support navigator show how learners can find course information and the right support. Assessment and progression are represented as a concept.
-- **Beyond graduation:** Graduation and lifelong learning show where future scenarios could help with the transition to alumni and continuing education.
+- **Choosing and joining:** The Student Guide, application navigator and onboarding checklist illustrate how someone can compare programmes, understand their application status, accept an offer, see whether course registration and enrolment are complete, and prepare to start.
+- **Learning and progressing:** The student space, registry workspace and support navigator show how learners can find course information, understand changes and withdrawals, and find the right support. Progression and re-enrolment are represented as concepts.
+- **Completing and beyond:** Completion and conferral, graduation and lifelong learning show where future scenarios could help with the transition to alumni and continuing education.
 
-The curve is illustrative; it does not measure student sentiment or outcomes. See the [lifecycle use cases](docs/student-experience-use-cases.md) for all ten scenarios and [Notices and attribution](NOTICE.md) for image reuse.
+The curve is illustrative; it does not measure student sentiment or outcomes. See the [lifecycle use cases](docs/student-experience-use-cases.md) for all fourteen scenarios and [Notices and attribution](NOTICE.md) for image reuse.
 
 ## Use the problem-statement skill
 
@@ -147,7 +147,7 @@ Then visit `http://localhost:4173/pineview/` for the university homepage, `http:
 - `src/features/TransformationDetails.tsx`: interactive comparison for study discovery. `src/features/LearningExamples.tsx` contains the source examples and worked Student Guide safety checks.
 - `src/features/JourneyMap.tsx` and `src/journey-map.ts`: lifecycle map, prepared-example links and conceptual stages.
 - [Agentic pattern library](docs/agentic-patterns.md): reusable architectures, problem-statement template and adoption decisions.
-- [Student experience use cases](docs/student-experience-use-cases.md): ten lifecycle candidates, each with a Microsoft capability mapping.
+- [Student experience use cases](docs/student-experience-use-cases.md): fourteen lifecycle candidates, each with a Microsoft capability mapping.
 - `src/App.tsx`: route composition, shared site shell and page templates.
 - `src/guide.test.ts`: matching and source behavior tests.
 - `src/content.test.ts`: Markdown metadata, links and required-page validation.
