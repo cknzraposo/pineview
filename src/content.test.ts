@@ -72,6 +72,15 @@ test('all authored pages satisfy the content contract', async () => {
   }
 });
 
+test('lifecycle glossary distinguishes common student and study terms', async () => {
+  const glossary = await readFile(join('content', 'pages', 'lifecycle-glossary.md'), 'utf8');
+  match(glossary, /\*\*Prospective student \(prospective learner\):\*\*/);
+  match(glossary, /\*\*Applicant:\*\* A person who has submitted an application\./);
+  match(glossary, /\*\*Programme:\*\* The qualification or course of study/);
+  match(glossary, /\*\*Course:\*\* A unit of study within a programme\./);
+  match(glossary, /\*\*Entry requirements:\*\*/);
+});
+
 test('library records have sourced mappings, related patterns, and only the demos allowed for their lifecycle stage', async () => {
   const file = 'student-use-cases.md';
   const cases = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));

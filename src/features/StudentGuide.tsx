@@ -58,7 +58,7 @@ export function StudentGuide() {
           {results && <section className="results" aria-label="Guide response">
             <p className="result-label">YOUR OPTIONS</p>
             {results.length === 0
-              ? <p>No programme matches both selections. Try another study mode or ask an adviser for help. This guide cannot determine admission eligibility.</p>
+              ? <p>No programme matches both selections. Try another study mode or ask an adviser for help. This guide does not assess whether you meet entry requirements.</p>
               : results.map((programme) =>
                 <article className="result" key={programme.id}>
                   <h3><a href={programmeRoutes[programme.id]}>{programme.title}</a></h3>
@@ -69,14 +69,14 @@ export function StudentGuide() {
             <button type="button" className="button button--secondary" onClick={() => { setProspect(true); log('Adviser hand-off requested; no message or data was sent.'); }}>Ask an adviser for help</button>
             {prospect && <p className="notice-inline"><strong>Adviser hand-off:</strong> No contact details were collected and no adviser was contacted.</p>}
           </section>}
-          {unsupported && <p className="notice-inline"><strong>Admission question:</strong> The catalogue cannot establish eligibility. Please contact an adviser; this guide cannot make admission decisions.</p>}
+          {unsupported && <p className="notice-inline"><strong>Entry requirements question:</strong> The catalogue cannot assess whether you meet entry requirements or make an admissions decision. Please contact an admissions adviser.</p>}
         </div>
-        <button className="subtle-button" type="button" onClick={() => { setUnsupported(true); log('An admission eligibility question was referred to a human adviser.'); }}>Ask an admission eligibility question</button>
+        <button className="subtle-button" type="button" onClick={() => { setUnsupported(true); log('An entry requirements question was referred to an admissions adviser.'); }}>Ask an admissions adviser about entry requirements</button>
       </section>
     </div>
     <aside className="demo-sidebar" aria-label="Guide controls">
       <section className="sidebar-card">
-        <p className="eyebrow">Your role</p><h3>Prospective learner</h3><p>Explore a study journey. No sign-in or application is involved.</p>
+        <p className="eyebrow">Your role</p><h3>Prospective student</h3><p>Explore a study journey. No sign-in or application is involved.</p>
         <hr className="sidebar-divider" />
         <p className="eyebrow">Facilitator controls</p>
         <button className="button button--secondary full" type="button" onClick={reset}>Reset this experience</button>
