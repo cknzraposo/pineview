@@ -2,6 +2,7 @@ import { useState } from 'react';
 import problemStatementSkillUrl from '../../.github/skills/problem-statement/SKILL.md?url&no-inline';
 import transformationHillSkillUrl from '../../.github/skills/transformation-hill/SKILL.md?url&no-inline';
 import humanAgentResponsibilityModelSkillUrl from '../../.github/skills/human-agent-responsibility-model/SKILL.md?url&no-inline';
+import microsoftCapabilityMappingSkillUrl from '../../.github/skills/microsoft-capability-mapping/SKILL.md?url&no-inline';
 import qualityGateAuditSkillUrl from '../../.github/skills/quality-gate-audit/SKILL.md?url&no-inline';
 import decisionRecord from '../../docs/decision-and-test-record.md?raw';
 import decisionRecordUrl from '../../docs/decision-and-test-record.md?url&no-inline';
@@ -81,6 +82,7 @@ export default function PatternLibraryContent({ page, entry }: { page: PageConte
         <li><a className="button button--secondary" href={problemStatementSkillUrl} download="SKILL.md">Download the problem-statement skill (Markdown)</a></li>
         <li><a className="button button--secondary" href={transformationHillSkillUrl} download="SKILL.md">Download the transformation-hill skill (Markdown)</a></li>
         <li><a className="button button--secondary" href={humanAgentResponsibilityModelSkillUrl} download="SKILL.md">Download the human-agent-responsibility-model skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={microsoftCapabilityMappingSkillUrl} download="SKILL.md">Download the microsoft-capability-mapping skill (Markdown)</a></li>
         <li><a className="button button--secondary" href={qualityGateAuditSkillUrl} download="SKILL.md">Download the quality-gate-audit skill (Markdown)</a></li>
       </ul>}
     </div>
