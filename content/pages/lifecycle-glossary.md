@@ -18,9 +18,12 @@ In the [onboarding checklist](#/onboarding), course registration and completed e
 
 ## Choosing and joining
 
-- **Prospective learner:** A person considering study who has not submitted an application.
+- **Prospective student (prospective learner):** A person considering study who has not submitted an application.
 - **Application:** A request to be assessed for the institution, a qualification or programme, particular courses, or a defined combination. State the application’s scope.
-- **Applicant:** A person with at least one application. Public definitions are rarely formalised.
+- **Applicant:** A person who has submitted an application.
+- **Programme:** The qualification or course of study a learner is working towards.
+- **Course:** A unit of study within a programme. Institutions may use terms such as paper, module or unit instead.
+- **Entry requirements:** The criteria a person must meet to be considered for admission to an institution or programme.
 - **Identity and evidence verification:** Checking identity and supporting evidence, including any national student identifier, before an assessment relies on them.
 - **Institution admission:** A decision that a person may study at the institution. This is separate from eligibility for a particular qualification.
 - **Programme admission:** A decision that a person meets the entry or selection requirements for a specific qualification or programme. It may be conditional, competitive or limited-entry.
