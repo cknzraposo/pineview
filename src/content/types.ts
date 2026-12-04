@@ -26,6 +26,7 @@ export type PageId =
   | 'student-use-cases'
   | 'adoption-decisions'
   | 'build-guide'
+  | 'skills-library'
   | 'about';
 export type PageTemplate = 'university' | 'university-directory' | 'journey' | 'guide' | 'editorial' | 'learning' | 'article' | 'pattern-library';
 
@@ -40,7 +41,7 @@ export interface PageContent {
 
 export type ContentRegistry = Record<PageId, PageContent>;
 
-export const patternLibraryPages = ['pattern-library', 'architecture-patterns', 'student-use-cases', 'adoption-decisions', 'build-guide'] as const satisfies readonly PageId[];
+export const patternLibraryPages = ['pattern-library', 'architecture-patterns', 'student-use-cases', 'adoption-decisions', 'build-guide', 'skills-library'] as const satisfies readonly PageId[];
 
 export const pageIds: PageId[] = [
   'home',
@@ -97,6 +98,7 @@ export const pageRoutes: Record<PageId, string> = {
   'student-use-cases': 'pattern-library/use-cases',
   'adoption-decisions': 'pattern-library/decision-guide',
   'build-guide': 'pattern-library/build-guide',
+  'skills-library': 'pattern-library/skills',
   about: 'about',
 };
 
@@ -128,5 +130,6 @@ export const pageTemplates: Record<PageId, PageTemplate> = {
   'student-use-cases': 'pattern-library',
   'adoption-decisions': 'pattern-library',
   'build-guide': 'pattern-library',
+  'skills-library': 'pattern-library',
   about: 'article',
 };

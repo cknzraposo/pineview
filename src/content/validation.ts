@@ -149,6 +149,7 @@ export function createContentRegistry(pages: PageContent[]): ContentRegistry {
     'student-use-cases': requiredPage('student-use-cases'),
     'adoption-decisions': requiredPage('adoption-decisions'),
     'build-guide': requiredPage('build-guide'),
+    'skills-library': requiredPage('skills-library'),
     about: requiredPage('about'),
   };
 }

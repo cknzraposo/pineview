@@ -14,6 +14,7 @@ This library is for AI enablement leads, agentic AI leads, platform architects a
 - **[Compare patterns](#/pattern-library/patterns).** Choose a design by the job it does. See when not to use it, what permissions it needs and how to rehearse failure.
 - **[Plan a test](#/pattern-library/decision-guide).** Copy the decision and test record, name an accountable owner and agree what evidence would justify going further.
 - **[How do I do this?](#/pattern-library/build-guide)** See what to ask Microsoft to demonstrate for Registry, how to compare it with the existing service, and which Microsoft Learn guides help an architect or engineer test the design.
+- **[Skills library](#/pattern-library/skills).** Download portable, no-code skills that frame a problem, write a transformation hill, scope an agent's authority or audit a proposal against the quality gates, in your own harness.
 
 ## Follow one worked example
 
@@ -34,8 +35,8 @@ The library describes possible designs, not deployed agents or controls. Pine Vi
 
 Use the [student journey map](#/journey-map) to see the university context. Visit the [Learning area](#/learn) for hands-on code examples.
 
-## Reuse the problem-statement skill
+## Reuse the skills library
 
-Start your team's AI factory exploration by writing a problem statement that doesn't assume a solution. Save the downloaded file as `SKILL.md` in a `problem-statement` folder in your harness's supported skills location. Ask it to apply the skill to a redacted or example brief. If your harness does not discover skills, attach the file as instructions instead.
+Start your team's AI factory exploration by writing a problem statement that doesn't assume a solution, then move through the rest of the [skills library](#/pattern-library/skills) as the work develops: write a transformation hill, scope an agent's authority, or audit a finished proposal against the quality gates. Save a downloaded file as `SKILL.md` in a matching folder in your harness's supported skills location. Ask it to apply the skill to a redacted or example brief. If your harness does not discover skills, attach the file as instructions instead.
 
-Try: “Use the problem-statement skill to frame why new students are missing first-week tasks. Flag what is not yet known.” Compare the response with the worked example in the [decision guide](#/pattern-library/decision-guide). The skill does not need credentials or a connection to university systems.
+Try: “Use the problem-statement skill to frame why new students are missing first-week tasks. Flag what is not yet known.” Compare the response with the worked example in the [decision guide](#/pattern-library/decision-guide). None of these skills need credentials or a connection to university systems.
