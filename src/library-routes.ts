@@ -46,11 +46,15 @@ export const casePatterns = {
   apply: ['authorised-status-explanation'],
   'assess-offer': ['human-reviewed-workflow'],
   'accept-enrol': ['read-only-checklist-coordination'],
+  register: ['read-only-checklist-coordination', 'authorised-status-explanation'],
   onboard: ['read-only-checklist-coordination', 'governed-university-data-insights'],
   learn: ['knowledge-grounded-guidance'],
+  'change-withdraw': ['human-reviewed-workflow', 'knowledge-grounded-guidance'],
   progress: ['authorised-status-explanation'],
+  're-enrol': ['read-only-checklist-coordination'],
   support: ['knowledge-grounded-guidance'],
-  graduate: ['authorised-status-explanation', 'knowledge-grounded-guidance'],
+  'complete-confer': ['authorised-status-explanation'],
+  graduate: ['knowledge-grounded-guidance'],
   alumni: ['knowledge-grounded-guidance'],
 } as const satisfies Record<string, readonly PatternId[]>;
 

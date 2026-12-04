@@ -1,5 +1,6 @@
 import { transformationHills } from '../../data/demo/transformation-portfolio';
 import { hillDirectory, hillHref } from '../hill-routes';
+import { journeyStages } from '../journey-map';
 
 export function TransformationPortfolio({ view }: { view: 'directory' | 'comparison' }) {
   const compare = view === 'comparison';
@@ -24,6 +25,6 @@ export function TransformationPortfolio({ view }: { view: 'directory' | 'compari
           </article>
         </li>)}
     </ol>
-    <p><a href="#/journey-map">See where the hills fit in the ten-stage student journey</a></p>
+    <p><a href="#/journey-map">See where the hills fit in the {journeyStages.length}-stage student journey</a></p>
   </section>;
 }

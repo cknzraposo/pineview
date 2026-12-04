@@ -16,6 +16,7 @@ export type PageId =
   | 'registry'
   | 'demo'
   | 'journey-map'
+  | 'lifecycle-glossary'
   | 'explore'
   | 'onboarding-comparison'
   | 'transformation-portfolio'
@@ -59,6 +60,7 @@ export const pageIds: PageId[] = [
   'registry',
   'demo',
   'journey-map',
+  'lifecycle-glossary',
   'explore',
   'onboarding-comparison',
   'transformation-portfolio',
@@ -85,6 +87,7 @@ export const pageRoutes: Record<PageId, string> = {
   registry: 'registry',
   demo: 'demo',
   'journey-map': 'journey-map',
+  'lifecycle-glossary': 'journey-map/glossary',
   explore: 'explore',
   'onboarding-comparison': 'explore/onboarding',
   'transformation-portfolio': 'explore/portfolio',
@@ -115,6 +118,7 @@ export const pageTemplates: Record<PageId, PageTemplate> = {
   registry: 'journey',
   demo: 'guide',
   'journey-map': 'article',
+  'lifecycle-glossary': 'article',
   explore: 'editorial',
   'onboarding-comparison': 'editorial',
   'transformation-portfolio': 'editorial',

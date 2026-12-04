@@ -2,6 +2,7 @@ import type { ProgrammeId } from '../data/demo/prospective-student-guide/catalog
 
 export type ApplicationPresetId = 'ready' | 'missing' | 'review';
 export type OnboardingTaskId =
+  | 'check-course-registration'
   | 'confirm-enrolment'
   | 'review-identity-status'
   | 'review-fees-funding'
@@ -12,7 +13,8 @@ export type OnboardingTaskId =
 export type WalkthroughId = 'prospect-to-student' | 'student-learning' | 'academic-services' | 'research';
 
 export const onboardingTasks: Array<{ id: OnboardingTaskId; label: string; detail: string }> = [
-  { id: 'confirm-enrolment', label: 'Confirm your enrolment', detail: 'Check that your programme and study mode are correct.' },
+  { id: 'check-course-registration', label: 'Check your course registration', detail: 'See whether your selected courses have been approved and registered; choosing a course is not the same as registering in it.' },
+  { id: 'confirm-enrolment', label: 'Confirm enrolment is complete', detail: 'Check that your enrolment agreement or declaration has been accepted and the university has confirmed your programme and study mode.' },
   { id: 'review-identity-status', label: 'Review identity-check status', detail: 'See whether your verification step is recorded; do not upload documents here.' },
   { id: 'review-fees-funding', label: 'Review fees and funding', detail: 'Check the prepared information and note any question for a staff member.' },
   { id: 'review-timetable', label: 'Review your timetable', detail: 'See when your first classes and study sessions begin.' },
@@ -47,7 +49,7 @@ export type JourneyAction =
 export const initialJourneyState: JourneyState = {
   applicationPresetId: 'ready',
   programmeId: 'climate',
-  completedTaskIds: ['confirm-enrolment'],
+  completedTaskIds: ['check-course-registration', 'confirm-enrolment'],
   presenterMode: false,
   walkthroughId: 'prospect-to-student',
 };

@@ -6,14 +6,14 @@ const registryCases = {
   routine: {
     label: 'Course information request',
     category: 'Routine information',
-    policy: 'Course changes are reviewed by the teaching team and confirmed through the published course information.',
-    response: 'I can help you find the current course information. Please check the published course page before making a change to your study plan.',
+    policy: 'Before the published change date, a course can be removed without an academic record. After that date it becomes a withdrawal, which can stay on the academic record and affect fees. Approved changes are confirmed through the published course information.',
+    response: 'I can help you find the current course information and key dates. Please check the published course page and change dates before making a change to your study plan, because withdrawing later can affect your record and fees.',
     needsReview: false,
   },
   exception: {
     label: 'Late supporting information',
     category: 'Needs staff judgement',
-    policy: 'Requests outside the published process need a staff member to review the circumstances and explain the available options.',
+    policy: 'Requests outside the published process, such as a late withdrawal with supporting information, need a staff member to review the circumstances and explain the available options, including any effect on the record or fees.',
     response: 'Your request needs a person to review it. A staff member will check the information and explain what can happen next.',
     needsReview: true,
   },
