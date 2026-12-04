@@ -629,6 +629,8 @@ select {
 .markdown-body--pattern-library h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
 .pattern-library-download { margin: var(--space-4) 0 0; }
 .pattern-library-download a { text-align: center; }
+.pattern-library-download--list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+.pattern-library-download--list a { display: flex; }
 .library-breadcrumb { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .library-breadcrumb a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 .library-record { max-width: 72ch; padding: clamp(1rem, 3vw, 1.5rem); margin-bottom: var(--space-6); border-left: 4px solid var(--pine-ink); background: var(--surface); }

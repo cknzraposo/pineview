@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import problemStatementSkillUrl from '../../.github/skills/problem-statement/SKILL.md?url&no-inline';
+import transformationHillSkillUrl from '../../.github/skills/transformation-hill/SKILL.md?url&no-inline';
+import humanAgentResponsibilityModelSkillUrl from '../../.github/skills/human-agent-responsibility-model/SKILL.md?url&no-inline';
+import qualityGateAuditSkillUrl from '../../.github/skills/quality-gate-audit/SKILL.md?url&no-inline';
 import decisionRecord from '../../docs/decision-and-test-record.md?raw';
 import decisionRecordUrl from '../../docs/decision-and-test-record.md?url&no-inline';
 import { MarkdownContent } from '../content/markdown-content';
@@ -74,9 +77,12 @@ export default function PatternLibraryContent({ page, entry }: { page: PageConte
     <div>
       {page.id === 'adoption-decisions' && <DecisionTestRecord />}
       <MarkdownContent page={libraryPresentation(page, entry)} className="markdown-body--pattern-library" />
-      {page.id === 'pattern-library' && <p className="pattern-library-download">
-        <a className="button button--secondary" href={problemStatementSkillUrl} download="SKILL.md">Download the problem-statement skill (Markdown)</a>
-      </p>}
+      {page.id === 'skills-library' && <ul className="pattern-library-download pattern-library-download--list">
+        <li><a className="button button--secondary" href={problemStatementSkillUrl} download="SKILL.md">Download the problem-statement skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={transformationHillSkillUrl} download="SKILL.md">Download the transformation-hill skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={humanAgentResponsibilityModelSkillUrl} download="SKILL.md">Download the human-agent-responsibility-model skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={qualityGateAuditSkillUrl} download="SKILL.md">Download the quality-gate-audit skill (Markdown)</a></li>
+      </ul>}
     </div>
   </div>;
 }
