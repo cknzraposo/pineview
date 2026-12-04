@@ -1,20 +1,20 @@
 # Frontier University transformation completion plan
 
-This plan turns the [repository assessment](repository-assessment-and-transformation-plan.md) into a delivery sequence. It uses the P0–P4 backlog to cover all six build phases in the Frontier University Agent Brief. The goal is a complete, evidence-led **showcase**, not a deployment or a claim that a real university has improved.
+This plan turns the [repository assessment](repository-assessment-and-transformation-plan.md) into a delivery sequence. It uses the P0 to P4 backlog to cover all six build phases in the Frontier University Agent Brief. The goal is a complete, evidence-led **showcase**, not a deployment or a claim that a real university has improved.
 
 ## Status and critical path
 
 | Priority | Brief phase | Starting status | Completion milestone |
 |---|---|---|---|
-| P0 — Foundation | 1: Foundation | Implemented | The outcome-led overview, fictional institutional context and [common hill record](transformation-hills.md) remain the entry point and authoring contract. |
-| P1 — Reference slice | 2: Reference vertical slice | Implemented for the showcase | The [onboarding hill](../scenarios/student-onboarding/scenario.md) remains the reference, with a working [comparison](../content/pages/onboarding-comparison.md) and a discovery-only decision. Its real-world evidence gaps stay visible. |
-| P2 — Validate and share | 3: Validate pattern; groundwork for 4 | Implemented and rehearsed | Audit onboarding against all 18 quality gates; prove the smallest shared contract against onboarding and one student-support case. |
-| P3 — Expand and connect | 4: Expand; 5: Transformation narrative | Implemented and rehearsed | All five portfolio hills can be followed from outcome to decision. The institutional views explain what is shared, what stays local and what the next investment depends on. |
-| P4 — Refine and verify | 6: Final validation; verify phase 5 | Rehearsed; acceptance open | Executive and technical reviewers, a standalone screen-reader walkthrough and the maintainer's release decision are still needed. See the [validation and release record](frontier-showcase-validation.md). |
+| P0 - Foundation | 1: Foundation | Implemented | The outcome-led overview, fictional institutional context and [common hill record](transformation-hills.md) remain the entry point and authoring contract. |
+| P1 - Reference slice | 2: Reference vertical slice | Implemented for the showcase | The [onboarding hill](../scenarios/student-onboarding/scenario.md) remains the reference, with a working [comparison](../content/pages/onboarding-comparison.md) and a discovery-only decision. Its real-world evidence gaps stay visible. |
+| P2 - Validate and share | 3: Validate pattern; groundwork for 4 | Implemented and rehearsed | Audit onboarding against all 18 quality gates; prove the smallest shared contract against onboarding and one student-support case. |
+| P3 - Expand and connect | 4: Expand; 5: Transformation narrative | Implemented and rehearsed | All five portfolio hills can be followed from outcome to decision. The institutional views explain what is shared, what stays local and what the next investment depends on. |
+| P4 - Refine and verify | 6: Final validation; verify phase 5 | Rehearsed; acceptance open | Executive and technical reviewers, a standalone screen-reader walkthrough and the maintainer's release decision are still needed. See the [validation and release record](frontier-showcase-validation.md). |
 
-**Critical path:** P1 closeout → P2 contract validation → P3 student success → remaining P3 hills and institutional views → P4 release gate. After student success validates the pattern, teaching, research and staff services can be developed independently. Assemble the full portfolio narrative after their decision records exist. Run lightweight quality checks with each increment; do not defer them all to P4.
+**Critical path:** P1 closeout, then P2 contract validation, then P3 student success, then the remaining P3 hills and institutional views, then the P4 release gate. After student success validates the pattern, teaching, research and staff services can be developed independently. Assemble the full portfolio narrative after their decision records exist. Run lightweight quality checks with each increment; do not defer them all to P4.
 
-## P2 — Validate the reference and prove reuse
+## P2 - Validate the reference and prove reuse
 
 1. **Close the P1 showcase gate.** Record the brief's 18 quality gates against onboarding. For each, cite the artifact or test that supports it, or record the unresolved showcase gap and fix it. Record institutional evidence still needed as a separate status, never as a pass. Confirm the current instructions, static checklist and read-only comparison still work on the Pages project base.
 2. **Prove one reusable contract.** Use the onboarding case and one prepared student-support hand-off to validate statuses, source/freshness, owning team, and what the user sees when data is missing, stale, conflicting or denied. Prove the fallback in both contexts. Keep support guidance public and separately scoped; do not carry onboarding records, permissions or inferred student risk into support. Extract common code only when both cases actually use the same behaviour; otherwise reuse the documented contract.
@@ -23,7 +23,7 @@ This plan turns the [repository assessment](repository-assessment-and-transforma
 
 **Exit:** Onboarding passes the applicable showcase gates; the second case proves reuse without inheriting access or authority; every shared capability has an accountable role and a labelled local-versus-live boundary. The service and control owners are illustrative in the demo; the repository maintainer accepts the increment.
 
-## P3 — Complete the portfolio and connect the hills
+## P3 - Complete the portfolio and connect the hills
 
 For each hill, publish a [common hill record](transformation-hills.md), evidence and commercial assumptions as applicable, and a linked prepared experience. Compare current practice with a credible simpler option. Show at least one failure or exception and its human path. Finish the record, interaction and validation for a hill before calling it complete.
 
@@ -45,7 +45,7 @@ Keep the [ten-stage student lifecycle](student-experience-use-cases.md) intact. 
 
 **Exit:** Five canonical hill records and their linked experiences pass the showcase checklist. An executive can follow how a decision affects the next investment; a technical reviewer can trace it to requirements, sources and controls. Peer-review each scenario's scope, evidence labels and human authority before portfolio integration.
 
-## P4 — Validate the complete showcase
+## P4 - Validate the complete showcase
 
 | Check | Evidence required to release the showcase |
 |---|---|

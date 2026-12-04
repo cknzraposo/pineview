@@ -20,10 +20,10 @@ If essential facts are missing, ask the few questions that most affect the state
 
 Return these four headings with concise, plain-language content:
 
-1. **Problem** — Affected people, goal, situation, friction, consequence and supporting evidence or the evidence still needed.
-2. **Stakeholders** — Affected groups, frontline or delivery roles, accountable owner and relevant people to consult.
-3. **Success** — Outcome, measure and comparison method, baseline and target status, and a guardrail.
-4. **Technology-neutral check** — Confirm that no solution is assumed and name a plausible alternative intervention only to demonstrate that the wording leaves choices open. If a necessary fact is unknown, flag it in the relevant section rather than guessing.
+1. **Problem:** Affected people, goal, situation, friction, consequence and supporting evidence or the evidence still needed.
+2. **Stakeholders:** Affected groups, frontline or delivery roles, accountable owner and relevant people to consult.
+3. **Success:** Outcome, measure and comparison method, baseline and target status, and a guardrail.
+4. **Technology-neutral check:** Confirm that no solution is assumed and name a plausible alternative intervention only to demonstrate that the wording leaves choices open. If a necessary fact is unknown, flag it in the relevant section rather than guessing.
 
 ## Check the draft
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-This amendment records the current experience direction and supersedes conflicting public-site presentation details in PRD 00 sections 6–8. Internal privacy, legal, security, evidence, data provenance and release-review obligations remain in force.
+This amendment records the current experience direction and supersedes conflicting public-site presentation details in PRD 00 sections 6 to 8. Internal privacy, legal, security, evidence, data provenance and release-review obligations remain in force.
 
 ## University-first experience
 
