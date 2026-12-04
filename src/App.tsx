@@ -49,6 +49,7 @@ function SiteHeader({ page, hill }: { page: Page; hill?: HillId }) {
         <a href="#/research" aria-current={page === 'research' ? 'page' : undefined}>Research</a>
         <a href="#/demo" aria-current={page === 'demo' ? 'page' : undefined}>Student Guide</a>
         <a href="#/explore" aria-current={hill || page === 'transformation-portfolio' || page === 'onboarding-comparison' ? 'location' : page === 'explore' ? 'page' : undefined}>Transformation showcase</a>
+        <a href="#/about" aria-current={page === 'about' ? 'page' : undefined}>About</a>
       </nav>
     </div>
   </header>;
@@ -59,7 +60,7 @@ function SiteFooter() {
     <div className="site-footer__inner page-width">
       <a className="footer-brand" href="#/">Pine View University</a>
       <p>A place to learn boldly and think ahead.</p>
-      <nav aria-label="More information"><a href="#/staff">For colleagues</a><a href="#/explore">How we transform</a><a href="#/learn">Learning area</a><a href="#/pattern-library">Agentic AI Pattern Library</a><a href="#/about">About this demo</a><a href="https://github.com/cknzraposo/pineview">View on GitHub</a></nav>
+      <nav aria-label="More information"><a href="#/staff">For colleagues</a><a href="#/explore">How we transform</a><a href="#/learn">Learning area</a><a href="#/pattern-library">Agentic AI Pattern Library</a><a href="#/glossary">NZ sector glossary</a><a href="#/about">About this demo</a><a href="https://github.com/cknzraposo/pineview">View on GitHub</a></nav>
     </div>
   </footer>;
 }

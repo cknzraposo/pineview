@@ -27,7 +27,8 @@ export type PageId =
   | 'adoption-decisions'
   | 'build-guide'
   | 'skills-library'
-  | 'about';
+  | 'about'
+  | 'sector-glossary';
 export type PageTemplate = 'university' | 'university-directory' | 'journey' | 'guide' | 'editorial' | 'learning' | 'article' | 'pattern-library';
 
 export interface PageContent {
@@ -68,6 +69,7 @@ export const pageIds: PageId[] = [
   'learn',
   ...patternLibraryPages,
   'about',
+  'sector-glossary',
 ];
 
 export const pageRoutes: Record<PageId, string> = {
@@ -100,6 +102,7 @@ export const pageRoutes: Record<PageId, string> = {
   'build-guide': 'pattern-library/build-guide',
   'skills-library': 'pattern-library/skills',
   about: 'about',
+  'sector-glossary': 'glossary',
 };
 
 export const pageTemplates: Record<PageId, PageTemplate> = {
@@ -132,4 +135,5 @@ export const pageTemplates: Record<PageId, PageTemplate> = {
   'build-guide': 'pattern-library',
   'skills-library': 'pattern-library',
   about: 'article',
+  'sector-glossary': 'article',
 };

@@ -8,7 +8,7 @@ description: An institution-neutral glossary of the business events and states f
 
 Universities use words such as admission, enrolment, course, paper, registration and acceptance in different ways. The same word can describe a single transaction at one institution and a whole journey at another. Before you design a service change, agree which **business event** or **state** you mean. Then record your institution’s own label beside it.
 
-This glossary describes recurring patterns across the sector. It is not a standard and does not describe any one university’s process. Validate each term and transition with your registry, admissions and records owners.
+This glossary describes recurring patterns across the sector. It is not a standard and does not describe any one university’s process. Validate each term and transition with your registry, admissions and records owners. For governance roles, academic structure, funding and reporting terms used across New Zealand universities, see the [NZ sector glossary](#/glossary).
 
 ## Why “enrolled” is not one flag
 
