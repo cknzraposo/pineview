@@ -68,3 +68,13 @@ test('presenter walkthroughs use registered routes and restore prepared journey 
   strictEqual(reset.walkthroughId, 'academic-services');
   strictEqual(reset.programmeId, initialJourneyState.programmeId);
 });
+
+test('opening and closing presenter tools preserves the selected walkthrough', () => {
+  const selected = journeyReducer(initialJourneyState, { type: 'select-walkthrough', walkthroughId: 'research' });
+  const opened = journeyReducer(selected, { type: 'set-presenter-mode', enabled: true });
+  strictEqual(opened.presenterMode, true);
+  strictEqual(opened.walkthroughId, 'research');
+  const closed = journeyReducer(opened, { type: 'set-presenter-mode', enabled: false });
+  strictEqual(closed.presenterMode, false);
+  strictEqual(closed.walkthroughId, 'research');
+});

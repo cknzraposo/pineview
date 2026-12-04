@@ -209,7 +209,7 @@ function StaffPage({ page }: { page: PageContent }) {
         <h2 id="presenter-launch-heading">Show the story, not the setup.</h2>
         <p>Choose a repeatable university journey, jump between its stages and reset to a prepared starting point.</p>
       </div>
-      <button className="button button--primary" type="button" onClick={() => dispatch({ type: 'set-presenter-mode', enabled: !state.presenterMode })}>
+      <button id="presenter-launch-button" className="button button--primary" type="button" aria-expanded={state.presenterMode} aria-controls={state.presenterMode ? 'presenter-controls' : undefined} onClick={() => dispatch({ type: 'set-presenter-mode', enabled: !state.presenterMode })}>
         {state.presenterMode ? 'Close presenter tools' : 'Open presenter tools'}
       </button>
     </section>
