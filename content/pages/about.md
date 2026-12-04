@@ -41,7 +41,7 @@ Anyone can [experience the Registry request](#/registry), [run the team exercise
 - **Technology platform lead:** Which source can be trusted, who may see the case and who handles an exception? [Trace the review boundary](#/pattern-library/patterns/human-reviewed-workflow).
 - **AI engineering lead:** What would count as a good draft or a missed exception? [Rehearse both cases](#/learn), then [inspect a Microsoft implementation option](#/pattern-library/build-guide).
 
-For teaching, research and other contexts, follow the [student journey](#/journey-map) or [colleague workspaces](#/staff).
+For teaching, research and other contexts, follow the [student journey](#/journey-map) or [colleague workspaces](#/staff). To check a New Zealand higher education term such as EFTS, Senate or the Single Data Return, use the [NZ sector glossary](#/glossary).
 
 ## What Pine View is not
 

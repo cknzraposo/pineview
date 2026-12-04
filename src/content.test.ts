@@ -81,6 +81,14 @@ test('lifecycle glossary distinguishes common student and study terms', async ()
   match(glossary, /\*\*Entry requirements:\*\*/);
 });
 
+test('NZ sector glossary defines governance, funding and reporting terms and links to the lifecycle glossary', async () => {
+  const glossary = await readFile(join('content', 'pages', 'sector-glossary.md'), 'utf8');
+  for (const term of ['Council', 'Vice-Chancellor \\(VC\\)', 'Senate', 'Registrar', 'EFTS \\(Equivalent Full-Time Student\\)', 'SDR \\(Single Data Return\\)', 'NSN \\(National Student Number\\)', 'StudyLink']) {
+    match(glossary, new RegExp(`\\*\\*${term}:\\*\\*`), term);
+  }
+  match(glossary, /\]\(#\/journey-map\/glossary\)/);
+});
+
 test('library records have sourced mappings, related patterns, and only the demos allowed for their lifecycle stage', async () => {
   const file = 'student-use-cases.md';
   const cases = parsePageSource(file, await readFile(join('content', 'pages', file), 'utf8'));
