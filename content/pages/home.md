@@ -10,11 +10,11 @@ description: Big questions. New perspectives. A community that learns by doing. 
 
 From healthier communities to a changing planet, discover study areas for the questions you care about.
 
-- **[Environment & climate](#/study/climate)** — Make change for the world around you.  
+- **[Environment & climate](#/study/climate)** - Make change for the world around you.  
   Bachelor of Climate and Communities
-- **[Technology & digital](#/study/digital-futures)** — Build ideas that move us forward.  
+- **[Technology & digital](#/study/digital-futures)** - Build ideas that move us forward.  
   Bachelor of Digital Futures
-- **[Community health](#/study/community-health)** — Put people at the heart of progress.  
+- **[Community health](#/study/community-health)** - Put people at the heart of progress.  
   Bachelor of Community Health
 
 ## Not sure where to start? Start here.

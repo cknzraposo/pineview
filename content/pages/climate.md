@@ -3,7 +3,7 @@ id: climate
 template: article
 eyebrow: Environment and climate
 title: Bachelor of Climate and Communities
-description: Explore how climate, ecosystems and communities shape one another—and how people can build resilience together.
+description: Explore how climate, ecosystems and communities shape one another, and how people can build resilience together.
 ---
 
 ## What you'll explore

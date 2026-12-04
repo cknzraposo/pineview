@@ -8,9 +8,9 @@ description: Explore how teaching, research and student services can work with c
 
 ## Choose a workspace
 
-- **[Course design studio](#/teaching)** — Prepare a learning activity from course material, then review and refine it.
-- **[Research workspace](#/research-workspace)** — Explore project sources, example observations and a draft summary.
-- **[Registry service](#/registry)** — Bring policy and case context together before a staff member reviews a response.
+- **[Course design studio](#/teaching)** - Prepare a learning activity from course material, then review and refine it.
+- **[Research workspace](#/research-workspace)** - Explore project sources, example observations and a draft summary.
+- **[Registry service](#/registry)** - Bring policy and case context together before a staff member reviews a response.
 
 Each workspace uses prepared examples. They do not connect to a university system or publish changes.
 

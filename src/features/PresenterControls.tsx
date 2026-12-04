@@ -61,7 +61,7 @@ export function PresenterControls({ page }: { page: PageId }) {
           type: 'select-walkthrough',
           walkthroughId: parseWalkthroughId(event.target.value),
         })}>
-          {Object.entries(walkthroughs).map(([id, option]) => <option key={id} value={id}>{option.persona} — {option.label}</option>)}
+          {Object.entries(walkthroughs).map(([id, option]) => <option key={id} value={id}>{option.persona} - {option.label}</option>)}
         </select>
       </label>
       <label>Jump to stage
