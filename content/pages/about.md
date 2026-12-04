@@ -6,8 +6,8 @@ title: An imagined university for exploring an agentic software factory.
 description: Pine View is an open demonstration of a repeatable, governed path from a student or staff service problem to a tested change. It was built using the same approach it describes.
 ---
 
-Pine View University is not a real institution. 
-Pine View University is a fictional university in Aotearoa New Zealand and a hands-on showcase for improving student and staff services. It starts with how a service works today, tests a bounded change to roles and processes, and asks whether the outcome, cost and risk justify the next investment. It has been created as an open demonstration for university leaders, service teams, educators, AI enablement leads, architects and engineers.
+Pine View University is not a real institution.
+Pine View University is an imagined university in Aotearoa New Zealand and a hands-on showcase for improving student and staff services. It starts with how a service works today, tests a bounded change to roles and processes, and asks whether the outcome, cost and risk justify the next investment. It has been created as an open demonstration for university leaders, service teams, educators, AI enablement leads, architects and engineers.
 
 ## Why Pine View exists
 
