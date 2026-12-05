@@ -40,3 +40,13 @@ Explore how people, technology and AI could shape the future of education, and h
 [Explore the student journey](#/journey-map)
 
 [Explore the transformation showcase](#/explore)
+
+## Why Pine View exists.
+
+Pine View University is not a real institution. It is an imagined university in Aotearoa New Zealand and an open demonstration for university leaders, service teams, educators and technology teams. It starts with how a student or staff service works today, tests a bounded change to roles and processes, and asks whether the outcome, cost and risk justify the next step. Agentic AI is one option to consider, not the goal.
+
+The interactions use prepared, rules-based examples and example data. They do not call AI models or connect to live systems, and any costs or benefits shown are illustrative, not measured.
+
+[Read about this demo](#/about)
+
+[Check New Zealand higher education terms](#/glossary)

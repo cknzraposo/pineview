@@ -151,5 +151,6 @@ export function createContentRegistry(pages: PageContent[]): ContentRegistry {
     'build-guide': requiredPage('build-guide'),
     'skills-library': requiredPage('skills-library'),
     about: requiredPage('about'),
+    'sector-glossary': requiredPage('sector-glossary'),
   };
 }
