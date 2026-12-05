@@ -50,14 +50,14 @@ export function PresenterControls({ page }: { page: PageId }) {
     navigateTo(walkthrough.startPage);
   }
 
-  return <aside className="presenter-toolbar" aria-label="Presenter controls">
+  return <aside id="presenter-controls" className="presenter-toolbar" aria-label="Presenter controls">
     <div className="presenter-toolbar__inner page-width">
       <div className="presenter-toolbar__intro">
         <p className="eyebrow">Presenter tools</p>
         <p><strong>{walkthrough.persona}</strong><span>{walkthrough.outcome}</span></p>
       </div>
       <label>Presenter persona and scenario
-        <select value={state.walkthroughId} onChange={(event) => dispatch({
+        <select autoFocus value={state.walkthroughId} onChange={(event) => dispatch({
           type: 'select-walkthrough',
           walkthroughId: parseWalkthroughId(event.target.value),
         })}>
@@ -72,7 +72,16 @@ export function PresenterControls({ page }: { page: PageId }) {
       <div className="presenter-toolbar__actions">
         <button className="button button--primary" type="button" onClick={startSelectedWalkthrough}>Start walkthrough</button>
         <button className="button button--secondary" type="button" onClick={startSelectedWalkthrough}>Reset walkthrough</button>
-        <button className="subtle-button" type="button" onClick={() => dispatch({ type: 'set-presenter-mode', enabled: false })}>Close presenter tools</button>
+        <button className="subtle-button" type="button" onClick={() => {
+          dispatch({ type: 'set-presenter-mode', enabled: false });
+          const launch = document.getElementById('presenter-launch-button');
+          const main = document.getElementById('main-content');
+          if (launch) launch.focus();
+          else if (main) {
+            main.tabIndex = -1;
+            main.focus();
+          }
+        }}>Close presenter tools</button>
       </div>
     </div>
   </aside>;
