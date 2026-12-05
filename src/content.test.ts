@@ -27,6 +27,29 @@ test('parses valid page metadata and Markdown', () => {
   deepStrictEqual([page.id, page.template, page.title], ['home', 'university', 'A university to imagine with']);
 });
 
+test('recognises bare YAML delimiters with a BOM and CRLF, without reading Markdown as YAML', () => {
+  const page = parsePageSource('home.md', `\uFEFF${validPage.replaceAll('\n', '\r\n')}\r\n\r\n---`);
+  deepStrictEqual(page.title, 'A university to imagine with');
+  match(page.body, /\r\n---$/);
+});
+
+test('rejects frontmatter format labels and malformed delimiter lines', () => {
+  for (const opening of ['---json', '--- json', '---yaml', '--- yaml # metadata', '---example', '--- ']) {
+    throws(() => parsePageSource('home.md', validPage.replace('---', opening)), /home\.md: unsupported frontmatter format declaration/, opening);
+  }
+  throws(() => parsePageSource('home.md', validPage.slice(4)), /expected a bare "---" opening line/);
+  throws(() => parsePageSource('home.md', validPage.replace('\n---\n', '\n--- yaml\n')), /expected a bare "---" closing line/);
+  throws(() => parsePageSource('home.md', validPage.replace('\n---\n', '\n')), /expected a bare "---" closing line/);
+});
+
+test('rejects non-data YAML and preserves the page metadata contract', () => {
+  throws(() => parsePageSource('home.md', validPage.replace('id: home', '%YAML 1.1\nid: home')), /directives are not supported/);
+  throws(() => parsePageSource('home.md', validPage.replace('eyebrow: Welcome', 'eyebrow: !example Welcome')), /invalid YAML/);
+  throws(() => parsePageSource('home.md', validPage.replace('eyebrow: Welcome', 'eyebrow: [Welcome')), /invalid YAML/);
+  throws(() => parsePageSource('home.md', validPage.replace('eyebrow: Welcome', 'eyebrow: Welcome\neyebrow: Hello')), /invalid YAML/);
+  throws(() => parsePageSource('home.md', validPage.replace('eyebrow: Welcome', 'eyebrow: true')), /"eyebrow" must be a non-empty string/);
+});
+
 test('rejects unsupported templates, raw HTML and unsafe destinations', () => {
   throws(() => parsePageSource('home.md', validPage.replace('template: university', 'template: executable')));
   throws(() => parsePageSource('home.md', validPage.replace('Read more about', '<script>alert(1)</script>\n\nRead more about')));

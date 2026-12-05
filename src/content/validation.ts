@@ -1,7 +1,7 @@
-import matter from 'gray-matter';
 import type { ContentRegistry, PageContent, PageId, PageTemplate } from './types.ts';
 import { pageIds, pageRoutes, pageTemplates } from './types.ts';
 import { slugifyHeading } from './anchors.ts';
+import { parseYamlFrontmatter } from './yaml.ts';
 import { hillFromHash } from '../hill-routes.ts';
 import { libraryEntryFromHash } from '../library-routes.ts';
 
@@ -37,19 +37,7 @@ function collectHeadings(markdown: string): Set<string> {
 }
 
 export function parsePageSource(file: string, source: string): PageContent {
-  let parsed: ReturnType<typeof matter>;
-  try {
-    parsed = matter(source);
-  } catch (error) {
-    fail(file, `invalid YAML frontmatter (${error instanceof Error ? error.message : String(error)})`);
-  }
-
-  const data: unknown = parsed.data;
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    fail(file, 'frontmatter must be a YAML mapping');
-  }
-
-  const metadata = data as Record<string, unknown>;
+  const { data: metadata, content } = parseYamlFrontmatter(file, source);
   const allowedKeys = new Set(['id', 'template', 'title', 'eyebrow', 'description']);
   const extra = Object.keys(metadata).filter((key) => !allowedKeys.has(key));
   if (extra.length) fail(file, `unsupported frontmatter key(s): ${extra.join(', ')}`);
@@ -73,7 +61,7 @@ export function parsePageSource(file: string, source: string): PageContent {
     }
   }
 
-  const body = parsed.content.trim();
+  const body = content.trim();
   if (!body) fail(file, 'Markdown body must not be empty');
   const prose = stripCode(body);
   if (/<\/?[A-Za-z][^>]*>/.test(prose)) {
