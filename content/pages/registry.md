@@ -10,7 +10,7 @@ description: Bring service guidance and case context together, then keep staff i
 
 **Try a routine request.** Start with **Course information request**. Select **Find guidance with assistance**, inspect **View source**, then review the low-risk local action. The flag needs explicit approval. It is not approval to send the draft.
 
-**Now try an exception.** Choose **Late supporting information**, such as a request to withdraw after the published date. Find the guidance again and route the case for a staff decision. The officer, not the assistant, decides how to handle the circumstances. Everything displayed is prepared: the demo does not generate a reply, contact anyone or update a university record.
+**Now try an exception.** Choose **Late supporting information**, such as a request to withdraw after the published date. Find the guidance again and select **Route for staff decision**. The confirmation happens only in the demo: the case is flagged on the page with the message that no response was sent and no case record changed. The officer, not the assistant, decides how to handle the circumstances. Everything displayed is prepared: the demo does not generate a reply, contact anyone or update a university record.
 
 **Take this back to your team.** [Run the Registry decision exercise](#/pattern-library/decision-guide), [rehearse the technical checks](#/learn), or ask [what Microsoft could add to the existing service](#/pattern-library/build-guide). Neither a faster draft nor a passing demo establishes a better learner outcome.
 
