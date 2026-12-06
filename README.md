@@ -78,18 +78,22 @@ New to GitHub? Follow the [Pine View GitHub collaboration guide](docs/github-col
 - **Open a pull request.** Fork the repository if you do not have write access. Create a topic branch, run `npm test` and `npm run build`, then open a PR against `master`. Describe what changed and how you checked it.
 - **Triage Copilot feedback.** GitHub automatically requests one Copilot review for eligible PRs targeting `master` when ready for review. Drafts and later pushes do not trigger another review under the repository rule; a maintainer can request a re-review when useful. See the [repository review instructions](.github/copilot-instructions.md). A Copilot review is advisory, not approval to merge.
 - **Delegate selected fixes, not the merge.** A maintainer can use [Fix with Copilot](https://docs.github.com/copilot/how-tos/use-copilot-agents/use-code-review) on an actionable finding if the cloud agent is available. Specify which finding to fix; use an update to the PR branch when offered and authorised, or review a separate fix PR. If delegation is unavailable, fix it manually. Inspect the resulting diff, approve any agent-triggered workflows only after inspecting the changes, and decide whether to merge once required checks pass.
-- **Wait for the required check.** `master` requires a PR, an up-to-date branch and the passing GitHub Actions `build` check. Direct pushes, force pushes and branch deletion are blocked, including for administrators. GitHub may ask a maintainer to approve the workflow run for a fork. PRs run tests and build without publishing to Pages.
+- **Wait for the required check.** `master` requires a PR, an up-to-date branch and the passing GitHub Actions `build` check. Direct pushes, force pushes and branch deletion are blocked, including for administrators. If GitHub holds a fork run, a maintainer [inspects the changes before approving the run](docs/github-collaboration-guide.md#5-maintainer-check-merge-and-verify). PRs run tests and build without uploading a Pages artifact or deploying.
 - **Use the same path for automation.** Have a bot open a regular PR from a topic branch using a scoped GitHub App installation token. Give it only the access it needs to push its branch and open PRs; it gets no protection bypass. The default Actions `GITHUB_TOKEN` is not enabled to create or approve PRs in this repository. A maintainer can review and merge when the checks pass.
 
 ## Run locally
 
-Use Node.js 22.18 or later and npm:
+Use Node.js **24.23.0** and its bundled npm **11.21.3**, the same versions as CI. If you use `nvm`, run `nvm install` and `nvm use` from the repository root to read [`.nvmrc`](.nvmrc). Otherwise install the [pinned Node.js release](https://nodejs.org/dist/v24.23.0/) directly. Check the versions before installing dependencies:
 
 ```sh
+node --version
+npm --version
 npm ci
 npm test
 npm run dev
 ```
+
+`npm ci` installs the versions in `package-lock.json` and verifies the recorded integrity hashes. The lockfile points to a public Microsoft package mirror for package tarballs. You do not need to set a registry override or provide credentials; your machine needs HTTPS access to the mirror. Keep the lockfile unchanged for edits that do not affect dependencies or package metadata. If downloads fail, check access to the locked URLs before regenerating it.
 
 For a production build and local preview:
 
@@ -121,7 +125,7 @@ Use focused searches and retrieve primary sources for material claims; record ev
 
 ## Deploy to GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` tests and builds on pushes to `main` or `master`. It deploys to GitHub Pages only from the default branch (`master` in this repository); pull requests build and test without deploying. Create or connect a GitHub repository, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
+The workflow in `.github/workflows/pages.yml` tests and builds on pull requests, pushes to `master`, and manual runs. Only successful builds from a push or manual run on `master`, the default branch, upload a Pages artifact and deploy. Pull requests use the read-only `build` job. To deploy your own copy, select **GitHub Actions** under **Settings > Pages > Build and deployment**, and confirm the repository's Actions and Pages permissions. The workflow handles both project sites (`/<repository>/`) and account sites (`/`). Navigation uses hash routes so refreshes do not require server rewrites.
 
 If the build succeeds but `deploy-pages` reports **404 Not Found**, check that Pages is enabled and **Source** is set to **GitHub Actions**, not **Deploy from a branch**. Confirm that the `github-pages` environment allows the branch you are deploying. After correcting the settings, re-run the failed deployment or run **Build and deploy Pages** from the **Actions** tab.
 

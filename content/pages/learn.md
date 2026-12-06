@@ -43,7 +43,7 @@ Use the expandable examples below to inspect the matching rules, catalogue and f
 
 ## Continue learning.
 
-Run the app locally with Node.js 22.18 or later:
+Run the app locally with Node.js 24.23.0 and its bundled npm 11.21.3:
 
 ```sh
 npm ci
@@ -51,4 +51,4 @@ npm test
 npm run dev
 ```
 
-Use the README for the GitHub Pages build and release boundaries.
+See the [README](https://github.com/cknzraposo/pineview#run-locally) for setup and the GitHub Pages build.

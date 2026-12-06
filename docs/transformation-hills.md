@@ -4,6 +4,8 @@ A transformation hill is a bounded change to a university service or way of work
 
 Use the [transformation area](../content/pages/explore.md) for the executive view, the journey and workspaces to show the experience, and the [pattern library](agentic-patterns.md) for technical detail. Keep the full record in `scenarios/<hill-id>/scenario.md` with `evidence.yaml` and, where needed, `licensing.yaml`. Keep baseline, targets, actuals, and the decision in the hill record; summarise them in the site without changing their evidence status.
 
+Write `evidence.yaml` as a single YAML 1.2 core mapping. Unlike page frontmatter, it does not have `---` delimiters. Do not use document markers, format declarations, YAML directives, duplicate keys, tags outside the core schema or aliases.
+
 ## Common hill record
 
 Start with a stable hill ID, an institutional outcome, the journey and process affected, the accountable service owner and decision-maker, and the current decision stage. Fill the fields in this order; write **not established** with an owner and a plan to resolve missing evidence rather than inventing it.

@@ -28,13 +28,14 @@ In short:
 
 1. Fork the repository and create a topic branch from `master`.
 2. Edit visitor-facing copy in `content/pages/`. See the [content authoring guide](docs/content-authoring.md).
-3. Run `npm test` and `npm run build` if you work locally.
-4. Open a pull request against `master`. Describe what changed, why, and how you checked it.
+3. Follow the [local setup](README.md#run-locally), then run `npm test` and `npm run build` if you work locally.
+4. Open a pull request against `master` and use the template to describe what changed, why, and how you checked it. Call out changes to workflows, deployment, dependencies or content parsing so a maintainer knows what to inspect.
 
-Copilot review is advisory. A maintainer decides whether to merge after the required `build` check passes.
+GitHub may hold a fork's workflow run until a maintainer approves it. See [how a maintainer checks and approves a run](docs/github-collaboration-guide.md#5-maintainer-check-merge-and-verify). Workflow approval lets CI run; it is not approval to merge. Copilot review is advisory. A maintainer decides whether to merge after the required `build` check passes.
 
 ## Ground rules
 
 - Use fictional or example data only. Never include credentials or real student, staff, customer or research records.
+- For a suspected vulnerability, use [private security reporting](SECURITY.md), not a public issue or PR.
 - Keep prepared demos distinct from live integrations, and illustrative figures distinct from measured results.
 - Follow the [evidence workflow](prd/prd05-mcp-ms-learn.md) for Microsoft product, availability and licensing claims.
