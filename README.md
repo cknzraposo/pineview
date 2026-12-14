@@ -58,11 +58,22 @@ The curve is illustrative; it does not measure student sentiment or outcomes. Se
 
 The [problem-statement skill](.github/skills/problem-statement/SKILL.md) helps you draft or review a problem statement before choosing a solution. It includes a review checklist and worked examples for briefs with and without evidence. It works outside education and needs no scripts, service credentials or Pine View files. Use the [Decision Guide](https://cknzraposo.github.io/pineview/#/pattern-library/decision-guide) or its [Markdown PRD walkthrough](content/pages/adoption-decisions.md#turn-the-problem-into-a-prd) to turn a validated statement into testable requirements.
 
-Visitors can download this same file from the Pattern Library overview.
+Visitors can download the same file from the [Skills library](https://cknzraposo.github.io/pineview/#/pattern-library/skills).
 
 - **GitHub Copilot in VS Code:** Open this repository and start a chat with a skills-compatible harness. Select `/problem-statement` from the slash menu and add your context, for example: `/problem-statement Help me frame why new students are missing first-week tasks.` See [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills).
 - **GitHub Copilot CLI:** From the repository, run `copilot skill list` to confirm discovery, then ask Copilot to use the `problem-statement` skill with your notes.
 - **Another harness:** Copy the `problem-statement` folder to a discovery location supported by your [Agent Skills](https://agentskills.io/specification)-compatible harness. If it does not support skill discovery, attach or paste the `SKILL.md` instructions and ask the agent to apply them to your notes.
+
+## Choose a skill for the task
+
+| What do you need to do? | Start here | Leave with |
+|---|---|---|
+| Describe what is going wrong without prescribing AI | [Frame a problem](.github/skills/problem-statement/SKILL.md) | A service problem and what remains unknown |
+| Bring colleagues together around a learner's request | [Facilitate a service workshop](.github/skills/service-workshop/SKILL.md) | Independent predictions, points of disagreement and a next step |
+| Find out whether a simpler option is good enough | [Design a comparison](.github/skills/comparison-design/SKILL.md) | Comparable cases and a rule for deciding before the test runs |
+| Tell a reviewer exactly what was checked | [Report review evidence](.github/skills/review-evidence/SKILL.md) | Steps to repeat, expected and observed results, and what was not tested |
+
+Use the [Registry exercise](content/pages/adoption-decisions.md#run-the-registry-team-exercise) and the [decision and test record](docs/decision-and-test-record.md) with or without an assistant. See the [complete practitioner skills library](content/pages/skills-library.md) for proposal, responsibility, capability and readiness skills. The workshop, comparison and reporting prompts draw on [gstack's approach to questioning plans and showing review evidence](https://github.com/garrytan/gstack/tree/48c50b7acc02a3e524ba11b6b1266d9809290f34); they are written for Pine View and do not require gstack.
 
 ## Maintain page content
 

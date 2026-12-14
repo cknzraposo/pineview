@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import problemStatementSkillUrl from '../../.github/skills/problem-statement/SKILL.md?url&no-inline';
+import serviceWorkshopSkillUrl from '../../.github/skills/service-workshop/SKILL.md?url&no-inline';
+import comparisonDesignSkillUrl from '../../.github/skills/comparison-design/SKILL.md?url&no-inline';
+import reviewEvidenceSkillUrl from '../../.github/skills/review-evidence/SKILL.md?url&no-inline';
 import transformationHillSkillUrl from '../../.github/skills/transformation-hill/SKILL.md?url&no-inline';
 import humanAgentResponsibilityModelSkillUrl from '../../.github/skills/human-agent-responsibility-model/SKILL.md?url&no-inline';
 import microsoftCapabilityMappingSkillUrl from '../../.github/skills/microsoft-capability-mapping/SKILL.md?url&no-inline';
@@ -80,6 +83,9 @@ export default function PatternLibraryContent({ page, entry }: { page: PageConte
       <MarkdownContent page={libraryPresentation(page, entry)} className="markdown-body--pattern-library" />
       {page.id === 'skills-library' && <ul className="pattern-library-download pattern-library-download--list">
         <li><a className="button button--secondary" href={problemStatementSkillUrl} download="SKILL.md">Download the problem-statement skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={serviceWorkshopSkillUrl} download="SKILL.md">Download the service-workshop skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={comparisonDesignSkillUrl} download="SKILL.md">Download the comparison-design skill (Markdown)</a></li>
+        <li><a className="button button--secondary" href={reviewEvidenceSkillUrl} download="SKILL.md">Download the review-evidence skill (Markdown)</a></li>
         <li><a className="button button--secondary" href={transformationHillSkillUrl} download="SKILL.md">Download the transformation-hill skill (Markdown)</a></li>
         <li><a className="button button--secondary" href={humanAgentResponsibilityModelSkillUrl} download="SKILL.md">Download the human-agent-responsibility-model skill (Markdown)</a></li>
         <li><a className="button button--secondary" href={microsoftCapabilityMappingSkillUrl} download="SKILL.md">Download the microsoft-capability-mapping skill (Markdown)</a></li>
