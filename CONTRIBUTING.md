@@ -31,6 +31,8 @@ In short:
 3. Follow the [local setup](README.md#run-locally), then run `npm test` and `npm run build` if you work locally.
 4. Open a pull request against `master` and use the template to describe what changed, why, and how you checked it. Call out changes to workflows, deployment, dependencies or content parsing so a maintainer knows what to inspect.
 
+For the template's **Checks** section, the optional [review-evidence skill](.github/skills/review-evidence/SKILL.md) turns notes into a case someone can repeat: steps, expected result, observed result and what was not tested. If you only ran the build, say so; it does not show what a learner saw in the browser.
+
 GitHub may hold a fork's workflow run until a maintainer approves it. See [how a maintainer checks and approves a run](docs/github-collaboration-guide.md#5-maintainer-check-merge-and-verify). Workflow approval lets CI run; it is not approval to merge. Copilot review is advisory. A maintainer decides whether to merge after the required `build` check passes.
 
 ## Ground rules

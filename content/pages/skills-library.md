@@ -3,18 +3,21 @@ id: skills-library
 template: pattern-library
 eyebrow: Agentic AI Pattern Library
 title: Skills library
-description: Portable, no-code skills a practitioner can run in any Agent Skills-compatible harness to frame a problem, write a transformation hill, scope an agent's authority or audit a proposal before committing resources.
+description: Choose a portable skill to frame a service problem, run a workshop, compare alternatives or report what you checked.
 ---
 
 ## Why this exists
 
 A pattern in this library describes a design; a hill record describes one institution's change. A **skill** is different again: a reusable judgement procedure you can hand to an AI assistant in your own harness, on your own problem, with no Pine View files, credentials or university system access required. It does the same job a trained analyst or facilitator would do by hand: ask the right questions in the right order, flag the gaps, and refuse to invent evidence that is not there.
 
-These five skills follow the same discipline this whole showcase insists on: a technology-neutral problem before a solution, a measurable baseline before a target, bounded agent authority before autonomy, a verified capability before a commitment, and an honest gap list before a go/no-go decision. Use them in sequence, or take only the one you need.
+Choose the skill for the question in front of you. If a team disagrees about who should handle a late request, start with the workshop. If it already agrees on the next step but needs to test whether a template works as well as a reviewed draft, go straight to comparison design.
 
 ## What's here
 
 - **[Frame a problem](https://github.com/cknzraposo/pineview/blob/master/.github/skills/problem-statement/SKILL.md).** Draft or review a technology-neutral problem statement: who is affected, what observable success looks like, and whether the brief already assumes a solution it shouldn't.
+- **[Facilitate a service workshop](https://github.com/cknzraposo/pineview/blob/master/.github/skills/service-workshop/SKILL.md).** Ask colleagues to predict what should happen before a walkthrough. Capture actual disagreements and a next test. On your own, prepare questions rather than answering for absent colleagues.
+- **[Design a comparison](https://github.com/cknzraposo/pineview/blob/master/.github/skills/comparison-design/SKILL.md).** Give a simpler option and a proposed change comparable cases. Agree how to count failed attempts and what would make you stop before collecting results.
+- **[Report review evidence](https://github.com/cknzraposo/pineview/blob/master/.github/skills/review-evidence/SKILL.md).** Turn walkthrough notes or test results into steps another reviewer can repeat. Distinguish expected, observed and not tested; this is not the readiness audit below.
 - **[Write a transformation hill](https://github.com/cknzraposo/pineview/blob/master/.github/skills/transformation-hill/SKILL.md).** Turn a validated problem into a full hypothesis: baseline, outcome, operating-model change, human-agent model, platform, economics, controls, evidence and a scale-or-stop decision.
 - **[Define a human-agent responsibility model](https://github.com/cknzraposo/pineview/blob/master/.github/skills/human-agent-responsibility-model/SKILL.md).** Scope exactly what an agent may read, draft, explain or do, where a named person must approve or decide, and how it fails safely.
 - **[Map and verify a Microsoft capability](https://github.com/cknzraposo/pineview/blob/master/.github/skills/microsoft-capability-mapping/SKILL.md).** Match a platform requirement to a specific Microsoft capability, check every claim against current official documentation through the Microsoft Learn MCP server, and get an evaluation plan with an honest decision. Needs an MCP-aware harness connected to Microsoft Learn; it does not work from training data alone.
@@ -22,7 +25,7 @@ These five skills follow the same discipline this whole showcase insists on: a t
 
 ## How to use one
 
-Download the skill below, or copy its folder straight from GitHub. Four of the five need nothing but your own notes: no Pine View files, service credentials or university system access. The exception is **map and verify a Microsoft capability**, which needs your harness connected to the Microsoft Learn MCP server (`https://learn.microsoft.com/api/mcp`, no authentication, no cost) so it can check claims against current documentation instead of guessing from training data.
+Download the skill below, or copy its folder straight from GitHub. You can follow the workshop, comparison and review prompts by hand with example notes. Only **map and verify a Microsoft capability** needs your harness connected to the Microsoft Learn MCP server (`https://learn.microsoft.com/api/mcp`) so it can check claims against current documentation instead of guessing from training data.
 
 - **GitHub Copilot in VS Code:** Open any repository and start a chat with a skills-compatible harness. Select the skill from the slash menu and add your context, for example: `/transformation-hill Draft a hill for reducing timetable-clash enquiries in week one.` See [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills).
 - **GitHub Copilot CLI:** From a repository containing the skill folder, run `copilot skill list` to confirm discovery, then ask Copilot to use the named skill with your notes.

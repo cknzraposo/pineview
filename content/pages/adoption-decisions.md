@@ -16,11 +16,15 @@ description: Write an evidence-based problem statement and a testable product re
 
 ## Run the Registry team exercise
 
-Anyone can facilitate. Bring a university leader, service owner, platform lead and AI engineering lead together, or use these questions on your own to identify whom to involve. [Try the Registry request and exception](#/registry). Copy or download the blank **Decision and test record** above. Keep your local working copy private; use invented cases in the demo and in any public contribution.
+Anyone can facilitate. Bring a university leader, service owner, platform lead and AI engineering lead together, or use these questions on your own to identify whom to involve. Copy or download the blank **Decision and test record** above. Keep your local working copy private; use invented cases in the demo and in any public contribution.
+
+**Predict before you look.** A learner asks to change course. In a second case, supporting information arrives late. Ask each person to write or say what the learner should get next, who decides and what must not happen. Then [try the Registry request and exception](#/registry). Did anyone expect a message to reach a staff member? Record what appeared on screen separately from what a working service would need to do.
 
 1. **Agree on the change for people.** Ask the leader what outcome is worth investing in. Ask the service owner what the learner experiences today, what staff do and who owns the next step when the policy does not settle a case.
 2. **Challenge the AI option.** Could a maintained response template do as well? Ask the platform lead which policy source is authoritative, who may see the case and who can stop the workflow. Ask the engineering lead how to test the draft and the exception against the template.
 3. **Make a decision together.** Write down the comparator, measure, quality floor and next decision. Invite a reason **not** to proceed. Record unresolved disagreements, who will gather the missing evidence and who decides afterwards. Agreement on a test is enough; it is not approval to pilot.
+
+You can run this exercise by hand. For prompts to facilitate it, design the comparison or report what a reviewer can repeat, choose a [Pine View skill](#/pattern-library/skills). Use the same decision record either way.
 
 ### A worked Registry record
 
