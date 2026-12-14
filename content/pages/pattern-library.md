@@ -14,7 +14,7 @@ This library is for AI enablement leads, agentic AI leads, platform architects a
 - **[Compare patterns](#/pattern-library/patterns).** Choose a design by the job it does. See when not to use it, what permissions it needs and how to rehearse failure.
 - **[Plan a test](#/pattern-library/decision-guide).** Copy the decision and test record, name an accountable owner and agree what evidence would justify going further.
 - **[How do I do this?](#/pattern-library/build-guide)** See what to ask Microsoft to demonstrate for Registry, how to compare it with the existing service, and which Microsoft Learn guides help an architect or engineer test the design.
-- **[Skills library](#/pattern-library/skills).** Download portable, no-code skills that frame a problem, write a transformation hill, scope an agent's authority or audit a proposal against the quality gates, in your own harness.
+- **[Skills library](#/pattern-library/skills).** Choose a skill by the question you need to answer. Each guide explains when to use it, gives a Registry prompt to try, and shows who uses the result next. Read it here or download the instructions.
 
 ## Follow one worked example
 
