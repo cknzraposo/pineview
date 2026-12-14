@@ -68,10 +68,10 @@ Visitors can download the same file from the [Skills library](https://cknzraposo
 
 | What do you need to do? | Start here | Leave with |
 |---|---|---|
-| Describe what is going wrong without prescribing AI | [Frame a problem](.github/skills/problem-statement/SKILL.md) | A service problem and what remains unknown |
-| Bring colleagues together around a learner's request | [Facilitate a service workshop](.github/skills/service-workshop/SKILL.md) | Independent predictions, points of disagreement and a next step |
-| Find out whether a simpler option is good enough | [Design a comparison](.github/skills/comparison-design/SKILL.md) | Comparable cases and a rule for deciding before the test runs |
-| Tell a reviewer exactly what was checked | [Report review evidence](.github/skills/review-evidence/SKILL.md) | Steps to repeat, expected and observed results, and what was not tested |
+| Describe what is going wrong without prescribing AI | [Frame a problem](content/pages/skills-library.md#frame-a-problem) | A service problem and what remains unknown |
+| Bring colleagues together around a learner's request | [Facilitate a service workshop](content/pages/skills-library.md#facilitate-a-service-workshop) | Independent predictions, points of disagreement and a next step |
+| Find out whether a simpler option is good enough | [Design a comparison](content/pages/skills-library.md#design-a-comparison) | Comparable cases and a rule for deciding before the test runs |
+| Tell a reviewer exactly what was checked | [Report review evidence](content/pages/skills-library.md#report-review-evidence) | Steps to repeat, expected and observed results, and what was not tested |
 
 Use the [Registry exercise](content/pages/adoption-decisions.md#run-the-registry-team-exercise) and the [decision and test record](docs/decision-and-test-record.md) with or without an assistant. See the [complete practitioner skills library](content/pages/skills-library.md) for proposal, responsibility, capability and readiness skills. The workshop, comparison and reporting prompts draw on [gstack's approach to questioning plans and showing review evidence](https://github.com/garrytan/gstack/tree/48c50b7acc02a3e524ba11b6b1266d9809290f34); they are written for Pine View and do not require gstack.
 
